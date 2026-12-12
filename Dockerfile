@@ -10,11 +10,18 @@ RUN printf 'SetEnvIf X-Forwarded-Proto "https" HTTPS=on\n' > /etc/apache2/conf-a
  && a2enconf reverse-proxy-https \
  && a2enmod rewrite setenvif
 
+# Provide an explicit, writable session store for Apache's www-data worker.
+RUN install -d -o www-data -g www-data -m 0700 /var/lib/php/sessions
+
 # Production PHP logging (send errors to container logs, hide from visitors)
 RUN { \
     echo 'display_errors=Off'; \
     echo 'log_errors=On'; \
     echo 'error_log=/dev/stderr'; \
+    echo 'session.save_path=/var/lib/php/sessions'; \
+    echo 'session.use_cookies=1'; \
+    echo 'session.use_only_cookies=1'; \
+    echo 'session.use_strict_mode=1'; \
 } > /usr/local/etc/php/conf.d/krahila-production.ini
 
 WORKDIR /var/www/html
