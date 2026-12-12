@@ -1,0 +1,3 @@
+routine_schema,routine_name,grantee,privilege_type,is_grantable
+public,handle_new_user,PUBLIC,EXECUTE,NO
+public,handle_new_user,postgres,EXECUTE,YES

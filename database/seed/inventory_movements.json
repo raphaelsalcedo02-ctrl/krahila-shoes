@@ -1,0 +1,4352 @@
+[
+    {
+        "id": 9001,
+        "variant_id": 5001,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0001",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-01T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9002,
+        "variant_id": 5002,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0001",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-01T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9003,
+        "variant_id": 5003,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0001",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-01T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9004,
+        "variant_id": 5004,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0002",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-02T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9005,
+        "variant_id": 5005,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0002",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-02T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9006,
+        "variant_id": 5006,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0002",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-02T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9007,
+        "variant_id": 5007,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0003",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-03T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9008,
+        "variant_id": 5008,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0003",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-03T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9009,
+        "variant_id": 5009,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0003",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-03T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9010,
+        "variant_id": 5010,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0004",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-04T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9011,
+        "variant_id": 5011,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0004",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-04T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9012,
+        "variant_id": 5012,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0004",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-04T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9013,
+        "variant_id": 5013,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0005",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-05T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9014,
+        "variant_id": 5014,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0005",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-05T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9015,
+        "variant_id": 5015,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0005",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-05T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9016,
+        "variant_id": 5016,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0006",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-06T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9017,
+        "variant_id": 5017,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0006",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-06T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9018,
+        "variant_id": 5018,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0006",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-06T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9019,
+        "variant_id": 5019,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0007",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-07T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9020,
+        "variant_id": 5020,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0007",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-07T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9021,
+        "variant_id": 5021,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0007",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-07T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9022,
+        "variant_id": 5022,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0008",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-08T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9023,
+        "variant_id": 5023,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0008",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-08T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9024,
+        "variant_id": 5024,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0008",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-08T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9025,
+        "variant_id": 5025,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0009",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-09T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9026,
+        "variant_id": 5026,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0009",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-09T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9027,
+        "variant_id": 5027,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0009",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-09T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9028,
+        "variant_id": 5028,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0010",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-10T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9029,
+        "variant_id": 5029,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0010",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-10T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9030,
+        "variant_id": 5030,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0010",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-10T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9031,
+        "variant_id": 5031,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0011",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-11T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9032,
+        "variant_id": 5032,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0011",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-11T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9033,
+        "variant_id": 5033,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0011",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-11T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9034,
+        "variant_id": 5034,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0012",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-01T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9035,
+        "variant_id": 5035,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0012",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-01T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9036,
+        "variant_id": 5036,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0012",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-01T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9037,
+        "variant_id": 5037,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0013",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-02T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9038,
+        "variant_id": 5038,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0013",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-02T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9039,
+        "variant_id": 5039,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0013",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-02T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9040,
+        "variant_id": 5040,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0014",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-03T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9041,
+        "variant_id": 5041,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0014",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-03T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9042,
+        "variant_id": 5042,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0014",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-03T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9043,
+        "variant_id": 5043,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0015",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-04T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9044,
+        "variant_id": 5044,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0015",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-04T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9045,
+        "variant_id": 5045,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0015",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-04T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9046,
+        "variant_id": 5046,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0016",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-05T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9047,
+        "variant_id": 5047,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0016",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-05T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9048,
+        "variant_id": 5048,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0016",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-05T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9049,
+        "variant_id": 5049,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0017",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-06T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9050,
+        "variant_id": 5050,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0017",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-06T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9051,
+        "variant_id": 5051,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0017",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-06T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9052,
+        "variant_id": 5052,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0018",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-07T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9053,
+        "variant_id": 5053,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0018",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-07T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9054,
+        "variant_id": 5054,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0018",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-07T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9055,
+        "variant_id": 5055,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0019",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-08T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9056,
+        "variant_id": 5056,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0019",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-08T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9057,
+        "variant_id": 5057,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0019",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-08T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9058,
+        "variant_id": 5058,
+        "movement_type": "sale",
+        "quantity_change": -3,
+        "reference_number": "KRA-DEMO-SALE-0020",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-09T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9059,
+        "variant_id": 5059,
+        "movement_type": "sale",
+        "quantity_change": -1,
+        "reference_number": "KRA-DEMO-SALE-0020",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-09T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9060,
+        "variant_id": 5060,
+        "movement_type": "sale",
+        "quantity_change": -2,
+        "reference_number": "KRA-DEMO-SALE-0020",
+        "notes": "Fictional demo sale stock deduction.",
+        "created_at": "2026-12-09T10:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9061,
+        "variant_id": 5001,
+        "movement_type": "purchase",
+        "quantity_change": 15,
+        "reference_number": "KRA-DEMO-STOCK-0001",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9062,
+        "variant_id": 5002,
+        "movement_type": "purchase",
+        "quantity_change": 18,
+        "reference_number": "KRA-DEMO-STOCK-0002",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9063,
+        "variant_id": 5003,
+        "movement_type": "purchase",
+        "quantity_change": 21,
+        "reference_number": "KRA-DEMO-STOCK-0003",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9064,
+        "variant_id": 5004,
+        "movement_type": "purchase",
+        "quantity_change": 24,
+        "reference_number": "KRA-DEMO-STOCK-0004",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9065,
+        "variant_id": 5005,
+        "movement_type": "purchase",
+        "quantity_change": 27,
+        "reference_number": "KRA-DEMO-STOCK-0005",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9066,
+        "variant_id": 5006,
+        "movement_type": "purchase",
+        "quantity_change": 22,
+        "reference_number": "KRA-DEMO-STOCK-0006",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9067,
+        "variant_id": 5007,
+        "movement_type": "purchase",
+        "quantity_change": 25,
+        "reference_number": "KRA-DEMO-STOCK-0007",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9068,
+        "variant_id": 5008,
+        "movement_type": "purchase",
+        "quantity_change": 28,
+        "reference_number": "KRA-DEMO-STOCK-0008",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9069,
+        "variant_id": 5009,
+        "movement_type": "purchase",
+        "quantity_change": 31,
+        "reference_number": "KRA-DEMO-STOCK-0009",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9070,
+        "variant_id": 5010,
+        "movement_type": "purchase",
+        "quantity_change": 34,
+        "reference_number": "KRA-DEMO-STOCK-0010",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9071,
+        "variant_id": 5011,
+        "movement_type": "purchase",
+        "quantity_change": 29,
+        "reference_number": "KRA-DEMO-STOCK-0011",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9072,
+        "variant_id": 5012,
+        "movement_type": "purchase",
+        "quantity_change": 32,
+        "reference_number": "KRA-DEMO-STOCK-0012",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9073,
+        "variant_id": 5013,
+        "movement_type": "purchase",
+        "quantity_change": 35,
+        "reference_number": "KRA-DEMO-STOCK-0013",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9074,
+        "variant_id": 5014,
+        "movement_type": "purchase",
+        "quantity_change": 38,
+        "reference_number": "KRA-DEMO-STOCK-0014",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9075,
+        "variant_id": 5015,
+        "movement_type": "purchase",
+        "quantity_change": 41,
+        "reference_number": "KRA-DEMO-STOCK-0015",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9076,
+        "variant_id": 5016,
+        "movement_type": "purchase",
+        "quantity_change": 36,
+        "reference_number": "KRA-DEMO-STOCK-0016",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9077,
+        "variant_id": 5017,
+        "movement_type": "purchase",
+        "quantity_change": 39,
+        "reference_number": "KRA-DEMO-STOCK-0017",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9078,
+        "variant_id": 5018,
+        "movement_type": "purchase",
+        "quantity_change": 42,
+        "reference_number": "KRA-DEMO-STOCK-0018",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9079,
+        "variant_id": 5019,
+        "movement_type": "purchase",
+        "quantity_change": 45,
+        "reference_number": "KRA-DEMO-STOCK-0019",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9080,
+        "variant_id": 5020,
+        "movement_type": "purchase",
+        "quantity_change": 48,
+        "reference_number": "KRA-DEMO-STOCK-0020",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9081,
+        "variant_id": 5021,
+        "movement_type": "purchase",
+        "quantity_change": 43,
+        "reference_number": "KRA-DEMO-STOCK-0021",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9082,
+        "variant_id": 5022,
+        "movement_type": "purchase",
+        "quantity_change": 46,
+        "reference_number": "KRA-DEMO-STOCK-0022",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9083,
+        "variant_id": 5023,
+        "movement_type": "purchase",
+        "quantity_change": 49,
+        "reference_number": "KRA-DEMO-STOCK-0023",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9084,
+        "variant_id": 5024,
+        "movement_type": "purchase",
+        "quantity_change": 52,
+        "reference_number": "KRA-DEMO-STOCK-0024",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9085,
+        "variant_id": 5025,
+        "movement_type": "purchase",
+        "quantity_change": 55,
+        "reference_number": "KRA-DEMO-STOCK-0025",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9086,
+        "variant_id": 5026,
+        "movement_type": "purchase",
+        "quantity_change": 50,
+        "reference_number": "KRA-DEMO-STOCK-0026",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9087,
+        "variant_id": 5027,
+        "movement_type": "purchase",
+        "quantity_change": 53,
+        "reference_number": "KRA-DEMO-STOCK-0027",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9088,
+        "variant_id": 5028,
+        "movement_type": "purchase",
+        "quantity_change": 56,
+        "reference_number": "KRA-DEMO-STOCK-0028",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9089,
+        "variant_id": 5029,
+        "movement_type": "purchase",
+        "quantity_change": 59,
+        "reference_number": "KRA-DEMO-STOCK-0029",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9090,
+        "variant_id": 5030,
+        "movement_type": "purchase",
+        "quantity_change": 62,
+        "reference_number": "KRA-DEMO-STOCK-0030",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9091,
+        "variant_id": 5031,
+        "movement_type": "purchase",
+        "quantity_change": 57,
+        "reference_number": "KRA-DEMO-STOCK-0031",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9092,
+        "variant_id": 5032,
+        "movement_type": "purchase",
+        "quantity_change": 60,
+        "reference_number": "KRA-DEMO-STOCK-0032",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9093,
+        "variant_id": 5033,
+        "movement_type": "purchase",
+        "quantity_change": 8,
+        "reference_number": "KRA-DEMO-STOCK-0033",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9094,
+        "variant_id": 5034,
+        "movement_type": "purchase",
+        "quantity_change": 11,
+        "reference_number": "KRA-DEMO-STOCK-0034",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9095,
+        "variant_id": 5035,
+        "movement_type": "purchase",
+        "quantity_change": 14,
+        "reference_number": "KRA-DEMO-STOCK-0035",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9096,
+        "variant_id": 5036,
+        "movement_type": "purchase",
+        "quantity_change": 9,
+        "reference_number": "KRA-DEMO-STOCK-0036",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9097,
+        "variant_id": 5037,
+        "movement_type": "purchase",
+        "quantity_change": 12,
+        "reference_number": "KRA-DEMO-STOCK-0037",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9098,
+        "variant_id": 5038,
+        "movement_type": "purchase",
+        "quantity_change": 15,
+        "reference_number": "KRA-DEMO-STOCK-0038",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9099,
+        "variant_id": 5039,
+        "movement_type": "purchase",
+        "quantity_change": 18,
+        "reference_number": "KRA-DEMO-STOCK-0039",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9100,
+        "variant_id": 5040,
+        "movement_type": "purchase",
+        "quantity_change": 21,
+        "reference_number": "KRA-DEMO-STOCK-0040",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9101,
+        "variant_id": 5041,
+        "movement_type": "purchase",
+        "quantity_change": 16,
+        "reference_number": "KRA-DEMO-STOCK-0041",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9102,
+        "variant_id": 5042,
+        "movement_type": "purchase",
+        "quantity_change": 19,
+        "reference_number": "KRA-DEMO-STOCK-0042",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9103,
+        "variant_id": 5043,
+        "movement_type": "purchase",
+        "quantity_change": 22,
+        "reference_number": "KRA-DEMO-STOCK-0043",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9104,
+        "variant_id": 5044,
+        "movement_type": "purchase",
+        "quantity_change": 25,
+        "reference_number": "KRA-DEMO-STOCK-0044",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9105,
+        "variant_id": 5045,
+        "movement_type": "purchase",
+        "quantity_change": 28,
+        "reference_number": "KRA-DEMO-STOCK-0045",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9106,
+        "variant_id": 5046,
+        "movement_type": "purchase",
+        "quantity_change": 23,
+        "reference_number": "KRA-DEMO-STOCK-0046",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9107,
+        "variant_id": 5047,
+        "movement_type": "purchase",
+        "quantity_change": 26,
+        "reference_number": "KRA-DEMO-STOCK-0047",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9108,
+        "variant_id": 5048,
+        "movement_type": "purchase",
+        "quantity_change": 29,
+        "reference_number": "KRA-DEMO-STOCK-0048",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9109,
+        "variant_id": 5049,
+        "movement_type": "purchase",
+        "quantity_change": 32,
+        "reference_number": "KRA-DEMO-STOCK-0049",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9110,
+        "variant_id": 5050,
+        "movement_type": "purchase",
+        "quantity_change": 35,
+        "reference_number": "KRA-DEMO-STOCK-0050",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9111,
+        "variant_id": 5051,
+        "movement_type": "purchase",
+        "quantity_change": 30,
+        "reference_number": "KRA-DEMO-STOCK-0051",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9112,
+        "variant_id": 5052,
+        "movement_type": "purchase",
+        "quantity_change": 33,
+        "reference_number": "KRA-DEMO-STOCK-0052",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9113,
+        "variant_id": 5053,
+        "movement_type": "purchase",
+        "quantity_change": 36,
+        "reference_number": "KRA-DEMO-STOCK-0053",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9114,
+        "variant_id": 5054,
+        "movement_type": "purchase",
+        "quantity_change": 39,
+        "reference_number": "KRA-DEMO-STOCK-0054",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9115,
+        "variant_id": 5055,
+        "movement_type": "purchase",
+        "quantity_change": 42,
+        "reference_number": "KRA-DEMO-STOCK-0055",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9116,
+        "variant_id": 5056,
+        "movement_type": "purchase",
+        "quantity_change": 37,
+        "reference_number": "KRA-DEMO-STOCK-0056",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9117,
+        "variant_id": 5057,
+        "movement_type": "purchase",
+        "quantity_change": 40,
+        "reference_number": "KRA-DEMO-STOCK-0057",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9118,
+        "variant_id": 5058,
+        "movement_type": "purchase",
+        "quantity_change": 43,
+        "reference_number": "KRA-DEMO-STOCK-0058",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9119,
+        "variant_id": 5059,
+        "movement_type": "purchase",
+        "quantity_change": 46,
+        "reference_number": "KRA-DEMO-STOCK-0059",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9120,
+        "variant_id": 5060,
+        "movement_type": "purchase",
+        "quantity_change": 49,
+        "reference_number": "KRA-DEMO-STOCK-0060",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9121,
+        "variant_id": 5061,
+        "movement_type": "purchase",
+        "quantity_change": 44,
+        "reference_number": "KRA-DEMO-STOCK-0061",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9122,
+        "variant_id": 5062,
+        "movement_type": "purchase",
+        "quantity_change": 47,
+        "reference_number": "KRA-DEMO-STOCK-0062",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9123,
+        "variant_id": 5063,
+        "movement_type": "purchase",
+        "quantity_change": 50,
+        "reference_number": "KRA-DEMO-STOCK-0063",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9124,
+        "variant_id": 5064,
+        "movement_type": "purchase",
+        "quantity_change": 53,
+        "reference_number": "KRA-DEMO-STOCK-0064",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9125,
+        "variant_id": 5065,
+        "movement_type": "purchase",
+        "quantity_change": 56,
+        "reference_number": "KRA-DEMO-STOCK-0065",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9126,
+        "variant_id": 5066,
+        "movement_type": "purchase",
+        "quantity_change": 51,
+        "reference_number": "KRA-DEMO-STOCK-0066",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9127,
+        "variant_id": 5067,
+        "movement_type": "purchase",
+        "quantity_change": 54,
+        "reference_number": "KRA-DEMO-STOCK-0067",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9128,
+        "variant_id": 5068,
+        "movement_type": "purchase",
+        "quantity_change": 57,
+        "reference_number": "KRA-DEMO-STOCK-0068",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9129,
+        "variant_id": 5069,
+        "movement_type": "purchase",
+        "quantity_change": 60,
+        "reference_number": "KRA-DEMO-STOCK-0069",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9130,
+        "variant_id": 5070,
+        "movement_type": "purchase",
+        "quantity_change": 8,
+        "reference_number": "KRA-DEMO-STOCK-0070",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9131,
+        "variant_id": 5071,
+        "movement_type": "purchase",
+        "quantity_change": 58,
+        "reference_number": "KRA-DEMO-STOCK-0071",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9132,
+        "variant_id": 5072,
+        "movement_type": "purchase",
+        "quantity_change": 61,
+        "reference_number": "KRA-DEMO-STOCK-0072",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9133,
+        "variant_id": 5073,
+        "movement_type": "purchase",
+        "quantity_change": 9,
+        "reference_number": "KRA-DEMO-STOCK-0073",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9134,
+        "variant_id": 5074,
+        "movement_type": "purchase",
+        "quantity_change": 12,
+        "reference_number": "KRA-DEMO-STOCK-0074",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9135,
+        "variant_id": 5075,
+        "movement_type": "purchase",
+        "quantity_change": 15,
+        "reference_number": "KRA-DEMO-STOCK-0075",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9136,
+        "variant_id": 5076,
+        "movement_type": "purchase",
+        "quantity_change": 10,
+        "reference_number": "KRA-DEMO-STOCK-0076",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9137,
+        "variant_id": 5077,
+        "movement_type": "purchase",
+        "quantity_change": 13,
+        "reference_number": "KRA-DEMO-STOCK-0077",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9138,
+        "variant_id": 5078,
+        "movement_type": "purchase",
+        "quantity_change": 16,
+        "reference_number": "KRA-DEMO-STOCK-0078",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9139,
+        "variant_id": 5079,
+        "movement_type": "purchase",
+        "quantity_change": 19,
+        "reference_number": "KRA-DEMO-STOCK-0079",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9140,
+        "variant_id": 5080,
+        "movement_type": "purchase",
+        "quantity_change": 22,
+        "reference_number": "KRA-DEMO-STOCK-0080",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9141,
+        "variant_id": 5081,
+        "movement_type": "purchase",
+        "quantity_change": 17,
+        "reference_number": "KRA-DEMO-STOCK-0081",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9142,
+        "variant_id": 5082,
+        "movement_type": "purchase",
+        "quantity_change": 20,
+        "reference_number": "KRA-DEMO-STOCK-0082",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9143,
+        "variant_id": 5083,
+        "movement_type": "purchase",
+        "quantity_change": 23,
+        "reference_number": "KRA-DEMO-STOCK-0083",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9144,
+        "variant_id": 5084,
+        "movement_type": "purchase",
+        "quantity_change": 26,
+        "reference_number": "KRA-DEMO-STOCK-0084",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9145,
+        "variant_id": 5085,
+        "movement_type": "purchase",
+        "quantity_change": 29,
+        "reference_number": "KRA-DEMO-STOCK-0085",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9146,
+        "variant_id": 5086,
+        "movement_type": "purchase",
+        "quantity_change": 24,
+        "reference_number": "KRA-DEMO-STOCK-0086",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9147,
+        "variant_id": 5087,
+        "movement_type": "purchase",
+        "quantity_change": 27,
+        "reference_number": "KRA-DEMO-STOCK-0087",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9148,
+        "variant_id": 5088,
+        "movement_type": "purchase",
+        "quantity_change": 30,
+        "reference_number": "KRA-DEMO-STOCK-0088",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9149,
+        "variant_id": 5089,
+        "movement_type": "purchase",
+        "quantity_change": 33,
+        "reference_number": "KRA-DEMO-STOCK-0089",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9150,
+        "variant_id": 5090,
+        "movement_type": "purchase",
+        "quantity_change": 36,
+        "reference_number": "KRA-DEMO-STOCK-0090",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9151,
+        "variant_id": 5091,
+        "movement_type": "purchase",
+        "quantity_change": 31,
+        "reference_number": "KRA-DEMO-STOCK-0091",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9152,
+        "variant_id": 5092,
+        "movement_type": "purchase",
+        "quantity_change": 34,
+        "reference_number": "KRA-DEMO-STOCK-0092",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9153,
+        "variant_id": 5093,
+        "movement_type": "purchase",
+        "quantity_change": 37,
+        "reference_number": "KRA-DEMO-STOCK-0093",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9154,
+        "variant_id": 5094,
+        "movement_type": "purchase",
+        "quantity_change": 40,
+        "reference_number": "KRA-DEMO-STOCK-0094",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9155,
+        "variant_id": 5095,
+        "movement_type": "purchase",
+        "quantity_change": 43,
+        "reference_number": "KRA-DEMO-STOCK-0095",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9156,
+        "variant_id": 5096,
+        "movement_type": "purchase",
+        "quantity_change": 38,
+        "reference_number": "KRA-DEMO-STOCK-0096",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9157,
+        "variant_id": 5097,
+        "movement_type": "purchase",
+        "quantity_change": 41,
+        "reference_number": "KRA-DEMO-STOCK-0097",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9158,
+        "variant_id": 5098,
+        "movement_type": "purchase",
+        "quantity_change": 44,
+        "reference_number": "KRA-DEMO-STOCK-0098",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9159,
+        "variant_id": 5099,
+        "movement_type": "purchase",
+        "quantity_change": 47,
+        "reference_number": "KRA-DEMO-STOCK-0099",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9160,
+        "variant_id": 5100,
+        "movement_type": "purchase",
+        "quantity_change": 50,
+        "reference_number": "KRA-DEMO-STOCK-0100",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9161,
+        "variant_id": 5101,
+        "movement_type": "purchase",
+        "quantity_change": 45,
+        "reference_number": "KRA-DEMO-STOCK-0101",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9162,
+        "variant_id": 5102,
+        "movement_type": "purchase",
+        "quantity_change": 48,
+        "reference_number": "KRA-DEMO-STOCK-0102",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9163,
+        "variant_id": 5103,
+        "movement_type": "purchase",
+        "quantity_change": 51,
+        "reference_number": "KRA-DEMO-STOCK-0103",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9164,
+        "variant_id": 5104,
+        "movement_type": "purchase",
+        "quantity_change": 54,
+        "reference_number": "KRA-DEMO-STOCK-0104",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9165,
+        "variant_id": 5105,
+        "movement_type": "purchase",
+        "quantity_change": 57,
+        "reference_number": "KRA-DEMO-STOCK-0105",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9166,
+        "variant_id": 5106,
+        "movement_type": "purchase",
+        "quantity_change": 52,
+        "reference_number": "KRA-DEMO-STOCK-0106",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9167,
+        "variant_id": 5107,
+        "movement_type": "purchase",
+        "quantity_change": 55,
+        "reference_number": "KRA-DEMO-STOCK-0107",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9168,
+        "variant_id": 5108,
+        "movement_type": "purchase",
+        "quantity_change": 58,
+        "reference_number": "KRA-DEMO-STOCK-0108",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9169,
+        "variant_id": 5109,
+        "movement_type": "purchase",
+        "quantity_change": 61,
+        "reference_number": "KRA-DEMO-STOCK-0109",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9170,
+        "variant_id": 5110,
+        "movement_type": "purchase",
+        "quantity_change": 9,
+        "reference_number": "KRA-DEMO-STOCK-0110",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9171,
+        "variant_id": 5111,
+        "movement_type": "purchase",
+        "quantity_change": 59,
+        "reference_number": "KRA-DEMO-STOCK-0111",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9172,
+        "variant_id": 5112,
+        "movement_type": "purchase",
+        "quantity_change": 62,
+        "reference_number": "KRA-DEMO-STOCK-0112",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9173,
+        "variant_id": 5113,
+        "movement_type": "purchase",
+        "quantity_change": 10,
+        "reference_number": "KRA-DEMO-STOCK-0113",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9174,
+        "variant_id": 5114,
+        "movement_type": "purchase",
+        "quantity_change": 13,
+        "reference_number": "KRA-DEMO-STOCK-0114",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9175,
+        "variant_id": 5115,
+        "movement_type": "purchase",
+        "quantity_change": 16,
+        "reference_number": "KRA-DEMO-STOCK-0115",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9176,
+        "variant_id": 5116,
+        "movement_type": "purchase",
+        "quantity_change": 11,
+        "reference_number": "KRA-DEMO-STOCK-0116",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9177,
+        "variant_id": 5117,
+        "movement_type": "purchase",
+        "quantity_change": 14,
+        "reference_number": "KRA-DEMO-STOCK-0117",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9178,
+        "variant_id": 5118,
+        "movement_type": "purchase",
+        "quantity_change": 17,
+        "reference_number": "KRA-DEMO-STOCK-0118",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9179,
+        "variant_id": 5119,
+        "movement_type": "purchase",
+        "quantity_change": 20,
+        "reference_number": "KRA-DEMO-STOCK-0119",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9180,
+        "variant_id": 5120,
+        "movement_type": "purchase",
+        "quantity_change": 23,
+        "reference_number": "KRA-DEMO-STOCK-0120",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9181,
+        "variant_id": 5121,
+        "movement_type": "purchase",
+        "quantity_change": 18,
+        "reference_number": "KRA-DEMO-STOCK-0121",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9182,
+        "variant_id": 5122,
+        "movement_type": "purchase",
+        "quantity_change": 21,
+        "reference_number": "KRA-DEMO-STOCK-0122",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9183,
+        "variant_id": 5123,
+        "movement_type": "purchase",
+        "quantity_change": 24,
+        "reference_number": "KRA-DEMO-STOCK-0123",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9184,
+        "variant_id": 5124,
+        "movement_type": "purchase",
+        "quantity_change": 27,
+        "reference_number": "KRA-DEMO-STOCK-0124",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9185,
+        "variant_id": 5125,
+        "movement_type": "purchase",
+        "quantity_change": 30,
+        "reference_number": "KRA-DEMO-STOCK-0125",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9186,
+        "variant_id": 5126,
+        "movement_type": "purchase",
+        "quantity_change": 25,
+        "reference_number": "KRA-DEMO-STOCK-0126",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9187,
+        "variant_id": 5127,
+        "movement_type": "purchase",
+        "quantity_change": 28,
+        "reference_number": "KRA-DEMO-STOCK-0127",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9188,
+        "variant_id": 5128,
+        "movement_type": "purchase",
+        "quantity_change": 31,
+        "reference_number": "KRA-DEMO-STOCK-0128",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9189,
+        "variant_id": 5129,
+        "movement_type": "purchase",
+        "quantity_change": 34,
+        "reference_number": "KRA-DEMO-STOCK-0129",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9190,
+        "variant_id": 5130,
+        "movement_type": "purchase",
+        "quantity_change": 37,
+        "reference_number": "KRA-DEMO-STOCK-0130",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9191,
+        "variant_id": 5131,
+        "movement_type": "purchase",
+        "quantity_change": 32,
+        "reference_number": "KRA-DEMO-STOCK-0131",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9192,
+        "variant_id": 5132,
+        "movement_type": "purchase",
+        "quantity_change": 35,
+        "reference_number": "KRA-DEMO-STOCK-0132",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9193,
+        "variant_id": 5133,
+        "movement_type": "purchase",
+        "quantity_change": 38,
+        "reference_number": "KRA-DEMO-STOCK-0133",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9194,
+        "variant_id": 5134,
+        "movement_type": "purchase",
+        "quantity_change": 41,
+        "reference_number": "KRA-DEMO-STOCK-0134",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9195,
+        "variant_id": 5135,
+        "movement_type": "purchase",
+        "quantity_change": 44,
+        "reference_number": "KRA-DEMO-STOCK-0135",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9196,
+        "variant_id": 5136,
+        "movement_type": "purchase",
+        "quantity_change": 39,
+        "reference_number": "KRA-DEMO-STOCK-0136",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9197,
+        "variant_id": 5137,
+        "movement_type": "purchase",
+        "quantity_change": 42,
+        "reference_number": "KRA-DEMO-STOCK-0137",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9198,
+        "variant_id": 5138,
+        "movement_type": "purchase",
+        "quantity_change": 45,
+        "reference_number": "KRA-DEMO-STOCK-0138",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9199,
+        "variant_id": 5139,
+        "movement_type": "purchase",
+        "quantity_change": 48,
+        "reference_number": "KRA-DEMO-STOCK-0139",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9200,
+        "variant_id": 5140,
+        "movement_type": "purchase",
+        "quantity_change": 51,
+        "reference_number": "KRA-DEMO-STOCK-0140",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9201,
+        "variant_id": 5141,
+        "movement_type": "purchase",
+        "quantity_change": 46,
+        "reference_number": "KRA-DEMO-STOCK-0141",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9202,
+        "variant_id": 5142,
+        "movement_type": "purchase",
+        "quantity_change": 49,
+        "reference_number": "KRA-DEMO-STOCK-0142",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9203,
+        "variant_id": 5143,
+        "movement_type": "purchase",
+        "quantity_change": 52,
+        "reference_number": "KRA-DEMO-STOCK-0143",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9204,
+        "variant_id": 5144,
+        "movement_type": "purchase",
+        "quantity_change": 55,
+        "reference_number": "KRA-DEMO-STOCK-0144",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9205,
+        "variant_id": 5145,
+        "movement_type": "purchase",
+        "quantity_change": 58,
+        "reference_number": "KRA-DEMO-STOCK-0145",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9206,
+        "variant_id": 5146,
+        "movement_type": "purchase",
+        "quantity_change": 53,
+        "reference_number": "KRA-DEMO-STOCK-0146",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9207,
+        "variant_id": 5147,
+        "movement_type": "purchase",
+        "quantity_change": 56,
+        "reference_number": "KRA-DEMO-STOCK-0147",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9208,
+        "variant_id": 5148,
+        "movement_type": "purchase",
+        "quantity_change": 59,
+        "reference_number": "KRA-DEMO-STOCK-0148",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9209,
+        "variant_id": 5149,
+        "movement_type": "purchase",
+        "quantity_change": 62,
+        "reference_number": "KRA-DEMO-STOCK-0149",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9210,
+        "variant_id": 5150,
+        "movement_type": "purchase",
+        "quantity_change": 10,
+        "reference_number": "KRA-DEMO-STOCK-0150",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9211,
+        "variant_id": 5151,
+        "movement_type": "purchase",
+        "quantity_change": 60,
+        "reference_number": "KRA-DEMO-STOCK-0151",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9212,
+        "variant_id": 5152,
+        "movement_type": "purchase",
+        "quantity_change": 8,
+        "reference_number": "KRA-DEMO-STOCK-0152",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9213,
+        "variant_id": 5153,
+        "movement_type": "purchase",
+        "quantity_change": 11,
+        "reference_number": "KRA-DEMO-STOCK-0153",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9214,
+        "variant_id": 5154,
+        "movement_type": "purchase",
+        "quantity_change": 14,
+        "reference_number": "KRA-DEMO-STOCK-0154",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9215,
+        "variant_id": 5155,
+        "movement_type": "purchase",
+        "quantity_change": 17,
+        "reference_number": "KRA-DEMO-STOCK-0155",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9216,
+        "variant_id": 5156,
+        "movement_type": "purchase",
+        "quantity_change": 12,
+        "reference_number": "KRA-DEMO-STOCK-0156",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9217,
+        "variant_id": 5157,
+        "movement_type": "purchase",
+        "quantity_change": 15,
+        "reference_number": "KRA-DEMO-STOCK-0157",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9218,
+        "variant_id": 5158,
+        "movement_type": "purchase",
+        "quantity_change": 18,
+        "reference_number": "KRA-DEMO-STOCK-0158",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9219,
+        "variant_id": 5159,
+        "movement_type": "purchase",
+        "quantity_change": 21,
+        "reference_number": "KRA-DEMO-STOCK-0159",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9220,
+        "variant_id": 5160,
+        "movement_type": "purchase",
+        "quantity_change": 24,
+        "reference_number": "KRA-DEMO-STOCK-0160",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9221,
+        "variant_id": 5161,
+        "movement_type": "purchase",
+        "quantity_change": 19,
+        "reference_number": "KRA-DEMO-STOCK-0161",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9222,
+        "variant_id": 5162,
+        "movement_type": "purchase",
+        "quantity_change": 22,
+        "reference_number": "KRA-DEMO-STOCK-0162",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9223,
+        "variant_id": 5163,
+        "movement_type": "purchase",
+        "quantity_change": 25,
+        "reference_number": "KRA-DEMO-STOCK-0163",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9224,
+        "variant_id": 5164,
+        "movement_type": "purchase",
+        "quantity_change": 28,
+        "reference_number": "KRA-DEMO-STOCK-0164",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9225,
+        "variant_id": 5165,
+        "movement_type": "purchase",
+        "quantity_change": 31,
+        "reference_number": "KRA-DEMO-STOCK-0165",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9226,
+        "variant_id": 5166,
+        "movement_type": "purchase",
+        "quantity_change": 26,
+        "reference_number": "KRA-DEMO-STOCK-0166",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9227,
+        "variant_id": 5167,
+        "movement_type": "purchase",
+        "quantity_change": 29,
+        "reference_number": "KRA-DEMO-STOCK-0167",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9228,
+        "variant_id": 5168,
+        "movement_type": "purchase",
+        "quantity_change": 32,
+        "reference_number": "KRA-DEMO-STOCK-0168",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9229,
+        "variant_id": 5169,
+        "movement_type": "purchase",
+        "quantity_change": 35,
+        "reference_number": "KRA-DEMO-STOCK-0169",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9230,
+        "variant_id": 5170,
+        "movement_type": "purchase",
+        "quantity_change": 38,
+        "reference_number": "KRA-DEMO-STOCK-0170",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9231,
+        "variant_id": 5171,
+        "movement_type": "purchase",
+        "quantity_change": 33,
+        "reference_number": "KRA-DEMO-STOCK-0171",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9232,
+        "variant_id": 5172,
+        "movement_type": "purchase",
+        "quantity_change": 36,
+        "reference_number": "KRA-DEMO-STOCK-0172",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9233,
+        "variant_id": 5173,
+        "movement_type": "purchase",
+        "quantity_change": 39,
+        "reference_number": "KRA-DEMO-STOCK-0173",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9234,
+        "variant_id": 5174,
+        "movement_type": "purchase",
+        "quantity_change": 42,
+        "reference_number": "KRA-DEMO-STOCK-0174",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9235,
+        "variant_id": 5175,
+        "movement_type": "purchase",
+        "quantity_change": 45,
+        "reference_number": "KRA-DEMO-STOCK-0175",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9236,
+        "variant_id": 5176,
+        "movement_type": "purchase",
+        "quantity_change": 40,
+        "reference_number": "KRA-DEMO-STOCK-0176",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9237,
+        "variant_id": 5177,
+        "movement_type": "purchase",
+        "quantity_change": 43,
+        "reference_number": "KRA-DEMO-STOCK-0177",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9238,
+        "variant_id": 5178,
+        "movement_type": "purchase",
+        "quantity_change": 46,
+        "reference_number": "KRA-DEMO-STOCK-0178",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9239,
+        "variant_id": 5179,
+        "movement_type": "purchase",
+        "quantity_change": 49,
+        "reference_number": "KRA-DEMO-STOCK-0179",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9240,
+        "variant_id": 5180,
+        "movement_type": "purchase",
+        "quantity_change": 52,
+        "reference_number": "KRA-DEMO-STOCK-0180",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9241,
+        "variant_id": 5181,
+        "movement_type": "purchase",
+        "quantity_change": 47,
+        "reference_number": "KRA-DEMO-STOCK-0181",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9242,
+        "variant_id": 5182,
+        "movement_type": "purchase",
+        "quantity_change": 50,
+        "reference_number": "KRA-DEMO-STOCK-0182",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9243,
+        "variant_id": 5183,
+        "movement_type": "purchase",
+        "quantity_change": 53,
+        "reference_number": "KRA-DEMO-STOCK-0183",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9244,
+        "variant_id": 5184,
+        "movement_type": "purchase",
+        "quantity_change": 56,
+        "reference_number": "KRA-DEMO-STOCK-0184",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9245,
+        "variant_id": 5185,
+        "movement_type": "purchase",
+        "quantity_change": 59,
+        "reference_number": "KRA-DEMO-STOCK-0185",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9246,
+        "variant_id": 5186,
+        "movement_type": "purchase",
+        "quantity_change": 54,
+        "reference_number": "KRA-DEMO-STOCK-0186",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9247,
+        "variant_id": 5187,
+        "movement_type": "purchase",
+        "quantity_change": 57,
+        "reference_number": "KRA-DEMO-STOCK-0187",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9248,
+        "variant_id": 5188,
+        "movement_type": "purchase",
+        "quantity_change": 60,
+        "reference_number": "KRA-DEMO-STOCK-0188",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9249,
+        "variant_id": 5189,
+        "movement_type": "purchase",
+        "quantity_change": 8,
+        "reference_number": "KRA-DEMO-STOCK-0189",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9250,
+        "variant_id": 5190,
+        "movement_type": "purchase",
+        "quantity_change": 11,
+        "reference_number": "KRA-DEMO-STOCK-0190",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9251,
+        "variant_id": 5191,
+        "movement_type": "purchase",
+        "quantity_change": 61,
+        "reference_number": "KRA-DEMO-STOCK-0191",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9252,
+        "variant_id": 5192,
+        "movement_type": "purchase",
+        "quantity_change": 9,
+        "reference_number": "KRA-DEMO-STOCK-0192",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9253,
+        "variant_id": 5193,
+        "movement_type": "purchase",
+        "quantity_change": 12,
+        "reference_number": "KRA-DEMO-STOCK-0193",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9254,
+        "variant_id": 5194,
+        "movement_type": "purchase",
+        "quantity_change": 15,
+        "reference_number": "KRA-DEMO-STOCK-0194",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9255,
+        "variant_id": 5195,
+        "movement_type": "purchase",
+        "quantity_change": 18,
+        "reference_number": "KRA-DEMO-STOCK-0195",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9256,
+        "variant_id": 5196,
+        "movement_type": "purchase",
+        "quantity_change": 13,
+        "reference_number": "KRA-DEMO-STOCK-0196",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9257,
+        "variant_id": 5197,
+        "movement_type": "purchase",
+        "quantity_change": 16,
+        "reference_number": "KRA-DEMO-STOCK-0197",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9258,
+        "variant_id": 5198,
+        "movement_type": "purchase",
+        "quantity_change": 19,
+        "reference_number": "KRA-DEMO-STOCK-0198",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9259,
+        "variant_id": 5199,
+        "movement_type": "purchase",
+        "quantity_change": 22,
+        "reference_number": "KRA-DEMO-STOCK-0199",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9260,
+        "variant_id": 5200,
+        "movement_type": "purchase",
+        "quantity_change": 25,
+        "reference_number": "KRA-DEMO-STOCK-0200",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9261,
+        "variant_id": 5201,
+        "movement_type": "purchase",
+        "quantity_change": 20,
+        "reference_number": "KRA-DEMO-STOCK-0201",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9262,
+        "variant_id": 5202,
+        "movement_type": "purchase",
+        "quantity_change": 23,
+        "reference_number": "KRA-DEMO-STOCK-0202",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9263,
+        "variant_id": 5203,
+        "movement_type": "purchase",
+        "quantity_change": 26,
+        "reference_number": "KRA-DEMO-STOCK-0203",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9264,
+        "variant_id": 5204,
+        "movement_type": "purchase",
+        "quantity_change": 29,
+        "reference_number": "KRA-DEMO-STOCK-0204",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9265,
+        "variant_id": 5205,
+        "movement_type": "purchase",
+        "quantity_change": 32,
+        "reference_number": "KRA-DEMO-STOCK-0205",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9266,
+        "variant_id": 5206,
+        "movement_type": "purchase",
+        "quantity_change": 27,
+        "reference_number": "KRA-DEMO-STOCK-0206",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9267,
+        "variant_id": 5207,
+        "movement_type": "purchase",
+        "quantity_change": 30,
+        "reference_number": "KRA-DEMO-STOCK-0207",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9268,
+        "variant_id": 5208,
+        "movement_type": "purchase",
+        "quantity_change": 33,
+        "reference_number": "KRA-DEMO-STOCK-0208",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9269,
+        "variant_id": 5209,
+        "movement_type": "purchase",
+        "quantity_change": 36,
+        "reference_number": "KRA-DEMO-STOCK-0209",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9270,
+        "variant_id": 5210,
+        "movement_type": "purchase",
+        "quantity_change": 39,
+        "reference_number": "KRA-DEMO-STOCK-0210",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9271,
+        "variant_id": 5211,
+        "movement_type": "purchase",
+        "quantity_change": 34,
+        "reference_number": "KRA-DEMO-STOCK-0211",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9272,
+        "variant_id": 5212,
+        "movement_type": "purchase",
+        "quantity_change": 37,
+        "reference_number": "KRA-DEMO-STOCK-0212",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9273,
+        "variant_id": 5213,
+        "movement_type": "purchase",
+        "quantity_change": 40,
+        "reference_number": "KRA-DEMO-STOCK-0213",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9274,
+        "variant_id": 5214,
+        "movement_type": "purchase",
+        "quantity_change": 43,
+        "reference_number": "KRA-DEMO-STOCK-0214",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9275,
+        "variant_id": 5215,
+        "movement_type": "purchase",
+        "quantity_change": 46,
+        "reference_number": "KRA-DEMO-STOCK-0215",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9276,
+        "variant_id": 5216,
+        "movement_type": "purchase",
+        "quantity_change": 41,
+        "reference_number": "KRA-DEMO-STOCK-0216",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9277,
+        "variant_id": 5217,
+        "movement_type": "purchase",
+        "quantity_change": 44,
+        "reference_number": "KRA-DEMO-STOCK-0217",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9278,
+        "variant_id": 5218,
+        "movement_type": "purchase",
+        "quantity_change": 47,
+        "reference_number": "KRA-DEMO-STOCK-0218",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9279,
+        "variant_id": 5219,
+        "movement_type": "purchase",
+        "quantity_change": 50,
+        "reference_number": "KRA-DEMO-STOCK-0219",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9280,
+        "variant_id": 5220,
+        "movement_type": "purchase",
+        "quantity_change": 53,
+        "reference_number": "KRA-DEMO-STOCK-0220",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9281,
+        "variant_id": 5221,
+        "movement_type": "purchase",
+        "quantity_change": 48,
+        "reference_number": "KRA-DEMO-STOCK-0221",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9282,
+        "variant_id": 5222,
+        "movement_type": "purchase",
+        "quantity_change": 51,
+        "reference_number": "KRA-DEMO-STOCK-0222",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9283,
+        "variant_id": 5223,
+        "movement_type": "purchase",
+        "quantity_change": 54,
+        "reference_number": "KRA-DEMO-STOCK-0223",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9284,
+        "variant_id": 5224,
+        "movement_type": "purchase",
+        "quantity_change": 57,
+        "reference_number": "KRA-DEMO-STOCK-0224",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9285,
+        "variant_id": 5225,
+        "movement_type": "purchase",
+        "quantity_change": 60,
+        "reference_number": "KRA-DEMO-STOCK-0225",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9286,
+        "variant_id": 5226,
+        "movement_type": "purchase",
+        "quantity_change": 55,
+        "reference_number": "KRA-DEMO-STOCK-0226",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9287,
+        "variant_id": 5227,
+        "movement_type": "purchase",
+        "quantity_change": 58,
+        "reference_number": "KRA-DEMO-STOCK-0227",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9288,
+        "variant_id": 5228,
+        "movement_type": "purchase",
+        "quantity_change": 61,
+        "reference_number": "KRA-DEMO-STOCK-0228",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9289,
+        "variant_id": 5229,
+        "movement_type": "purchase",
+        "quantity_change": 9,
+        "reference_number": "KRA-DEMO-STOCK-0229",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9290,
+        "variant_id": 5230,
+        "movement_type": "purchase",
+        "quantity_change": 12,
+        "reference_number": "KRA-DEMO-STOCK-0230",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9291,
+        "variant_id": 5231,
+        "movement_type": "purchase",
+        "quantity_change": 62,
+        "reference_number": "KRA-DEMO-STOCK-0231",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9292,
+        "variant_id": 5232,
+        "movement_type": "purchase",
+        "quantity_change": 10,
+        "reference_number": "KRA-DEMO-STOCK-0232",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9293,
+        "variant_id": 5233,
+        "movement_type": "purchase",
+        "quantity_change": 13,
+        "reference_number": "KRA-DEMO-STOCK-0233",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9294,
+        "variant_id": 5234,
+        "movement_type": "purchase",
+        "quantity_change": 16,
+        "reference_number": "KRA-DEMO-STOCK-0234",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9295,
+        "variant_id": 5235,
+        "movement_type": "purchase",
+        "quantity_change": 19,
+        "reference_number": "KRA-DEMO-STOCK-0235",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9296,
+        "variant_id": 5236,
+        "movement_type": "purchase",
+        "quantity_change": 14,
+        "reference_number": "KRA-DEMO-STOCK-0236",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9297,
+        "variant_id": 5237,
+        "movement_type": "purchase",
+        "quantity_change": 17,
+        "reference_number": "KRA-DEMO-STOCK-0237",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9298,
+        "variant_id": 5238,
+        "movement_type": "purchase",
+        "quantity_change": 20,
+        "reference_number": "KRA-DEMO-STOCK-0238",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9299,
+        "variant_id": 5239,
+        "movement_type": "purchase",
+        "quantity_change": 23,
+        "reference_number": "KRA-DEMO-STOCK-0239",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9300,
+        "variant_id": 5240,
+        "movement_type": "purchase",
+        "quantity_change": 26,
+        "reference_number": "KRA-DEMO-STOCK-0240",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9301,
+        "variant_id": 5241,
+        "movement_type": "purchase",
+        "quantity_change": 21,
+        "reference_number": "KRA-DEMO-STOCK-0241",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9302,
+        "variant_id": 5242,
+        "movement_type": "purchase",
+        "quantity_change": 24,
+        "reference_number": "KRA-DEMO-STOCK-0242",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9303,
+        "variant_id": 5243,
+        "movement_type": "purchase",
+        "quantity_change": 27,
+        "reference_number": "KRA-DEMO-STOCK-0243",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9304,
+        "variant_id": 5244,
+        "movement_type": "purchase",
+        "quantity_change": 30,
+        "reference_number": "KRA-DEMO-STOCK-0244",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9305,
+        "variant_id": 5245,
+        "movement_type": "purchase",
+        "quantity_change": 33,
+        "reference_number": "KRA-DEMO-STOCK-0245",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9306,
+        "variant_id": 5246,
+        "movement_type": "purchase",
+        "quantity_change": 28,
+        "reference_number": "KRA-DEMO-STOCK-0246",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9307,
+        "variant_id": 5247,
+        "movement_type": "purchase",
+        "quantity_change": 31,
+        "reference_number": "KRA-DEMO-STOCK-0247",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9308,
+        "variant_id": 5248,
+        "movement_type": "purchase",
+        "quantity_change": 34,
+        "reference_number": "KRA-DEMO-STOCK-0248",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9309,
+        "variant_id": 5249,
+        "movement_type": "purchase",
+        "quantity_change": 37,
+        "reference_number": "KRA-DEMO-STOCK-0249",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9310,
+        "variant_id": 5250,
+        "movement_type": "purchase",
+        "quantity_change": 40,
+        "reference_number": "KRA-DEMO-STOCK-0250",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9311,
+        "variant_id": 5251,
+        "movement_type": "purchase",
+        "quantity_change": 35,
+        "reference_number": "KRA-DEMO-STOCK-0251",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9312,
+        "variant_id": 5252,
+        "movement_type": "purchase",
+        "quantity_change": 38,
+        "reference_number": "KRA-DEMO-STOCK-0252",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9313,
+        "variant_id": 5253,
+        "movement_type": "purchase",
+        "quantity_change": 41,
+        "reference_number": "KRA-DEMO-STOCK-0253",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9314,
+        "variant_id": 5254,
+        "movement_type": "purchase",
+        "quantity_change": 44,
+        "reference_number": "KRA-DEMO-STOCK-0254",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9315,
+        "variant_id": 5255,
+        "movement_type": "purchase",
+        "quantity_change": 47,
+        "reference_number": "KRA-DEMO-STOCK-0255",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9316,
+        "variant_id": 5256,
+        "movement_type": "purchase",
+        "quantity_change": 42,
+        "reference_number": "KRA-DEMO-STOCK-0256",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9317,
+        "variant_id": 5257,
+        "movement_type": "purchase",
+        "quantity_change": 45,
+        "reference_number": "KRA-DEMO-STOCK-0257",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9318,
+        "variant_id": 5258,
+        "movement_type": "purchase",
+        "quantity_change": 48,
+        "reference_number": "KRA-DEMO-STOCK-0258",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9319,
+        "variant_id": 5259,
+        "movement_type": "purchase",
+        "quantity_change": 51,
+        "reference_number": "KRA-DEMO-STOCK-0259",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9320,
+        "variant_id": 5260,
+        "movement_type": "purchase",
+        "quantity_change": 54,
+        "reference_number": "KRA-DEMO-STOCK-0260",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9321,
+        "variant_id": 5261,
+        "movement_type": "purchase",
+        "quantity_change": 49,
+        "reference_number": "KRA-DEMO-STOCK-0261",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9322,
+        "variant_id": 5262,
+        "movement_type": "purchase",
+        "quantity_change": 52,
+        "reference_number": "KRA-DEMO-STOCK-0262",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9323,
+        "variant_id": 5263,
+        "movement_type": "purchase",
+        "quantity_change": 55,
+        "reference_number": "KRA-DEMO-STOCK-0263",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9324,
+        "variant_id": 5264,
+        "movement_type": "purchase",
+        "quantity_change": 58,
+        "reference_number": "KRA-DEMO-STOCK-0264",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9325,
+        "variant_id": 5265,
+        "movement_type": "purchase",
+        "quantity_change": 61,
+        "reference_number": "KRA-DEMO-STOCK-0265",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9326,
+        "variant_id": 5266,
+        "movement_type": "purchase",
+        "quantity_change": 56,
+        "reference_number": "KRA-DEMO-STOCK-0266",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9327,
+        "variant_id": 5267,
+        "movement_type": "purchase",
+        "quantity_change": 59,
+        "reference_number": "KRA-DEMO-STOCK-0267",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9328,
+        "variant_id": 5268,
+        "movement_type": "purchase",
+        "quantity_change": 62,
+        "reference_number": "KRA-DEMO-STOCK-0268",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9329,
+        "variant_id": 5269,
+        "movement_type": "purchase",
+        "quantity_change": 10,
+        "reference_number": "KRA-DEMO-STOCK-0269",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9330,
+        "variant_id": 5270,
+        "movement_type": "purchase",
+        "quantity_change": 13,
+        "reference_number": "KRA-DEMO-STOCK-0270",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9331,
+        "variant_id": 5271,
+        "movement_type": "purchase",
+        "quantity_change": 8,
+        "reference_number": "KRA-DEMO-STOCK-0271",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9332,
+        "variant_id": 5272,
+        "movement_type": "purchase",
+        "quantity_change": 11,
+        "reference_number": "KRA-DEMO-STOCK-0272",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9333,
+        "variant_id": 5273,
+        "movement_type": "purchase",
+        "quantity_change": 14,
+        "reference_number": "KRA-DEMO-STOCK-0273",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9334,
+        "variant_id": 5274,
+        "movement_type": "purchase",
+        "quantity_change": 17,
+        "reference_number": "KRA-DEMO-STOCK-0274",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9335,
+        "variant_id": 5275,
+        "movement_type": "purchase",
+        "quantity_change": 20,
+        "reference_number": "KRA-DEMO-STOCK-0275",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9336,
+        "variant_id": 5276,
+        "movement_type": "purchase",
+        "quantity_change": 15,
+        "reference_number": "KRA-DEMO-STOCK-0276",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9337,
+        "variant_id": 5277,
+        "movement_type": "purchase",
+        "quantity_change": 18,
+        "reference_number": "KRA-DEMO-STOCK-0277",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9338,
+        "variant_id": 5278,
+        "movement_type": "purchase",
+        "quantity_change": 21,
+        "reference_number": "KRA-DEMO-STOCK-0278",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9339,
+        "variant_id": 5279,
+        "movement_type": "purchase",
+        "quantity_change": 24,
+        "reference_number": "KRA-DEMO-STOCK-0279",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9340,
+        "variant_id": 5280,
+        "movement_type": "purchase",
+        "quantity_change": 27,
+        "reference_number": "KRA-DEMO-STOCK-0280",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9341,
+        "variant_id": 5281,
+        "movement_type": "purchase",
+        "quantity_change": 22,
+        "reference_number": "KRA-DEMO-STOCK-0281",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9342,
+        "variant_id": 5282,
+        "movement_type": "purchase",
+        "quantity_change": 25,
+        "reference_number": "KRA-DEMO-STOCK-0282",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9343,
+        "variant_id": 5283,
+        "movement_type": "purchase",
+        "quantity_change": 28,
+        "reference_number": "KRA-DEMO-STOCK-0283",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9344,
+        "variant_id": 5284,
+        "movement_type": "purchase",
+        "quantity_change": 31,
+        "reference_number": "KRA-DEMO-STOCK-0284",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9345,
+        "variant_id": 5285,
+        "movement_type": "purchase",
+        "quantity_change": 34,
+        "reference_number": "KRA-DEMO-STOCK-0285",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9346,
+        "variant_id": 5286,
+        "movement_type": "purchase",
+        "quantity_change": 29,
+        "reference_number": "KRA-DEMO-STOCK-0286",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9347,
+        "variant_id": 5287,
+        "movement_type": "purchase",
+        "quantity_change": 32,
+        "reference_number": "KRA-DEMO-STOCK-0287",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9348,
+        "variant_id": 5288,
+        "movement_type": "purchase",
+        "quantity_change": 35,
+        "reference_number": "KRA-DEMO-STOCK-0288",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9349,
+        "variant_id": 5289,
+        "movement_type": "purchase",
+        "quantity_change": 38,
+        "reference_number": "KRA-DEMO-STOCK-0289",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9350,
+        "variant_id": 5290,
+        "movement_type": "purchase",
+        "quantity_change": 41,
+        "reference_number": "KRA-DEMO-STOCK-0290",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9351,
+        "variant_id": 5291,
+        "movement_type": "purchase",
+        "quantity_change": 36,
+        "reference_number": "KRA-DEMO-STOCK-0291",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9352,
+        "variant_id": 5292,
+        "movement_type": "purchase",
+        "quantity_change": 39,
+        "reference_number": "KRA-DEMO-STOCK-0292",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9353,
+        "variant_id": 5293,
+        "movement_type": "purchase",
+        "quantity_change": 42,
+        "reference_number": "KRA-DEMO-STOCK-0293",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9354,
+        "variant_id": 5294,
+        "movement_type": "purchase",
+        "quantity_change": 45,
+        "reference_number": "KRA-DEMO-STOCK-0294",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9355,
+        "variant_id": 5295,
+        "movement_type": "purchase",
+        "quantity_change": 48,
+        "reference_number": "KRA-DEMO-STOCK-0295",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9356,
+        "variant_id": 5296,
+        "movement_type": "purchase",
+        "quantity_change": 43,
+        "reference_number": "KRA-DEMO-STOCK-0296",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9357,
+        "variant_id": 5297,
+        "movement_type": "purchase",
+        "quantity_change": 46,
+        "reference_number": "KRA-DEMO-STOCK-0297",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9358,
+        "variant_id": 5298,
+        "movement_type": "purchase",
+        "quantity_change": 49,
+        "reference_number": "KRA-DEMO-STOCK-0298",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9359,
+        "variant_id": 5299,
+        "movement_type": "purchase",
+        "quantity_change": 52,
+        "reference_number": "KRA-DEMO-STOCK-0299",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9360,
+        "variant_id": 5300,
+        "movement_type": "purchase",
+        "quantity_change": 55,
+        "reference_number": "KRA-DEMO-STOCK-0300",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9361,
+        "variant_id": 5301,
+        "movement_type": "purchase",
+        "quantity_change": 50,
+        "reference_number": "KRA-DEMO-STOCK-0301",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9362,
+        "variant_id": 5302,
+        "movement_type": "purchase",
+        "quantity_change": 53,
+        "reference_number": "KRA-DEMO-STOCK-0302",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9363,
+        "variant_id": 5303,
+        "movement_type": "purchase",
+        "quantity_change": 56,
+        "reference_number": "KRA-DEMO-STOCK-0303",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9364,
+        "variant_id": 5304,
+        "movement_type": "purchase",
+        "quantity_change": 59,
+        "reference_number": "KRA-DEMO-STOCK-0304",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9365,
+        "variant_id": 5305,
+        "movement_type": "purchase",
+        "quantity_change": 62,
+        "reference_number": "KRA-DEMO-STOCK-0305",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9366,
+        "variant_id": 5306,
+        "movement_type": "purchase",
+        "quantity_change": 57,
+        "reference_number": "KRA-DEMO-STOCK-0306",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9367,
+        "variant_id": 5307,
+        "movement_type": "purchase",
+        "quantity_change": 60,
+        "reference_number": "KRA-DEMO-STOCK-0307",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9368,
+        "variant_id": 5308,
+        "movement_type": "purchase",
+        "quantity_change": 8,
+        "reference_number": "KRA-DEMO-STOCK-0308",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9369,
+        "variant_id": 5309,
+        "movement_type": "purchase",
+        "quantity_change": 11,
+        "reference_number": "KRA-DEMO-STOCK-0309",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9370,
+        "variant_id": 5310,
+        "movement_type": "purchase",
+        "quantity_change": 14,
+        "reference_number": "KRA-DEMO-STOCK-0310",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9371,
+        "variant_id": 5311,
+        "movement_type": "purchase",
+        "quantity_change": 9,
+        "reference_number": "KRA-DEMO-STOCK-0311",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9372,
+        "variant_id": 5312,
+        "movement_type": "purchase",
+        "quantity_change": 12,
+        "reference_number": "KRA-DEMO-STOCK-0312",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9373,
+        "variant_id": 5313,
+        "movement_type": "purchase",
+        "quantity_change": 15,
+        "reference_number": "KRA-DEMO-STOCK-0313",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9374,
+        "variant_id": 5314,
+        "movement_type": "purchase",
+        "quantity_change": 18,
+        "reference_number": "KRA-DEMO-STOCK-0314",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9375,
+        "variant_id": 5315,
+        "movement_type": "purchase",
+        "quantity_change": 21,
+        "reference_number": "KRA-DEMO-STOCK-0315",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9376,
+        "variant_id": 5316,
+        "movement_type": "purchase",
+        "quantity_change": 16,
+        "reference_number": "KRA-DEMO-STOCK-0316",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9377,
+        "variant_id": 5317,
+        "movement_type": "purchase",
+        "quantity_change": 19,
+        "reference_number": "KRA-DEMO-STOCK-0317",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9378,
+        "variant_id": 5318,
+        "movement_type": "purchase",
+        "quantity_change": 22,
+        "reference_number": "KRA-DEMO-STOCK-0318",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9379,
+        "variant_id": 5319,
+        "movement_type": "purchase",
+        "quantity_change": 25,
+        "reference_number": "KRA-DEMO-STOCK-0319",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9380,
+        "variant_id": 5320,
+        "movement_type": "purchase",
+        "quantity_change": 28,
+        "reference_number": "KRA-DEMO-STOCK-0320",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9381,
+        "variant_id": 5321,
+        "movement_type": "purchase",
+        "quantity_change": 23,
+        "reference_number": "KRA-DEMO-STOCK-0321",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9382,
+        "variant_id": 5322,
+        "movement_type": "purchase",
+        "quantity_change": 26,
+        "reference_number": "KRA-DEMO-STOCK-0322",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9383,
+        "variant_id": 5323,
+        "movement_type": "purchase",
+        "quantity_change": 29,
+        "reference_number": "KRA-DEMO-STOCK-0323",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9384,
+        "variant_id": 5324,
+        "movement_type": "purchase",
+        "quantity_change": 32,
+        "reference_number": "KRA-DEMO-STOCK-0324",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9385,
+        "variant_id": 5325,
+        "movement_type": "purchase",
+        "quantity_change": 35,
+        "reference_number": "KRA-DEMO-STOCK-0325",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9386,
+        "variant_id": 5326,
+        "movement_type": "purchase",
+        "quantity_change": 30,
+        "reference_number": "KRA-DEMO-STOCK-0326",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9387,
+        "variant_id": 5327,
+        "movement_type": "purchase",
+        "quantity_change": 33,
+        "reference_number": "KRA-DEMO-STOCK-0327",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9388,
+        "variant_id": 5328,
+        "movement_type": "purchase",
+        "quantity_change": 36,
+        "reference_number": "KRA-DEMO-STOCK-0328",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9389,
+        "variant_id": 5329,
+        "movement_type": "purchase",
+        "quantity_change": 39,
+        "reference_number": "KRA-DEMO-STOCK-0329",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9390,
+        "variant_id": 5330,
+        "movement_type": "purchase",
+        "quantity_change": 42,
+        "reference_number": "KRA-DEMO-STOCK-0330",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9391,
+        "variant_id": 5331,
+        "movement_type": "purchase",
+        "quantity_change": 37,
+        "reference_number": "KRA-DEMO-STOCK-0331",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9392,
+        "variant_id": 5332,
+        "movement_type": "purchase",
+        "quantity_change": 40,
+        "reference_number": "KRA-DEMO-STOCK-0332",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9393,
+        "variant_id": 5333,
+        "movement_type": "purchase",
+        "quantity_change": 43,
+        "reference_number": "KRA-DEMO-STOCK-0333",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9394,
+        "variant_id": 5334,
+        "movement_type": "purchase",
+        "quantity_change": 46,
+        "reference_number": "KRA-DEMO-STOCK-0334",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9395,
+        "variant_id": 5335,
+        "movement_type": "purchase",
+        "quantity_change": 49,
+        "reference_number": "KRA-DEMO-STOCK-0335",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9396,
+        "variant_id": 5336,
+        "movement_type": "purchase",
+        "quantity_change": 44,
+        "reference_number": "KRA-DEMO-STOCK-0336",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9397,
+        "variant_id": 5337,
+        "movement_type": "purchase",
+        "quantity_change": 47,
+        "reference_number": "KRA-DEMO-STOCK-0337",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9398,
+        "variant_id": 5338,
+        "movement_type": "purchase",
+        "quantity_change": 50,
+        "reference_number": "KRA-DEMO-STOCK-0338",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9399,
+        "variant_id": 5339,
+        "movement_type": "purchase",
+        "quantity_change": 53,
+        "reference_number": "KRA-DEMO-STOCK-0339",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9400,
+        "variant_id": 5340,
+        "movement_type": "purchase",
+        "quantity_change": 56,
+        "reference_number": "KRA-DEMO-STOCK-0340",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9401,
+        "variant_id": 5341,
+        "movement_type": "purchase",
+        "quantity_change": 51,
+        "reference_number": "KRA-DEMO-STOCK-0341",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9402,
+        "variant_id": 5342,
+        "movement_type": "purchase",
+        "quantity_change": 54,
+        "reference_number": "KRA-DEMO-STOCK-0342",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9403,
+        "variant_id": 5343,
+        "movement_type": "purchase",
+        "quantity_change": 57,
+        "reference_number": "KRA-DEMO-STOCK-0343",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9404,
+        "variant_id": 5344,
+        "movement_type": "purchase",
+        "quantity_change": 60,
+        "reference_number": "KRA-DEMO-STOCK-0344",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9405,
+        "variant_id": 5345,
+        "movement_type": "purchase",
+        "quantity_change": 8,
+        "reference_number": "KRA-DEMO-STOCK-0345",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9406,
+        "variant_id": 5346,
+        "movement_type": "purchase",
+        "quantity_change": 58,
+        "reference_number": "KRA-DEMO-STOCK-0346",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9407,
+        "variant_id": 5347,
+        "movement_type": "purchase",
+        "quantity_change": 61,
+        "reference_number": "KRA-DEMO-STOCK-0347",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9408,
+        "variant_id": 5348,
+        "movement_type": "purchase",
+        "quantity_change": 9,
+        "reference_number": "KRA-DEMO-STOCK-0348",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9409,
+        "variant_id": 5349,
+        "movement_type": "purchase",
+        "quantity_change": 12,
+        "reference_number": "KRA-DEMO-STOCK-0349",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9410,
+        "variant_id": 5350,
+        "movement_type": "purchase",
+        "quantity_change": 15,
+        "reference_number": "KRA-DEMO-STOCK-0350",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9411,
+        "variant_id": 5351,
+        "movement_type": "purchase",
+        "quantity_change": 10,
+        "reference_number": "KRA-DEMO-STOCK-0351",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9412,
+        "variant_id": 5352,
+        "movement_type": "purchase",
+        "quantity_change": 13,
+        "reference_number": "KRA-DEMO-STOCK-0352",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9413,
+        "variant_id": 5353,
+        "movement_type": "purchase",
+        "quantity_change": 16,
+        "reference_number": "KRA-DEMO-STOCK-0353",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9414,
+        "variant_id": 5354,
+        "movement_type": "purchase",
+        "quantity_change": 19,
+        "reference_number": "KRA-DEMO-STOCK-0354",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9415,
+        "variant_id": 5355,
+        "movement_type": "purchase",
+        "quantity_change": 22,
+        "reference_number": "KRA-DEMO-STOCK-0355",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9416,
+        "variant_id": 5356,
+        "movement_type": "purchase",
+        "quantity_change": 17,
+        "reference_number": "KRA-DEMO-STOCK-0356",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9417,
+        "variant_id": 5357,
+        "movement_type": "purchase",
+        "quantity_change": 20,
+        "reference_number": "KRA-DEMO-STOCK-0357",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9418,
+        "variant_id": 5358,
+        "movement_type": "purchase",
+        "quantity_change": 23,
+        "reference_number": "KRA-DEMO-STOCK-0358",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9419,
+        "variant_id": 5359,
+        "movement_type": "purchase",
+        "quantity_change": 26,
+        "reference_number": "KRA-DEMO-STOCK-0359",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9420,
+        "variant_id": 5360,
+        "movement_type": "purchase",
+        "quantity_change": 29,
+        "reference_number": "KRA-DEMO-STOCK-0360",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9421,
+        "variant_id": 5361,
+        "movement_type": "purchase",
+        "quantity_change": 24,
+        "reference_number": "KRA-DEMO-STOCK-0361",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9422,
+        "variant_id": 5362,
+        "movement_type": "purchase",
+        "quantity_change": 27,
+        "reference_number": "KRA-DEMO-STOCK-0362",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9423,
+        "variant_id": 5363,
+        "movement_type": "purchase",
+        "quantity_change": 30,
+        "reference_number": "KRA-DEMO-STOCK-0363",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9424,
+        "variant_id": 5364,
+        "movement_type": "purchase",
+        "quantity_change": 33,
+        "reference_number": "KRA-DEMO-STOCK-0364",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9425,
+        "variant_id": 5365,
+        "movement_type": "purchase",
+        "quantity_change": 36,
+        "reference_number": "KRA-DEMO-STOCK-0365",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9426,
+        "variant_id": 5366,
+        "movement_type": "purchase",
+        "quantity_change": 31,
+        "reference_number": "KRA-DEMO-STOCK-0366",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9427,
+        "variant_id": 5367,
+        "movement_type": "purchase",
+        "quantity_change": 34,
+        "reference_number": "KRA-DEMO-STOCK-0367",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9428,
+        "variant_id": 5368,
+        "movement_type": "purchase",
+        "quantity_change": 37,
+        "reference_number": "KRA-DEMO-STOCK-0368",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9429,
+        "variant_id": 5369,
+        "movement_type": "purchase",
+        "quantity_change": 40,
+        "reference_number": "KRA-DEMO-STOCK-0369",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9430,
+        "variant_id": 5370,
+        "movement_type": "purchase",
+        "quantity_change": 43,
+        "reference_number": "KRA-DEMO-STOCK-0370",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9431,
+        "variant_id": 5371,
+        "movement_type": "purchase",
+        "quantity_change": 38,
+        "reference_number": "KRA-DEMO-STOCK-0371",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9432,
+        "variant_id": 5372,
+        "movement_type": "purchase",
+        "quantity_change": 41,
+        "reference_number": "KRA-DEMO-STOCK-0372",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9433,
+        "variant_id": 5373,
+        "movement_type": "purchase",
+        "quantity_change": 44,
+        "reference_number": "KRA-DEMO-STOCK-0373",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9434,
+        "variant_id": 5374,
+        "movement_type": "purchase",
+        "quantity_change": 47,
+        "reference_number": "KRA-DEMO-STOCK-0374",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 9435,
+        "variant_id": 5375,
+        "movement_type": "purchase",
+        "quantity_change": 50,
+        "reference_number": "KRA-DEMO-STOCK-0375",
+        "notes": "Fictional demonstration opening stock.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    }
+]

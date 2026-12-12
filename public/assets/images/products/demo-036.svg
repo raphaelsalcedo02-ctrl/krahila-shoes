@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<title>Krahila Oxford Noir product preview</title>
+<rect width="1000" height="1000" fill="#F7F3EA"/>
+<rect x="55" y="55" width="890" height="890" fill="#C9A96E" stroke="#DDD4C1" stroke-width="4"/>
+<text x="500" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#242424">Krahila Oxford Noir</text>
+<text x="500" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" letter-spacing="3" fill="#77705F">PRODUCT PREVIEW - FORMAL SHOES</text>
+<path d='M225 336 C340 238 470 290 610 346 C700 382 820 400 820 450 L190 450 Z' fill='#24211D' stroke='#252525' stroke-width='16'/><path d='M190 450 L820 450 L855 492 L155 492 Z' fill='#252525'/><circle cx='0' cy='400' r='12' fill='#C9A96E'/>
+<rect x="55" y="820" width="890" height="125" fill="#242424"/>
+<text x="500" y="875" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" letter-spacing="2" fill="#F7F3EA">KRA-DEMO-036</text>
+<text x="500" y="912" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#D9D2C2">PHOTOGRAPH NOT YET SUPPLIED</text>
+</svg>

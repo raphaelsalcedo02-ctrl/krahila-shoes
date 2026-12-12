@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<title>Esquire Monk Strap product preview</title>
+<rect width="1000" height="1000" fill="#F7F3EA"/>
+<rect x="55" y="55" width="890" height="890" fill="#C9A96E" stroke="#DDD4C1" stroke-width="4"/>
+<text x="500" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#242424">Esquire Monk Strap</text>
+<text x="500" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" letter-spacing="3" fill="#77705F">PRODUCT PREVIEW - FORMAL SHOES</text>
+<path d='M225 354 C340 256 470 308 610 364 C700 400 820 418 820 468 L190 468 Z' fill='#24211D' stroke='#252525' stroke-width='16'/><path d='M190 468 L820 468 L855 510 L155 510 Z' fill='#252525'/><circle cx='66' cy='418' r='12' fill='#C9A96E'/>
+<rect x="55" y="820" width="890" height="125" fill="#242424"/>
+<text x="500" y="875" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" letter-spacing="2" fill="#F7F3EA">KRA-DEMO-042</text>
+<text x="500" y="912" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#D9D2C2">PHOTOGRAPH NOT YET SUPPLIED</text>
+</svg>

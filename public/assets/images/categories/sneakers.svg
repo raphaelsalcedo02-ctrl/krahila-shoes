@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<title>SNEAKERS category preview</title>
+<rect width="1000" height="1000" fill="#F7F3EA"/>
+<rect x="55" y="55" width="890" height="890" fill="#FFFFFF" stroke="#DDD4C1" stroke-width="4"/>
+<text x="500" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#242424">SNEAKERS</text>
+<path d="M210 540 C320 430 470 470 610 520 C720 560 820 590 820 650 L180 650 Z" fill="#D8C69A" stroke="#252525" stroke-width="18"/>
+<path d="M180 650 L820 650 L850 700 L150 700 Z" fill="#252525"/>
+<text x="500" y="870" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" letter-spacing="2" fill="#77705F">CATEGORY PREVIEW</text>
+</svg>

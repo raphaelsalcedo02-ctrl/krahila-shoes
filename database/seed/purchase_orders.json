@@ -1,0 +1,134 @@
+[
+    {
+        "id": 3001,
+        "supplier_id": 2001,
+        "po_number": "KRA-DEMO-PO-0001",
+        "order_date": "2026-11-01T08:00:00+08:00",
+        "status": "received",
+        "total_amount": "67889.25",
+        "notes": "Fictional demonstration purchase order.",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 3002,
+        "supplier_id": 2002,
+        "po_number": "KRA-DEMO-PO-0002",
+        "order_date": "2026-11-03T08:00:00+08:00",
+        "status": "received",
+        "total_amount": "84661.50",
+        "notes": "Fictional demonstration purchase order.",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 3003,
+        "supplier_id": 2003,
+        "po_number": "KRA-DEMO-PO-0003",
+        "order_date": "2026-11-05T08:00:00+08:00",
+        "status": "received",
+        "total_amount": "70083.75",
+        "notes": "Fictional demonstration purchase order.",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 3004,
+        "supplier_id": 2004,
+        "po_number": "KRA-DEMO-PO-0004",
+        "order_date": "2026-11-07T08:00:00+08:00",
+        "status": "pending",
+        "total_amount": "87956.00",
+        "notes": "Fictional demonstration purchase order.",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 3005,
+        "supplier_id": 2005,
+        "po_number": "KRA-DEMO-PO-0005",
+        "order_date": "2026-11-09T08:00:00+08:00",
+        "status": "received",
+        "total_amount": "116828.25",
+        "notes": "Fictional demonstration purchase order.",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 3006,
+        "supplier_id": 2006,
+        "po_number": "KRA-DEMO-PO-0006",
+        "order_date": "2026-11-11T08:00:00+08:00",
+        "status": "received",
+        "total_amount": "89050.50",
+        "notes": "Fictional demonstration purchase order.",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 3007,
+        "supplier_id": 2007,
+        "po_number": "KRA-DEMO-PO-0007",
+        "order_date": "2026-11-13T08:00:00+08:00",
+        "status": "received",
+        "total_amount": "151472.75",
+        "notes": "Fictional demonstration purchase order.",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 3008,
+        "supplier_id": 2008,
+        "po_number": "KRA-DEMO-PO-0008",
+        "order_date": "2026-11-15T08:00:00+08:00",
+        "status": "pending",
+        "total_amount": "126445.00",
+        "notes": "Fictional demonstration purchase order.",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 3009,
+        "supplier_id": 2009,
+        "po_number": "KRA-DEMO-PO-0009",
+        "order_date": "2026-11-17T08:00:00+08:00",
+        "status": "received",
+        "total_amount": "150092.25",
+        "notes": "Fictional demonstration purchase order.",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 3010,
+        "supplier_id": 2010,
+        "po_number": "KRA-DEMO-PO-0010",
+        "order_date": "2026-11-19T08:00:00+08:00",
+        "status": "received",
+        "total_amount": "96739.50",
+        "notes": "Fictional demonstration purchase order.",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 3011,
+        "supplier_id": 2001,
+        "po_number": "KRA-DEMO-PO-0011",
+        "order_date": "2026-11-21T08:00:00+08:00",
+        "status": "received",
+        "total_amount": "177036.75",
+        "notes": "Fictional demonstration purchase order.",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 3012,
+        "supplier_id": 2002,
+        "po_number": "KRA-DEMO-PO-0012",
+        "order_date": "2026-11-23T08:00:00+08:00",
+        "status": "pending",
+        "total_amount": "138534.00",
+        "notes": "Fictional demonstration purchase order.",
+        "local_seed_only": true,
+        "schema_unverified": true
+    }
+]

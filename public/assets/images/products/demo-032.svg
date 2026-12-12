@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<title>Avenue Cork Slip product preview</title>
+<rect width="1000" height="1000" fill="#F7F3EA"/>
+<rect x="55" y="55" width="890" height="890" fill="#FFFDF7" stroke="#DDD4C1" stroke-width="4"/>
+<text x="500" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#242424">Avenue Cork Slip</text>
+<text x="500" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" letter-spacing="3" fill="#77705F">PRODUCT PREVIEW - CASUAL SHOES</text>
+<path d='M210 348 C310 286 510 298 650 358 C740 396 820 418 820 468 L195 468 Z' fill='#A99A82' stroke='#252525' stroke-width='16'/><path d='M195 468 L820 468 L850 508 L165 508 Z' fill='#252525'/><path d='M360 346 C430 374 560 384 620 408' fill='none' stroke='#FFFDF7' stroke-width='12'/>
+<rect x="55" y="820" width="890" height="125" fill="#242424"/>
+<text x="500" y="875" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" letter-spacing="2" fill="#F7F3EA">KRA-DEMO-032</text>
+<text x="500" y="912" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#D9D2C2">PHOTOGRAPH NOT YET SUPPLIED</text>
+</svg>

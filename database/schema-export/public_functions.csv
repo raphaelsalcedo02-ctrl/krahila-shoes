@@ -1,0 +1,22 @@
+routine_schema,routine_name,arguments,result_type,language,volatility,security_definer,definition
+public,handle_new_user,,trigger,plpgsql,v,true,"CREATE OR REPLACE FUNCTION public.handle_new_user()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+BEGIN
+    INSERT INTO public.profiles (id, full_name, role)
+    VALUES (
+        NEW.id,
+        COALESCE(
+            NEW.raw_user_meta_data ->> 'full_name',
+            'New Customer'
+        ),
+        'customer'
+    );
+
+    RETURN NEW;
+END;
+$function$
+"

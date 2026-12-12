@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<title>Dapitan City Sandal product preview</title>
+<rect width="1000" height="1000" fill="#F7F3EA"/>
+<rect x="55" y="55" width="890" height="890" fill="#FFF8E9" stroke="#DDD4C1" stroke-width="4"/>
+<text x="500" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#242424">Dapitan City Sandal</text>
+<text x="500" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" letter-spacing="3" fill="#77705F">PRODUCT PREVIEW - SANDALS</text>
+<path d='M260 325 C390 265 610 265 740 325 L760 420 L240 420 Z' fill='#B58A62' stroke='#252525' stroke-width='16'/><path d='M240 420 L760 420 L790 458 L210 458 Z' fill='#252525'/><path d='M500 310 C470 358 430 392 390 432' fill='none' stroke='#FFFDF7' stroke-width='18'/><path d='M500 310 C530 358 570 392 610 432' fill='none' stroke='#FFFDF7' stroke-width='18'/>
+<rect x="55" y="820" width="890" height="125" fill="#242424"/>
+<text x="500" y="875" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" letter-spacing="2" fill="#F7F3EA">KRA-DEMO-075</text>
+<text x="500" y="912" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#D9D2C2">PHOTOGRAPH NOT YET SUPPLIED</text>
+</svg>

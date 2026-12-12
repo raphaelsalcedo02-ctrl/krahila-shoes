@@ -1,0 +1,112 @@
+[
+    {
+        "id": 2001,
+        "name": "Fictional Footwear Supply 01",
+        "contact_name": "Demo Representative 1",
+        "email": "supplier1@example.invalid",
+        "phone": "+63 900 000 0001",
+        "address": "Demo Supplier Address, Philippines",
+        "is_active": true,
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 2002,
+        "name": "Fictional Footwear Supply 02",
+        "contact_name": "Demo Representative 2",
+        "email": "supplier2@example.invalid",
+        "phone": "+63 900 000 0002",
+        "address": "Demo Supplier Address, Philippines",
+        "is_active": true,
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 2003,
+        "name": "Fictional Footwear Supply 03",
+        "contact_name": "Demo Representative 3",
+        "email": "supplier3@example.invalid",
+        "phone": "+63 900 000 0003",
+        "address": "Demo Supplier Address, Philippines",
+        "is_active": true,
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 2004,
+        "name": "Fictional Footwear Supply 04",
+        "contact_name": "Demo Representative 4",
+        "email": "supplier4@example.invalid",
+        "phone": "+63 900 000 0004",
+        "address": "Demo Supplier Address, Philippines",
+        "is_active": true,
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 2005,
+        "name": "Fictional Footwear Supply 05",
+        "contact_name": "Demo Representative 5",
+        "email": "supplier5@example.invalid",
+        "phone": "+63 900 000 0005",
+        "address": "Demo Supplier Address, Philippines",
+        "is_active": true,
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 2006,
+        "name": "Fictional Footwear Supply 06",
+        "contact_name": "Demo Representative 6",
+        "email": "supplier6@example.invalid",
+        "phone": "+63 900 000 0006",
+        "address": "Demo Supplier Address, Philippines",
+        "is_active": true,
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 2007,
+        "name": "Fictional Footwear Supply 07",
+        "contact_name": "Demo Representative 7",
+        "email": "supplier7@example.invalid",
+        "phone": "+63 900 000 0007",
+        "address": "Demo Supplier Address, Philippines",
+        "is_active": true,
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 2008,
+        "name": "Fictional Footwear Supply 08",
+        "contact_name": "Demo Representative 8",
+        "email": "supplier8@example.invalid",
+        "phone": "+63 900 000 0008",
+        "address": "Demo Supplier Address, Philippines",
+        "is_active": true,
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 2009,
+        "name": "Fictional Footwear Supply 09",
+        "contact_name": "Demo Representative 9",
+        "email": "supplier9@example.invalid",
+        "phone": "+63 900 000 0009",
+        "address": "Demo Supplier Address, Philippines",
+        "is_active": true,
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 2010,
+        "name": "Fictional Footwear Supply 10",
+        "contact_name": "Demo Representative 10",
+        "email": "supplier10@example.invalid",
+        "phone": "+63 900 000 0010",
+        "address": "Demo Supplier Address, Philippines",
+        "is_active": true,
+        "local_seed_only": true,
+        "schema_unverified": true
+    }
+]

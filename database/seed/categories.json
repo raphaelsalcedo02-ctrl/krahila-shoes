@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "demo_key": "sneakers",
+        "name": "Sneakers",
+        "description": "Fictional everyday sneaker styles.",
+        "is_active": true,
+        "local_seed_only": true
+    },
+    {
+        "id": 2,
+        "demo_key": "casual-shoes",
+        "name": "Casual Shoes",
+        "description": "Fictional relaxed shoes for daily wear.",
+        "is_active": true,
+        "local_seed_only": true
+    },
+    {
+        "id": 3,
+        "demo_key": "formal-shoes",
+        "name": "Formal Shoes",
+        "description": "Fictional polished styles for formal occasions.",
+        "is_active": true,
+        "local_seed_only": true
+    },
+    {
+        "id": 4,
+        "demo_key": "sports-shoes",
+        "name": "Sports Shoes",
+        "description": "Fictional athletic and training footwear.",
+        "is_active": true,
+        "local_seed_only": true
+    },
+    {
+        "id": 5,
+        "demo_key": "sandals",
+        "name": "Sandals",
+        "description": "Fictional open footwear for warm-weather comfort.",
+        "is_active": true,
+        "local_seed_only": true
+    }
+]

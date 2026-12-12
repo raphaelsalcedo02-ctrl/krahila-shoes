@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<title>Island Walker product preview</title>
+<rect width="1000" height="1000" fill="#F7F3EA"/>
+<rect x="55" y="55" width="890" height="890" fill="#FFF8E9" stroke="#DDD4C1" stroke-width="4"/>
+<text x="500" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#242424">Island Walker</text>
+<text x="500" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" letter-spacing="3" fill="#77705F">PRODUCT PREVIEW - SANDALS</text>
+<path d='M260 343 C390 283 610 283 740 343 L760 438 L240 438 Z' fill='#B58A62' stroke='#252525' stroke-width='16'/><path d='M240 438 L760 438 L790 476 L210 476 Z' fill='#252525'/><path d='M500 328 C470 376 430 410 390 450' fill='none' stroke='#FFFDF7' stroke-width='18'/><path d='M500 328 C530 376 570 410 610 450' fill='none' stroke='#FFFDF7' stroke-width='18'/>
+<rect x="55" y="820" width="890" height="125" fill="#242424"/>
+<text x="500" y="875" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" letter-spacing="2" fill="#F7F3EA">KRA-DEMO-071</text>
+<text x="500" y="912" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#D9D2C2">PHOTOGRAPH NOT YET SUPPLIED</text>
+</svg>

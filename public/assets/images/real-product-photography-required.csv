@@ -1,0 +1,76 @@
+product_id,sku,product_name,category,required_photograph,preview_asset_present,real_photograph_present
+demo-001,KRA-DEMO-001,"Krahila Ivory Leather Sneaker",Sneakers,"One distinct real, category-appropriate product photograph",false,true
+demo-002,KRA-DEMO-002,"Metro Court Low",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-003,KRA-DEMO-003,"Harbor Canvas 5",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-004,KRA-DEMO-004,"Cityline Mono",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-005,KRA-DEMO-005,"Solace Suede Runner",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-006,KRA-DEMO-006,"Palma Street Sneaker",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-007,KRA-DEMO-007,"Ridge Cup Sole",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-008,KRA-DEMO-008,"Bayview Retro",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-009,KRA-DEMO-009,"Miro Highline",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-010,KRA-DEMO-010,"Tala Canvas Classic",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-011,KRA-DEMO-011,"Canyon Patch Sneaker",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-012,KRA-DEMO-012,"Aster Minimal Court",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-013,KRA-DEMO-013,"Quay Mixed-Material Low",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-014,KRA-DEMO-014,"Luzon Weekend Sneaker",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-015,KRA-DEMO-015,"Onyx Flex Lace",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-016,KRA-DEMO-016,"Pebble Day Sneaker",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-017,KRA-DEMO-017,"Orbit Panel Sneaker",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-018,KRA-DEMO-018,"Sierra Trail Low",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-019,KRA-DEMO-019,"Ramon Heritage Cup",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-020,KRA-DEMO-020,"Noirline Skate Low",Sneakers,"One distinct real, category-appropriate product photograph",true,false
+demo-021,KRA-DEMO-021,"Casual Slip-ons","Casual Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-022,KRA-DEMO-022,"Sunday Canvas Loafer","Casual Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-023,KRA-DEMO-023,"Tidewalk Moc","Casual Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-024,KRA-DEMO-024,"Rover Knit Slip","Casual Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-025,KRA-DEMO-025,"Palm Court Espadrille","Casual Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-026,KRA-DEMO-026,"Kanto Soft Derby","Casual Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-027,KRA-DEMO-027,"Bayside Penny Slip","Casual Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-028,KRA-DEMO-028,"Haven Twin-Gore","Casual Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-029,KRA-DEMO-029,"Seaside Deck Shoe","Casual Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-030,KRA-DEMO-030,"Makati Weekend Mule","Casual Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-031,KRA-DEMO-031,"Nami Flexible Boat Shoe","Casual Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-032,KRA-DEMO-032,"Avenue Cork Slip","Casual Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-033,KRA-DEMO-033,"Softstep Buckle Mule","Casual Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-034,KRA-DEMO-034,"Mabini Woven Slip","Casual Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-035,KRA-DEMO-035,"Orchid Ease Casual","Casual Shoes","One distinct real, category-appropriate product photograph",false,true
+demo-036,KRA-DEMO-036,"Krahila Oxford Noir","Formal Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-037,KRA-DEMO-037,"Civic Cap-Toe","Formal Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-038,KRA-DEMO-038,"Bergamo Derby Classic","Formal Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-039,KRA-DEMO-039,"Senator Wingtip","Formal Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-040,KRA-DEMO-040,"Malaca Plain Toe","Formal Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-041,KRA-DEMO-041,"Luxe Tuxedo Loafer","Formal Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-042,KRA-DEMO-042,"Esquire Monk Strap","Formal Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-043,KRA-DEMO-043,"Manila Penny Formal","Formal Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-044,KRA-DEMO-044,"Aldo Court Derby","Formal Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-045,KRA-DEMO-045,"Harper Wholecut","Formal Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-046,KRA-DEMO-046,"Solstice Tassel Loafer","Formal Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-047,KRA-DEMO-047,"Emerald Gala Patent","Formal Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-048,KRA-DEMO-048,"Urban Running Shoes","Sports Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-049,KRA-DEMO-049,"Sport Trainers","Sports Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-050,KRA-DEMO-050,"Tempo Pace 3","Sports Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-051,KRA-DEMO-051,"Aero Court Trainer","Sports Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-052,KRA-DEMO-052,"Summit Trail GTX Lite","Sports Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-053,KRA-DEMO-053,"Volt Sprint 5","Sports Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-054,KRA-DEMO-054,"Core Flex Gym","Sports Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-055,KRA-DEMO-055,"Hydra Swim Cross","Sports Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-056,KRA-DEMO-056,"Altitude Hike Pro","Sports Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-057,KRA-DEMO-057,"Court Ace Serve","Sports Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-058,KRA-DEMO-058,"Vector Interval 2","Sports Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-059,KRA-DEMO-059,"Pulse Step Walking","Sports Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-060,KRA-DEMO-060,"Storm Run Shield","Sports Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-061,KRA-DEMO-061,"Champion Indoor","Sports Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-062,KRA-DEMO-062,"Kinestep Balance","Sports Shoes","One distinct real, category-appropriate product photograph",true,false
+demo-063,KRA-DEMO-063,"Harbor Comfort Slide",Sandals,"One distinct real, category-appropriate product photograph",true,false
+demo-064,KRA-DEMO-064,"Palmweave Flat",Sandals,"One distinct real, category-appropriate product photograph",true,false
+demo-065,KRA-DEMO-065,"Tidepool Strap",Sandals,"One distinct real, category-appropriate product photograph",true,false
+demo-066,KRA-DEMO-066,"Cove Rubber Slide",Sandals,"One distinct real, category-appropriate product photograph",true,false
+demo-067,KRA-DEMO-067,"Maya Braided Thong",Sandals,"One distinct real, category-appropriate product photograph",true,false
+demo-068,KRA-DEMO-068,"Riverside Sport Sandal",Sandals,"One distinct real, category-appropriate product photograph",true,false
+demo-069,KRA-DEMO-069,"Solstice Cork Slide",Sandals,"One distinct real, category-appropriate product photograph",true,false
+demo-070,KRA-DEMO-070,"Bamboo Soft-Step",Sandals,"One distinct real, category-appropriate product photograph",true,false
+demo-071,KRA-DEMO-071,"Island Walker",Sandals,"One distinct real, category-appropriate product photograph",true,false
+demo-072,KRA-DEMO-072,"Glide Buckle Sandal",Sandals,"One distinct real, category-appropriate product photograph",true,false
+demo-073,KRA-DEMO-073,"Sundown Fisherman",Sandals,"One distinct real, category-appropriate product photograph",true,false
+demo-074,KRA-DEMO-074,"Luna Arch Slide",Sandals,"One distinct real, category-appropriate product photograph",true,false
+demo-075,KRA-DEMO-075,"Dapitan City Sandal",Sandals,"One distinct real, category-appropriate product photograph",true,false

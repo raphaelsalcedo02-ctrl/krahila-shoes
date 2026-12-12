@@ -1,0 +1,101 @@
+table_schema,table_name,constraint_name,constraint_type,definition,validated,deferrable,initially_deferred
+public,activity_logs,activity_logs_pkey,p,PRIMARY KEY (id),true,false,false
+public,activity_logs,activity_logs_user_id_fkey,f,FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL,true,false,false
+public,categories,categories_name_key,u,UNIQUE (name),true,false,false
+public,categories,categories_pkey,p,PRIMARY KEY (id),true,false,false
+public,coupon_usages,coupon_usages_coupon_id_fkey,f,FOREIGN KEY (coupon_id) REFERENCES coupons(id) ON DELETE CASCADE,true,false,false
+public,coupon_usages,coupon_usages_coupon_id_sale_id_key,u,"UNIQUE (coupon_id, sale_id)",true,false,false
+public,coupon_usages,coupon_usages_discount_amount_check,c,CHECK (discount_amount >= 0::numeric),true,false,false
+public,coupon_usages,coupon_usages_pkey,p,PRIMARY KEY (id),true,false,false
+public,coupon_usages,coupon_usages_sale_id_fkey,f,FOREIGN KEY (sale_id) REFERENCES sales(id) ON DELETE CASCADE,true,false,false
+public,coupon_usages,coupon_usages_user_id_fkey,f,FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL,true,false,false
+public,coupons,coupons_code_key,u,UNIQUE (code),true,false,false
+public,coupons,coupons_discount_type_check,c,"CHECK (discount_type = ANY (ARRAY['fixed'::text, 'percentage'::text]))",true,false,false
+public,coupons,coupons_discount_value_check,c,CHECK (discount_value > 0::numeric),true,false,false
+public,coupons,coupons_pkey,p,PRIMARY KEY (id),true,false,false
+public,customer_addresses,customer_addresses_pkey,p,PRIMARY KEY (id),true,false,false
+public,customer_addresses,customer_addresses_user_id_fkey,f,FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE,true,false,false
+public,customers,customers_pkey,p,PRIMARY KEY (id),true,false,false
+public,inventory_movements,inventory_movements_movement_type_check,c,"CHECK (movement_type::text = ANY (ARRAY['purchase'::character varying, 'sale'::character varying, 'return'::character varying, 'adjustment'::character varying]::text[]))",true,false,false
+public,inventory_movements,inventory_movements_pkey,p,PRIMARY KEY (id),true,false,false
+public,inventory_movements,inventory_movements_quantity_change_check,c,CHECK (quantity_change <> 0),true,false,false
+public,inventory_movements,inventory_movements_variant_id_fkey,f,FOREIGN KEY (variant_id) REFERENCES product_variants(id) ON DELETE RESTRICT,true,false,false
+public,notifications,notifications_category_check,c,"CHECK (category::text = ANY (ARRAY['orders'::character varying, 'inventory'::character varying, 'system'::character varying]::text[]))",true,false,false
+public,notifications,notifications_pkey,p,PRIMARY KEY (id),true,false,false
+public,notifications,notifications_user_id_fkey,f,FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE,true,false,false
+public,organization_settings,organization_settings_pkey,p,PRIMARY KEY (id),true,false,false
+public,organization_settings,organization_settings_tax_rate_check,c,CHECK (tax_rate >= 0::numeric),true,false,false
+public,payment_methods,payment_methods_method_code_key,u,UNIQUE (method_code),true,false,false
+public,payment_methods,payment_methods_method_name_key,u,UNIQUE (method_name),true,false,false
+public,payment_methods,payment_methods_pkey,p,PRIMARY KEY (id),true,false,false
+public,payments,payments_amount_check,c,CHECK (amount > 0::numeric),true,false,false
+public,payments,payments_payment_method_check,c,"CHECK (payment_method::text = ANY (ARRAY['cash'::character varying, 'gcash'::character varying, 'maya'::character varying, 'bank_transfer'::character varying, 'other'::character varying]::text[]))",true,false,false
+public,payments,payments_payment_reference_key,u,UNIQUE (payment_reference),true,false,false
+public,payments,payments_pkey,p,PRIMARY KEY (id),true,false,false
+public,payments,payments_sale_id_fkey,f,FOREIGN KEY (sale_id) REFERENCES sales(id) ON DELETE RESTRICT,true,false,false
+public,payments,payments_status_check,c,"CHECK (status::text = ANY (ARRAY['pending'::character varying, 'completed'::character varying, 'failed'::character varying, 'refunded'::character varying]::text[]))",true,false,false
+public,product_reviews,product_reviews_pkey,p,PRIMARY KEY (id),true,false,false
+public,product_reviews,product_reviews_product_id_fkey,f,FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,true,false,false
+public,product_reviews,product_reviews_product_id_user_id_key,u,"UNIQUE (product_id, user_id)",true,false,false
+public,product_reviews,product_reviews_rating_check,c,CHECK (rating >= 1 AND rating <= 5),true,false,false
+public,product_reviews,product_reviews_user_id_fkey,f,FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE,true,false,false
+public,product_variants,product_variants_pkey,p,PRIMARY KEY (id),true,false,false
+public,product_variants,product_variants_product_id_fkey,f,FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,true,false,false
+public,product_variants,product_variants_product_id_size_color_key,u,"UNIQUE (product_id, size, color)",true,false,false
+public,product_variants,product_variants_reorder_level_check,c,CHECK (reorder_level >= 0),true,false,false
+public,product_variants,product_variants_stock_quantity_check,c,CHECK (stock_quantity >= 0),true,false,false
+public,products,products_category_id_fkey,f,FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL,true,false,false
+public,products,products_pkey,p,PRIMARY KEY (id),true,false,false
+public,products,products_price_check,c,CHECK (price >= 0::numeric),true,false,false
+public,products,products_sku_key,u,UNIQUE (sku),true,false,false
+public,profiles,profiles_id_fkey,f,FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE,true,false,false
+public,profiles,profiles_pkey,p,PRIMARY KEY (id),true,false,false
+public,profiles,profiles_role_check,c,"CHECK (role::text = ANY (ARRAY['customer'::character varying, 'admin'::character varying, 'manager'::character varying, 'sales'::character varying, 'inventory'::character varying]::text[]))",true,false,false
+public,purchase_order_items,purchase_order_items_check,c,CHECK (quantity_received >= 0 AND quantity_received <= quantity_ordered),true,false,false
+public,purchase_order_items,purchase_order_items_pkey,p,PRIMARY KEY (id),true,false,false
+public,purchase_order_items,purchase_order_items_purchase_order_id_fkey,f,FOREIGN KEY (purchase_order_id) REFERENCES purchase_orders(id) ON DELETE CASCADE,true,false,false
+public,purchase_order_items,purchase_order_items_quantity_ordered_check,c,CHECK (quantity_ordered > 0),true,false,false
+public,purchase_order_items,purchase_order_items_unit_cost_check,c,CHECK (unit_cost >= 0::numeric),true,false,false
+public,purchase_order_items,purchase_order_items_variant_id_fkey,f,FOREIGN KEY (variant_id) REFERENCES product_variants(id) ON DELETE RESTRICT,true,false,false
+public,purchase_orders,purchase_orders_order_number_key,u,UNIQUE (order_number),true,false,false
+public,purchase_orders,purchase_orders_pkey,p,PRIMARY KEY (id),true,false,false
+public,purchase_orders,purchase_orders_status_check,c,"CHECK (status::text = ANY (ARRAY['pending'::character varying, 'ordered'::character varying, 'partially_received'::character varying, 'received'::character varying, 'cancelled'::character varying]::text[]))",true,false,false
+public,purchase_orders,purchase_orders_supplier_id_fkey,f,FOREIGN KEY (supplier_id) REFERENCES suppliers(id) ON DELETE SET NULL,true,false,false
+public,purchase_orders,purchase_orders_total_amount_check,c,CHECK (total_amount >= 0::numeric),true,false,false
+public,role_permissions,role_permissions_pkey,p,PRIMARY KEY (id),true,false,false
+public,role_permissions,role_permissions_role_id_fkey,f,FOREIGN KEY (role_id) REFERENCES system_roles(id) ON DELETE CASCADE,true,false,false
+public,role_permissions,role_permissions_role_id_permission_key_key,u,"UNIQUE (role_id, permission_key)",true,false,false
+public,sale_items,sale_items_discount_check,c,CHECK (discount >= 0::numeric),true,false,false
+public,sale_items,sale_items_line_total_check,c,CHECK (line_total >= 0::numeric),true,false,false
+public,sale_items,sale_items_pkey,p,PRIMARY KEY (id),true,false,false
+public,sale_items,sale_items_quantity_check,c,CHECK (quantity > 0),true,false,false
+public,sale_items,sale_items_sale_id_fkey,f,FOREIGN KEY (sale_id) REFERENCES sales(id) ON DELETE CASCADE,true,false,false
+public,sale_items,sale_items_unit_price_check,c,CHECK (unit_price >= 0::numeric),true,false,false
+public,sale_items,sale_items_variant_id_fkey,f,FOREIGN KEY (variant_id) REFERENCES product_variants(id) ON DELETE RESTRICT,true,false,false
+public,sales,sales_customer_id_fkey,f,FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE SET NULL,true,false,false
+public,sales,sales_discount_check,c,CHECK (discount >= 0::numeric),true,false,false
+public,sales,sales_payment_status_check,c,"CHECK (payment_status::text = ANY (ARRAY['pending'::character varying, 'paid'::character varying, 'partially_paid'::character varying, 'refunded'::character varying, 'cancelled'::character varying]::text[]))",true,false,false
+public,sales,sales_pkey,p,PRIMARY KEY (id),true,false,false
+public,sales,sales_sale_number_key,u,UNIQUE (sale_number),true,false,false
+public,sales,sales_sale_status_check,c,"CHECK (sale_status::text = ANY (ARRAY['pending'::character varying, 'completed'::character varying, 'cancelled'::character varying, 'refunded'::character varying]::text[]))",true,false,false
+public,sales,sales_subtotal_check,c,CHECK (subtotal >= 0::numeric),true,false,false
+public,sales,sales_total_amount_check,c,CHECK (total_amount >= 0::numeric),true,false,false
+public,sales_return_items,sales_return_items_condition_check,c,"CHECK (condition::text = ANY (ARRAY['good'::character varying, 'damaged'::character varying, 'defective'::character varying]::text[]))",true,false,false
+public,sales_return_items,sales_return_items_pkey,p,PRIMARY KEY (id),true,false,false
+public,sales_return_items,sales_return_items_quantity_returned_check,c,CHECK (quantity_returned > 0),true,false,false
+public,sales_return_items,sales_return_items_return_id_fkey,f,FOREIGN KEY (return_id) REFERENCES sales_returns(id) ON DELETE CASCADE,true,false,false
+public,sales_return_items,sales_return_items_sale_item_id_fkey,f,FOREIGN KEY (sale_item_id) REFERENCES sale_items(id) ON DELETE RESTRICT,true,false,false
+public,sales_returns,sales_returns_pkey,p,PRIMARY KEY (id),true,false,false
+public,sales_returns,sales_returns_return_number_key,u,UNIQUE (return_number),true,false,false
+public,sales_returns,sales_returns_sale_id_fkey,f,FOREIGN KEY (sale_id) REFERENCES sales(id) ON DELETE RESTRICT,true,false,false
+public,sales_returns,sales_returns_status_check,c,"CHECK (status::text = ANY (ARRAY['pending'::character varying, 'approved'::character varying, 'rejected'::character varying, 'completed'::character varying]::text[]))",true,false,false
+public,shipment_updates,shipment_updates_pkey,p,PRIMARY KEY (id),true,false,false
+public,shipment_updates,shipment_updates_shipment_id_fkey,f,FOREIGN KEY (shipment_id) REFERENCES shipments(id) ON DELETE CASCADE,true,false,false
+public,shipments,shipments_delivery_status_check,c,"CHECK (delivery_status = ANY (ARRAY['pending'::text, 'processing'::text, 'shipped'::text, 'delivered'::text, 'cancelled'::text]))",true,false,false
+public,shipments,shipments_pkey,p,PRIMARY KEY (id),true,false,false
+public,shipments,shipments_sale_id_fkey,f,FOREIGN KEY (sale_id) REFERENCES sales(id) ON DELETE CASCADE,true,false,false
+public,shipments,shipments_sale_id_key,u,UNIQUE (sale_id),true,false,false
+public,shipments,shipments_shipping_method_id_fkey,f,FOREIGN KEY (shipping_method_id) REFERENCES shipping_methods(id) ON DELETE SET NULL,true,false,false
+public,shipping_methods,shipping_methods_pkey,p,PRIMARY KEY (id),true,false,false
+public,shipping_methods,shipping_methods_shipping_fee_check,c,CHECK (shipping_fee >= 0::numeric),true,false,false
+public,shipping_zones,shipping_zones_pkey,p,PRIMARY KEY (id),true,false,false

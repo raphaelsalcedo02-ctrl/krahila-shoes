@@ -1,0 +1,602 @@
+[
+    {
+        "id": 4001,
+        "purchase_order_id": 3001,
+        "variant_id": 5001,
+        "quantity": 11,
+        "unit_cost": "1044.45",
+        "line_total": "11488.95",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4002,
+        "purchase_order_id": 3001,
+        "variant_id": 5002,
+        "quantity": 12,
+        "unit_cost": "1044.45",
+        "line_total": "12533.40",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4003,
+        "purchase_order_id": 3001,
+        "variant_id": 5003,
+        "quantity": 13,
+        "unit_cost": "1044.45",
+        "line_total": "13577.85",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4004,
+        "purchase_order_id": 3001,
+        "variant_id": 5004,
+        "quantity": 14,
+        "unit_cost": "1044.45",
+        "line_total": "14622.30",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4005,
+        "purchase_order_id": 3001,
+        "variant_id": 5005,
+        "quantity": 15,
+        "unit_cost": "1044.45",
+        "line_total": "15666.75",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4006,
+        "purchase_order_id": 3002,
+        "variant_id": 5006,
+        "quantity": 12,
+        "unit_cost": "1209.45",
+        "line_total": "14513.40",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4007,
+        "purchase_order_id": 3002,
+        "variant_id": 5007,
+        "quantity": 13,
+        "unit_cost": "1209.45",
+        "line_total": "15722.85",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4008,
+        "purchase_order_id": 3002,
+        "variant_id": 5008,
+        "quantity": 14,
+        "unit_cost": "1209.45",
+        "line_total": "16932.30",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4009,
+        "purchase_order_id": 3002,
+        "variant_id": 5009,
+        "quantity": 15,
+        "unit_cost": "1209.45",
+        "line_total": "18141.75",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4010,
+        "purchase_order_id": 3002,
+        "variant_id": 5010,
+        "quantity": 16,
+        "unit_cost": "1209.45",
+        "line_total": "19351.20",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4011,
+        "purchase_order_id": 3003,
+        "variant_id": 5011,
+        "quantity": 13,
+        "unit_cost": "934.45",
+        "line_total": "12147.85",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4012,
+        "purchase_order_id": 3003,
+        "variant_id": 5012,
+        "quantity": 14,
+        "unit_cost": "934.45",
+        "line_total": "13082.30",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4013,
+        "purchase_order_id": 3003,
+        "variant_id": 5013,
+        "quantity": 15,
+        "unit_cost": "934.45",
+        "line_total": "14016.75",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4014,
+        "purchase_order_id": 3003,
+        "variant_id": 5014,
+        "quantity": 16,
+        "unit_cost": "934.45",
+        "line_total": "14951.20",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4015,
+        "purchase_order_id": 3003,
+        "variant_id": 5015,
+        "quantity": 17,
+        "unit_cost": "934.45",
+        "line_total": "15885.65",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4016,
+        "purchase_order_id": 3004,
+        "variant_id": 5016,
+        "quantity": 14,
+        "unit_cost": "1099.45",
+        "line_total": "15392.30",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4017,
+        "purchase_order_id": 3004,
+        "variant_id": 5017,
+        "quantity": 15,
+        "unit_cost": "1099.45",
+        "line_total": "16491.75",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4018,
+        "purchase_order_id": 3004,
+        "variant_id": 5018,
+        "quantity": 16,
+        "unit_cost": "1099.45",
+        "line_total": "17591.20",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4019,
+        "purchase_order_id": 3004,
+        "variant_id": 5019,
+        "quantity": 17,
+        "unit_cost": "1099.45",
+        "line_total": "18690.65",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4020,
+        "purchase_order_id": 3004,
+        "variant_id": 5020,
+        "quantity": 18,
+        "unit_cost": "1099.45",
+        "line_total": "19790.10",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4021,
+        "purchase_order_id": 3005,
+        "variant_id": 5021,
+        "quantity": 15,
+        "unit_cost": "1374.45",
+        "line_total": "20616.75",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4022,
+        "purchase_order_id": 3005,
+        "variant_id": 5022,
+        "quantity": 16,
+        "unit_cost": "1374.45",
+        "line_total": "21991.20",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4023,
+        "purchase_order_id": 3005,
+        "variant_id": 5023,
+        "quantity": 17,
+        "unit_cost": "1374.45",
+        "line_total": "23365.65",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4024,
+        "purchase_order_id": 3005,
+        "variant_id": 5024,
+        "quantity": 18,
+        "unit_cost": "1374.45",
+        "line_total": "24740.10",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4025,
+        "purchase_order_id": 3005,
+        "variant_id": 5025,
+        "quantity": 19,
+        "unit_cost": "1374.45",
+        "line_total": "26114.55",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4026,
+        "purchase_order_id": 3006,
+        "variant_id": 5026,
+        "quantity": 16,
+        "unit_cost": "989.45",
+        "line_total": "15831.20",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4027,
+        "purchase_order_id": 3006,
+        "variant_id": 5027,
+        "quantity": 17,
+        "unit_cost": "989.45",
+        "line_total": "16820.65",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4028,
+        "purchase_order_id": 3006,
+        "variant_id": 5028,
+        "quantity": 18,
+        "unit_cost": "989.45",
+        "line_total": "17810.10",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4029,
+        "purchase_order_id": 3006,
+        "variant_id": 5029,
+        "quantity": 19,
+        "unit_cost": "989.45",
+        "line_total": "18799.55",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4030,
+        "purchase_order_id": 3006,
+        "variant_id": 5030,
+        "quantity": 20,
+        "unit_cost": "989.45",
+        "line_total": "19789.00",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4031,
+        "purchase_order_id": 3007,
+        "variant_id": 5031,
+        "quantity": 17,
+        "unit_cost": "1594.45",
+        "line_total": "27105.65",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4032,
+        "purchase_order_id": 3007,
+        "variant_id": 5032,
+        "quantity": 18,
+        "unit_cost": "1594.45",
+        "line_total": "28700.10",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4033,
+        "purchase_order_id": 3007,
+        "variant_id": 5033,
+        "quantity": 19,
+        "unit_cost": "1594.45",
+        "line_total": "30294.55",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4034,
+        "purchase_order_id": 3007,
+        "variant_id": 5034,
+        "quantity": 20,
+        "unit_cost": "1594.45",
+        "line_total": "31889.00",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4035,
+        "purchase_order_id": 3007,
+        "variant_id": 5035,
+        "quantity": 21,
+        "unit_cost": "1594.45",
+        "line_total": "33483.45",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4036,
+        "purchase_order_id": 3008,
+        "variant_id": 5036,
+        "quantity": 18,
+        "unit_cost": "1264.45",
+        "line_total": "22760.10",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4037,
+        "purchase_order_id": 3008,
+        "variant_id": 5037,
+        "quantity": 19,
+        "unit_cost": "1264.45",
+        "line_total": "24024.55",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4038,
+        "purchase_order_id": 3008,
+        "variant_id": 5038,
+        "quantity": 20,
+        "unit_cost": "1264.45",
+        "line_total": "25289.00",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4039,
+        "purchase_order_id": 3008,
+        "variant_id": 5039,
+        "quantity": 21,
+        "unit_cost": "1264.45",
+        "line_total": "26553.45",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4040,
+        "purchase_order_id": 3008,
+        "variant_id": 5040,
+        "quantity": 22,
+        "unit_cost": "1264.45",
+        "line_total": "27817.90",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4041,
+        "purchase_order_id": 3009,
+        "variant_id": 5041,
+        "quantity": 19,
+        "unit_cost": "1429.45",
+        "line_total": "27159.55",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4042,
+        "purchase_order_id": 3009,
+        "variant_id": 5042,
+        "quantity": 20,
+        "unit_cost": "1429.45",
+        "line_total": "28589.00",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4043,
+        "purchase_order_id": 3009,
+        "variant_id": 5043,
+        "quantity": 21,
+        "unit_cost": "1429.45",
+        "line_total": "30018.45",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4044,
+        "purchase_order_id": 3009,
+        "variant_id": 5044,
+        "quantity": 22,
+        "unit_cost": "1429.45",
+        "line_total": "31447.90",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4045,
+        "purchase_order_id": 3009,
+        "variant_id": 5045,
+        "quantity": 23,
+        "unit_cost": "1429.45",
+        "line_total": "32877.35",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4046,
+        "purchase_order_id": 3010,
+        "variant_id": 5046,
+        "quantity": 20,
+        "unit_cost": "879.45",
+        "line_total": "17589.00",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4047,
+        "purchase_order_id": 3010,
+        "variant_id": 5047,
+        "quantity": 21,
+        "unit_cost": "879.45",
+        "line_total": "18468.45",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4048,
+        "purchase_order_id": 3010,
+        "variant_id": 5048,
+        "quantity": 22,
+        "unit_cost": "879.45",
+        "line_total": "19347.90",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4049,
+        "purchase_order_id": 3010,
+        "variant_id": 5049,
+        "quantity": 23,
+        "unit_cost": "879.45",
+        "line_total": "20227.35",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4050,
+        "purchase_order_id": 3010,
+        "variant_id": 5050,
+        "quantity": 24,
+        "unit_cost": "879.45",
+        "line_total": "21106.80",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4051,
+        "purchase_order_id": 3011,
+        "variant_id": 5051,
+        "quantity": 21,
+        "unit_cost": "1539.45",
+        "line_total": "32328.45",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4052,
+        "purchase_order_id": 3011,
+        "variant_id": 5052,
+        "quantity": 22,
+        "unit_cost": "1539.45",
+        "line_total": "33867.90",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4053,
+        "purchase_order_id": 3011,
+        "variant_id": 5053,
+        "quantity": 23,
+        "unit_cost": "1539.45",
+        "line_total": "35407.35",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4054,
+        "purchase_order_id": 3011,
+        "variant_id": 5054,
+        "quantity": 24,
+        "unit_cost": "1539.45",
+        "line_total": "36946.80",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4055,
+        "purchase_order_id": 3011,
+        "variant_id": 5055,
+        "quantity": 25,
+        "unit_cost": "1539.45",
+        "line_total": "38486.25",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4056,
+        "purchase_order_id": 3012,
+        "variant_id": 5056,
+        "quantity": 22,
+        "unit_cost": "1154.45",
+        "line_total": "25397.90",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4057,
+        "purchase_order_id": 3012,
+        "variant_id": 5057,
+        "quantity": 23,
+        "unit_cost": "1154.45",
+        "line_total": "26552.35",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4058,
+        "purchase_order_id": 3012,
+        "variant_id": 5058,
+        "quantity": 24,
+        "unit_cost": "1154.45",
+        "line_total": "27706.80",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4059,
+        "purchase_order_id": 3012,
+        "variant_id": 5059,
+        "quantity": 25,
+        "unit_cost": "1154.45",
+        "line_total": "28861.25",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 4060,
+        "purchase_order_id": 3012,
+        "variant_id": 5060,
+        "quantity": 26,
+        "unit_cost": "1154.45",
+        "line_total": "30015.70",
+        "local_seed_only": true,
+        "schema_unverified": true
+    }
+]

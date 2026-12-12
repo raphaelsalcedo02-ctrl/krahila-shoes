@@ -1,0 +1,102 @@
+[
+    {
+        "id": 6001,
+        "full_name": "Demo Customer 01",
+        "email": "demo.customer.1@example.invalid",
+        "phone": "+63 900 100 1001",
+        "address": "Fictional Address 1, Philippines",
+        "notes": "Synthetic demonstration customer.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 6002,
+        "full_name": "Demo Customer 02",
+        "email": "demo.customer.2@example.invalid",
+        "phone": "+63 900 100 1002",
+        "address": "Fictional Address 2, Philippines",
+        "notes": "Synthetic demonstration customer.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 6003,
+        "full_name": "Demo Customer 03",
+        "email": "demo.customer.3@example.invalid",
+        "phone": "+63 900 100 1003",
+        "address": "Fictional Address 3, Philippines",
+        "notes": "Synthetic demonstration customer.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 6004,
+        "full_name": "Demo Customer 04",
+        "email": "demo.customer.4@example.invalid",
+        "phone": "+63 900 100 1004",
+        "address": "Fictional Address 4, Philippines",
+        "notes": "Synthetic demonstration customer.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 6005,
+        "full_name": "Demo Customer 05",
+        "email": "demo.customer.5@example.invalid",
+        "phone": "+63 900 100 1005",
+        "address": "Fictional Address 5, Philippines",
+        "notes": "Synthetic demonstration customer.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 6006,
+        "full_name": "Demo Customer 06",
+        "email": "demo.customer.6@example.invalid",
+        "phone": "+63 900 100 1006",
+        "address": "Fictional Address 6, Philippines",
+        "notes": "Synthetic demonstration customer.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 6007,
+        "full_name": "Demo Customer 07",
+        "email": "demo.customer.7@example.invalid",
+        "phone": "+63 900 100 1007",
+        "address": "Fictional Address 7, Philippines",
+        "notes": "Synthetic demonstration customer.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 6008,
+        "full_name": "Demo Customer 08",
+        "email": "demo.customer.8@example.invalid",
+        "phone": "+63 900 100 1008",
+        "address": "Fictional Address 8, Philippines",
+        "notes": "Synthetic demonstration customer.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 6009,
+        "full_name": "Demo Customer 09",
+        "email": "demo.customer.9@example.invalid",
+        "phone": "+63 900 100 1009",
+        "address": "Fictional Address 9, Philippines",
+        "notes": "Synthetic demonstration customer.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    },
+    {
+        "id": 6010,
+        "full_name": "Demo Customer 10",
+        "email": "demo.customer.10@example.invalid",
+        "phone": "+63 900 100 1010",
+        "address": "Fictional Address 10, Philippines",
+        "notes": "Synthetic demonstration customer.",
+        "created_at": "2026-12-01T08:00:00+08:00",
+        "local_seed_only": true
+    }
+]

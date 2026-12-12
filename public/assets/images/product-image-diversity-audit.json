@@ -1,0 +1,776 @@
+{
+    "audit_type": "actual_existing_asset_diversity",
+    "products_audited": 75,
+    "existing_product_photograph_files": [
+        "ivory-leather-sneakers.jpg",
+        "urban-running-shoes.jpg",
+        "casual-slip-ons.jpg",
+        "sport-trainers.jpg",
+        "Krahila Ivory Leather Sneaker.png"
+    ],
+    "distinct_real_product_photographs_required": 75,
+    "actual_ready_distinct_product_assets": 75,
+    "actual_ready_asset_type": "existing photographs and distinct labeled neutral preview PNGs",
+    "real_product_photographs_ready": 2,
+    "remaining_real_photographs_required": 73,
+    "products_using_existing_shared_images": 0,
+    "products_with_distinct_preview_assets": 73,
+    "products_with_missing_actual_images": 0,
+    "shared_image_groups": [
+        {
+            "current_image_path": "assets/images/ivory-leather-sneakers.jpg",
+            "product_count": 1,
+            "product_ids": [
+                "demo-001"
+            ],
+            "skus": [
+                "KRA-DEMO-001"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-002.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-002"
+            ],
+            "skus": [
+                "KRA-DEMO-002"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-003.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-003"
+            ],
+            "skus": [
+                "KRA-DEMO-003"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-004.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-004"
+            ],
+            "skus": [
+                "KRA-DEMO-004"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-005.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-005"
+            ],
+            "skus": [
+                "KRA-DEMO-005"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-006.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-006"
+            ],
+            "skus": [
+                "KRA-DEMO-006"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-007.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-007"
+            ],
+            "skus": [
+                "KRA-DEMO-007"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-008.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-008"
+            ],
+            "skus": [
+                "KRA-DEMO-008"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-009.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-009"
+            ],
+            "skus": [
+                "KRA-DEMO-009"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-010.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-010"
+            ],
+            "skus": [
+                "KRA-DEMO-010"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-011.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-011"
+            ],
+            "skus": [
+                "KRA-DEMO-011"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-012.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-012"
+            ],
+            "skus": [
+                "KRA-DEMO-012"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-013.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-013"
+            ],
+            "skus": [
+                "KRA-DEMO-013"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-014.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-014"
+            ],
+            "skus": [
+                "KRA-DEMO-014"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-015.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-015"
+            ],
+            "skus": [
+                "KRA-DEMO-015"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-016.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-016"
+            ],
+            "skus": [
+                "KRA-DEMO-016"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-017.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-017"
+            ],
+            "skus": [
+                "KRA-DEMO-017"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-018.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-018"
+            ],
+            "skus": [
+                "KRA-DEMO-018"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-019.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-019"
+            ],
+            "skus": [
+                "KRA-DEMO-019"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-020.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-020"
+            ],
+            "skus": [
+                "KRA-DEMO-020"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-021.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-021"
+            ],
+            "skus": [
+                "KRA-DEMO-021"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-022.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-022"
+            ],
+            "skus": [
+                "KRA-DEMO-022"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-023.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-023"
+            ],
+            "skus": [
+                "KRA-DEMO-023"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-024.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-024"
+            ],
+            "skus": [
+                "KRA-DEMO-024"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-025.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-025"
+            ],
+            "skus": [
+                "KRA-DEMO-025"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-026.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-026"
+            ],
+            "skus": [
+                "KRA-DEMO-026"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-027.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-027"
+            ],
+            "skus": [
+                "KRA-DEMO-027"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-028.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-028"
+            ],
+            "skus": [
+                "KRA-DEMO-028"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-029.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-029"
+            ],
+            "skus": [
+                "KRA-DEMO-029"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-030.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-030"
+            ],
+            "skus": [
+                "KRA-DEMO-030"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-031.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-031"
+            ],
+            "skus": [
+                "KRA-DEMO-031"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-032.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-032"
+            ],
+            "skus": [
+                "KRA-DEMO-032"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-033.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-033"
+            ],
+            "skus": [
+                "KRA-DEMO-033"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-034.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-034"
+            ],
+            "skus": [
+                "KRA-DEMO-034"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/casual-slip-ons.jpg",
+            "product_count": 1,
+            "product_ids": [
+                "demo-035"
+            ],
+            "skus": [
+                "KRA-DEMO-035"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-036.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-036"
+            ],
+            "skus": [
+                "KRA-DEMO-036"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-037.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-037"
+            ],
+            "skus": [
+                "KRA-DEMO-037"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-038.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-038"
+            ],
+            "skus": [
+                "KRA-DEMO-038"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-039.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-039"
+            ],
+            "skus": [
+                "KRA-DEMO-039"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-040.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-040"
+            ],
+            "skus": [
+                "KRA-DEMO-040"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-041.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-041"
+            ],
+            "skus": [
+                "KRA-DEMO-041"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-042.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-042"
+            ],
+            "skus": [
+                "KRA-DEMO-042"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-043.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-043"
+            ],
+            "skus": [
+                "KRA-DEMO-043"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-044.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-044"
+            ],
+            "skus": [
+                "KRA-DEMO-044"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-045.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-045"
+            ],
+            "skus": [
+                "KRA-DEMO-045"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-046.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-046"
+            ],
+            "skus": [
+                "KRA-DEMO-046"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-047.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-047"
+            ],
+            "skus": [
+                "KRA-DEMO-047"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-048.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-048"
+            ],
+            "skus": [
+                "KRA-DEMO-048"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-049.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-049"
+            ],
+            "skus": [
+                "KRA-DEMO-049"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-050.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-050"
+            ],
+            "skus": [
+                "KRA-DEMO-050"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-051.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-051"
+            ],
+            "skus": [
+                "KRA-DEMO-051"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-052.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-052"
+            ],
+            "skus": [
+                "KRA-DEMO-052"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-053.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-053"
+            ],
+            "skus": [
+                "KRA-DEMO-053"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-054.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-054"
+            ],
+            "skus": [
+                "KRA-DEMO-054"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-055.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-055"
+            ],
+            "skus": [
+                "KRA-DEMO-055"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-056.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-056"
+            ],
+            "skus": [
+                "KRA-DEMO-056"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-057.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-057"
+            ],
+            "skus": [
+                "KRA-DEMO-057"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-058.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-058"
+            ],
+            "skus": [
+                "KRA-DEMO-058"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-059.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-059"
+            ],
+            "skus": [
+                "KRA-DEMO-059"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-060.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-060"
+            ],
+            "skus": [
+                "KRA-DEMO-060"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-061.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-061"
+            ],
+            "skus": [
+                "KRA-DEMO-061"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-062.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-062"
+            ],
+            "skus": [
+                "KRA-DEMO-062"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-063.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-063"
+            ],
+            "skus": [
+                "KRA-DEMO-063"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-064.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-064"
+            ],
+            "skus": [
+                "KRA-DEMO-064"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-065.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-065"
+            ],
+            "skus": [
+                "KRA-DEMO-065"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-066.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-066"
+            ],
+            "skus": [
+                "KRA-DEMO-066"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-067.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-067"
+            ],
+            "skus": [
+                "KRA-DEMO-067"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-068.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-068"
+            ],
+            "skus": [
+                "KRA-DEMO-068"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-069.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-069"
+            ],
+            "skus": [
+                "KRA-DEMO-069"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-070.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-070"
+            ],
+            "skus": [
+                "KRA-DEMO-070"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-071.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-071"
+            ],
+            "skus": [
+                "KRA-DEMO-071"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-072.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-072"
+            ],
+            "skus": [
+                "KRA-DEMO-072"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-073.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-073"
+            ],
+            "skus": [
+                "KRA-DEMO-073"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-074.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-074"
+            ],
+            "skus": [
+                "KRA-DEMO-074"
+            ]
+        },
+        {
+            "current_image_path": "assets/images/products/demo-075.png",
+            "product_count": 1,
+            "product_ids": [
+                "demo-075"
+            ],
+            "skus": [
+                "KRA-DEMO-075"
+            ]
+        }
+    ],
+    "image_generation_tool_available": false,
+    "catalog_records_changed": false,
+    "variants_changed": false,
+    "seed_datasets_changed": false,
+    "conclusion": "2 product(s) use existing photographs; 73 products still need real product photographs. Distinct preview assets are not photographs."
+}

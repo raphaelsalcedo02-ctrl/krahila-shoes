@@ -1,0 +1,22 @@
+table_schema,table_name,policy_name,permissive,roles,cmd,using_expression,with_check
+public,categories,Anyone can view active categories,PERMISSIVE,"{anon,authenticated}",SELECT,true,null
+public,customer_addresses,Users can add their own addresses,PERMISSIVE,{authenticated},INSERT,null,(auth.uid() = user_id)
+public,customer_addresses,Users can delete their own addresses,PERMISSIVE,{authenticated},DELETE,(auth.uid() = user_id),null
+public,customer_addresses,Users can update their own addresses,PERMISSIVE,{authenticated},UPDATE,(auth.uid() = user_id),(auth.uid() = user_id)
+public,customer_addresses,Users can view their own addresses,PERMISSIVE,{authenticated},SELECT,(auth.uid() = user_id),null
+public,product_reviews,Anyone can view approved product reviews,PERMISSIVE,"{anon,authenticated}",SELECT,"((is_approved = true) AND (EXISTS ( SELECT 1
+   FROM products p
+  WHERE ((p.id = product_reviews.product_id) AND (p.is_active = true)))))",null
+public,product_variants,Anyone can view variants of active products,PERMISSIVE,"{anon,authenticated}",SELECT,"(EXISTS ( SELECT 1
+   FROM products p
+  WHERE ((p.id = product_variants.product_id) AND (p.is_active = true))))",null
+public,products,Anyone can view active products,PERMISSIVE,"{anon,authenticated}",SELECT,(is_active = true),null
+public,profiles,Users can update their own basic profile,PERMISSIVE,{authenticated},UPDATE,(auth.uid() = id),(auth.uid() = id)
+public,profiles,Users can view their own profile,PERMISSIVE,{authenticated},SELECT,(auth.uid() = id),null
+public,role_permissions,Authenticated users can view role permissions,PERMISSIVE,{authenticated},SELECT,true,null
+public,shopping_cart_items,Users can view their own cart items,PERMISSIVE,{authenticated},SELECT,"(EXISTS ( SELECT 1
+   FROM shopping_carts c
+  WHERE ((c.id = shopping_cart_items.cart_id) AND (c.user_id = auth.uid()))))",null
+public,shopping_carts,Users can view their own shopping carts,PERMISSIVE,{authenticated},SELECT,(auth.uid() = user_id),null
+public,system_roles,Authenticated users can view system roles,PERMISSIVE,{authenticated},SELECT,true,null
+public,wishlists,Users can view their own wishlists,PERMISSIVE,{authenticated},SELECT,(auth.uid() = user_id),null

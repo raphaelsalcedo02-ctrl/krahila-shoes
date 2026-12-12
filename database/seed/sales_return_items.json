@@ -1,0 +1,102 @@
+[
+    {
+        "id": 11001,
+        "sales_return_id": 10001,
+        "sale_item_id": 8001,
+        "variant_id": 5001,
+        "quantity": 1,
+        "line_total": "1899.00",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 11002,
+        "sales_return_id": 10002,
+        "sale_item_id": 8004,
+        "variant_id": 5004,
+        "quantity": 1,
+        "line_total": "1899.00",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 11003,
+        "sales_return_id": 10003,
+        "sale_item_id": 8007,
+        "variant_id": 5007,
+        "quantity": 1,
+        "line_total": "2199.00",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 11004,
+        "sales_return_id": 10004,
+        "sale_item_id": 8010,
+        "variant_id": 5010,
+        "quantity": 1,
+        "line_total": "2199.00",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 11005,
+        "sales_return_id": 10005,
+        "sale_item_id": 8013,
+        "variant_id": 5013,
+        "quantity": 1,
+        "line_total": "1699.00",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 11006,
+        "sales_return_id": 10006,
+        "sale_item_id": 8016,
+        "variant_id": 5016,
+        "quantity": 1,
+        "line_total": "1999.00",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 11007,
+        "sales_return_id": 10007,
+        "sale_item_id": 8019,
+        "variant_id": 5019,
+        "quantity": 1,
+        "line_total": "1999.00",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 11008,
+        "sales_return_id": 10008,
+        "sale_item_id": 8022,
+        "variant_id": 5022,
+        "quantity": 1,
+        "line_total": "2499.00",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 11009,
+        "sales_return_id": 10009,
+        "sale_item_id": 8025,
+        "variant_id": 5025,
+        "quantity": 1,
+        "line_total": "2499.00",
+        "local_seed_only": true,
+        "schema_unverified": true
+    },
+    {
+        "id": 11010,
+        "sales_return_id": 10010,
+        "sale_item_id": 8028,
+        "variant_id": 5028,
+        "quantity": 1,
+        "line_total": "1799.00",
+        "local_seed_only": true,
+        "schema_unverified": true
+    }
+]
