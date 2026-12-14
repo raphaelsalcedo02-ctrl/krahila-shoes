@@ -49,10 +49,24 @@ try {
     $error = get_class($exception);
     error_log('KRAHILA session diagnostic failed: ' . $error . ': ' . $exception->getMessage());
     http_response_code(500);
+    $headersSentFile = '';
+    $headersSentLine = 0;
+    $headersAlreadySent = headers_sent($headersSentFile, $headersSentLine);
+
     echo json_encode([
         'ok' => false,
         'steps' => $steps,
         'error_class' => $error,
         'error_message' => $exception->getMessage(),
+        'session_status' => session_status(),
+        'session_status_name' => session_status() === PHP_SESSION_ACTIVE ? 'active' : (session_status() === PHP_SESSION_DISABLED ? 'disabled' : 'none'),
+        'headers_sent' => $headersAlreadySent,
+        'headers_sent_file' => $headersSentFile,
+        'headers_sent_line' => $headersSentLine,
+        'session_module' => session_module_name(),
+        'configured_save_handler' => ini_get('session.save_handler'),
+        'user_handler_exists' => isset($sessionHandler),
+        'user_handler_implements_interface' => isset($sessionHandler) && $sessionHandler instanceof SessionHandlerInterface,
+        'user_handler_class' => isset($sessionHandler) ? get_class($sessionHandler) : null,
     ], JSON_PRETTY_PRINT);
 }
