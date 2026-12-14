@@ -31,19 +31,21 @@ try {
     $readBack = ($_SESSION['__session_probe'] ?? null) === 'krahila-session-probe';
     $csrfPersists = isset($_SESSION['__csrf_probe'])
         && hash_equals($csrfBefore, (string) $_SESSION['__csrf_probe']);
+    $csrfVerifierWorks = verifyCsrfToken($csrfBefore);
 
     $_SESSION = [];
     session_destroy();
     $steps[] = 'session_destroyed';
 
     echo json_encode([
-        'ok' => $readBack && $csrfPersists,
+        'ok' => $readBack && $csrfPersists && $csrfVerifierWorks,
         'steps' => $steps,
         'session_started' => $readStarted ?? true,
         'session_write_closed' => $writeClosed,
         'session_id_present' => $sessionId !== '',
         'session_payload_round_trip' => $readBack,
         'csrf_token_round_trip' => $csrfPersists,
+        'csrf_verifier_passed' => $csrfVerifierWorks,
     ], JSON_PRETTY_PRINT);
 } catch (Throwable $exception) {
     $error = get_class($exception);
