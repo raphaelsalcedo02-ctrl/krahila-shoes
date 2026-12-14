@@ -1,5 +1,11 @@
 FROM php:8.2-apache
 
+# Install the PHP cURL extension used by the Supabase Auth and REST clients.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libcurl4-openssl-dev \
+ && docker-php-ext-install curl \
+ && rm -rf /var/lib/apt/lists/*
+
 # Point Apache DocumentRoot to public/ so app/, config/, and database/ are not web-accessible
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
