@@ -313,6 +313,7 @@ button {
 }
 
 .product-image {
+    position: relative;
     width: 100%;
     aspect-ratio: 1 / 1;
     padding: clamp(12px, 2vw, 20px);
@@ -321,6 +322,22 @@ button {
     align-items: center;
     justify-content: center;
     overflow: hidden;
+}
+
+.product-image-notice {
+    position: absolute;
+    right: 9px;
+    bottom: 9px;
+    left: 9px;
+    z-index: 1;
+    padding: 7px 9px;
+    border: 1px solid #ddd4c1;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #625d51;
+    font-size: 11px;
+    line-height: 1.35;
+    text-align: center;
 }
 
 .product-image img {
