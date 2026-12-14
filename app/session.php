@@ -9,18 +9,17 @@ if (session_status() === PHP_SESSION_NONE) {
         $supabaseConfig = require __DIR__ . '/../config/supabase.php';
         $supabaseUrl = getenv('SUPABASE_URL')
             ?: (string) ($supabaseConfig['url'] ?? '');
-        $serviceRoleKey = (string) (getenv('SUPABASE_SECRET_KEY')
-            ?: (getenv('SUPABASE_SERVICE_ROLE_KEY') ?: ''));
+        $sessionStoreToken = (string) (getenv('SUPABASE_SESSION_STORE_TOKEN') ?: '');
 
-        if ($serviceRoleKey === '') {
+        if ($sessionStoreToken === '') {
             throw new RuntimeException(
-                'Persistent sessions are enabled but SUPABASE_SECRET_KEY or SUPABASE_SERVICE_ROLE_KEY is not configured.'
+                'Persistent sessions are enabled but SUPABASE_SESSION_STORE_TOKEN is not configured.'
             );
         }
 
         $sessionHandler = new KrahilaSupabaseSessionHandler(
             $supabaseUrl,
-            $serviceRoleKey,
+            $sessionStoreToken,
             (int) ini_get('session.gc_maxlifetime')
         );
 
