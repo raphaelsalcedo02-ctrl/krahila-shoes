@@ -16,9 +16,11 @@ The database now rejects customer orders that are missing an active shipping met
 
 ## Set up real catalog data
 
-Open Management → Catalog Setup.
+Open Management → Category Setup first. The existing five categories are fictional demo records and must remain inactive. Create the real store categories and activate only those that represent the actual assortment.
 
-1. Create each real product with its actual SKU, category, name, retail price, and optional image URL. SKUs beginning with `KRA-DEMO-` are blocked.
+Then open Management → Catalog Setup.
+
+1. Create each real product with its actual SKU, active category, name, retail price, and optional image URL. SKUs beginning with `KRA-DEMO-` are blocked.
 2. Add the actual size/color variants for the product.
 3. Enter the physically counted opening quantity. A positive opening quantity is recorded through `adjust_product_variant_stock` with a reference and notes, so the stock movement is audited.
 4. Activate the product only after at least one variant has positive stock.
@@ -48,6 +50,8 @@ The application does not generate synthetic sale records, activate fictional SKU
 
 At the time this workflow was added, the Krahila database had:
 - 75 demo products and 375 demo variants;
+- five fictional demo categories, all inactive;
+- zero active categories for public catalog use;
 - zero active products;
 - zero variants with positive stock;
 - zero non-demo product SKUs;
