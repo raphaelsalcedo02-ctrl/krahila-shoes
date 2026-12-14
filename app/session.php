@@ -9,11 +9,12 @@ if (session_status() === PHP_SESSION_NONE) {
         $supabaseConfig = require __DIR__ . '/../config/supabase.php';
         $supabaseUrl = getenv('SUPABASE_URL')
             ?: (string) ($supabaseConfig['url'] ?? '');
-        $serviceRoleKey = (string) (getenv('SUPABASE_SERVICE_ROLE_KEY') ?: '');
+        $serviceRoleKey = (string) (getenv('SUPABASE_SECRET_KEY')
+            ?: (getenv('SUPABASE_SERVICE_ROLE_KEY') ?: ''));
 
         if ($serviceRoleKey === '') {
             throw new RuntimeException(
-                'Persistent sessions are enabled but SUPABASE_SERVICE_ROLE_KEY is not configured.'
+                'Persistent sessions are enabled but SUPABASE_SECRET_KEY or SUPABASE_SERVICE_ROLE_KEY is not configured.'
             );
         }
 
