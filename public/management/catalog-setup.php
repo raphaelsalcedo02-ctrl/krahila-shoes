@@ -333,6 +333,14 @@ renderManagementHeader('Catalog Setup', 'catalog-setup');
 
 <section class="management-panel">
     <h3>Create a real product</h3>
+    <?php if ($categories === []): ?>
+        <p class="account-notice">
+            No active real categories are available. The existing categories are
+            fictional demo records and remain inactive. An admin or manager must
+            <a href="category-setup.php">create and activate a real category</a>
+            before adding products.
+        </p>
+    <?php endif; ?>
     <form class="management-filter-form" method="POST" action="catalog-setup.php">
         <input type="hidden" name="csrf_token" value="<?= escapeOutput(generateCsrfToken()) ?>">
         <input type="hidden" name="action" value="create_product">
@@ -350,7 +358,7 @@ renderManagementHeader('Catalog Setup', 'catalog-setup');
         <label>Retail price (PHP)<input name="price" type="number" min="0.01" step="0.01" required></label>
         <label>Image URL<input name="image_url" type="url" maxlength="2000" placeholder="Optional HTTPS image address"></label>
         <label>Description<textarea name="description" maxlength="5000" rows="3"></textarea></label>
-        <button class="management-filter-submit" type="submit">Create inactive product</button>
+        <button class="management-filter-submit" type="submit" <?= $categories === [] ? "disabled" : "" ?>>Create inactive product</button>
     </form>
     <p class="account-notice">New products start inactive. The product will not appear in the storefront until a stock-bearing variant is added and the product is activated.</p>
 </section>
