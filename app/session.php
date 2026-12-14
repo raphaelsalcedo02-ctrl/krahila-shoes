@@ -1,18 +1,57 @@
 <?php
 
 if (session_status() === PHP_SESSION_NONE) {
+    $sessionStore = strtolower(trim((string) (getenv('KRAHILA_SESSION_STORE') ?: 'files')));
+
+    if ($sessionStore === 'supabase') {
+        require_once __DIR__ . '/supabase_session_handler.php';
+
+        $supabaseConfig = require __DIR__ . '/../config/supabase.php';
+        $supabaseUrl = getenv('SUPABASE_URL')
+            ?: (string) ($supabaseConfig['url'] ?? '');
+        $serviceRoleKey = (string) (getenv('SUPABASE_SERVICE_ROLE_KEY') ?: '');
+
+        if ($serviceRoleKey === '') {
+            throw new RuntimeException(
+                'Persistent sessions are enabled but SUPABASE_SERVICE_ROLE_KEY is not configured.'
+            );
+        }
+
+        $sessionHandler = new KrahilaSupabaseSessionHandler(
+            $supabaseUrl,
+            $serviceRoleKey,
+            (int) ini_get('session.gc_maxlifetime')
+        );
+
+        if (!session_set_save_handler($sessionHandler, true)) {
+            throw new RuntimeException('Unable to initialize persistent PHP session storage.');
+        }
+    } elseif ($sessionStore !== 'files') {
+        throw new RuntimeException('Unsupported KRAHILA_SESSION_STORE value.');
+    } elseif (getenv('VERCEL') === '1') {
+        error_log(
+            'KRAHILA warning: Vercel requires KRAHILA_SESSION_STORE=supabase for persistent sessions.'
+        );
+    }
+
     $httpsValue = strtolower((string) ($_SERVER['HTTPS'] ?? ''));
+    $forwardedProto = strtolower(trim(explode(',', (string) (
+        $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''
+    ))[0]));
     $secureCookie = (
         $httpsValue !== '' &&
         $httpsValue !== 'off' &&
         $httpsValue !== '0'
-    ) || (int) ($_SERVER['SERVER_PORT'] ?? 0) === 443;
+    ) || $forwardedProto === 'https'
+        || (int) ($_SERVER['SERVER_PORT'] ?? 0) === 443;
 
     $cookieParams = session_get_cookie_params();
 
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
     ini_set('session.use_trans_sid', '0');
+    ini_set('session.cookie_httponly', '1');
+    ini_set('session.cookie_samesite', 'Lax');
 
     session_set_cookie_params([
         'lifetime' => 0,
