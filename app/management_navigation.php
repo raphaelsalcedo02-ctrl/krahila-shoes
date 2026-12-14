@@ -14,6 +14,7 @@ function getManagementNavigationItems(?string $role = null): array
         ['label' => 'Payments', 'page' => 'payments', 'href' => 'operations.php?module=payments'],
         ['label' => 'Customers', 'page' => 'customers', 'href' => 'operations.php?module=customers'],
         ['label' => 'Shipments', 'page' => 'shipments', 'href' => 'operations.php?module=shipping'],
+        ['label' => 'Fulfillment Setup', 'page' => 'fulfillment', 'href' => 'fulfillment.php'],
         ['label' => 'Reports', 'page' => 'reports', 'href' => 'reports.php'],
         ['label' => 'Staff', 'page' => 'staff', 'href' => 'staff.php'],
     ];
@@ -27,7 +28,7 @@ function getManagementNavigationItems(?string $role = null): array
         'manager' => [
             'dashboard', 'products', 'categories', 'inventory',
             'suppliers', 'purchase-orders', 'sales', 'returns',
-            'payments', 'customers', 'shipments', 'reports'
+            'payments', 'customers', 'shipments', 'fulfillment', 'reports'
         ],
         'sales' => ['sales', 'returns', 'payments', 'customers'],
         'inventory' => ['products', 'categories', 'inventory', 'purchase-orders'],
