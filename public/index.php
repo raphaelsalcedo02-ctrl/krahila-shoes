@@ -220,5 +220,6 @@ $demoProducts = getDemoCatalogProducts();
     </p>
 </footer>
 
+<script src="assets/product-images.js" defer></script>
 </body>
 </html>
