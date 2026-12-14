@@ -551,10 +551,10 @@ function loadActiveShippingZonesFromSupabase(string $accessToken): array
 function findActiveShippingZoneForAddress(array $zones, array $address): ?array
 {
     $province = is_string($address['province'] ?? null)
-        ? mb_strtolower(trim($address['province']))
+        ? strtolower(trim($address['province']))
         : '';
     $city = is_string($address['city_or_municipality'] ?? null)
-        ? mb_strtolower(trim($address['city_or_municipality']))
+        ? strtolower(trim($address['city_or_municipality']))
         : '';
 
     if ($province === '' && $city === '') {
@@ -567,10 +567,10 @@ function findActiveShippingZoneForAddress(array $zones, array $address): ?array
             continue;
         }
         $zoneProvince = is_string($zone['province'] ?? null)
-            ? mb_strtolower(trim($zone['province']))
+            ? strtolower(trim($zone['province']))
             : '';
         $zoneCity = is_string($zone['city_or_municipality'] ?? null)
-            ? mb_strtolower(trim($zone['city_or_municipality']))
+            ? strtolower(trim($zone['city_or_municipality']))
             : '';
 
         $provinceMatch = $province !== '' && $zoneProvince !== '' && $province === $zoneProvince;
