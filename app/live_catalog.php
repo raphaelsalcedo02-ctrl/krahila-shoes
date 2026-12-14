@@ -45,19 +45,10 @@ function liveCatalogLoad(?string $accessToken = null): array
         return ['ok' => false, 'products' => [], 'categories' => [], 'message' => 'Live product data could not be loaded.'];
     }
 
-    foreach ([
-        'products' => $productResponse,
-        'variants' => $variantResponse,
-        'categories' => $categoryResponse
-    ] as $sourceName => $response) {
+    foreach ([$productResponse, $variantResponse, $categoryResponse] as $response) {
         $status = (int) ($response['status'] ?? 0);
-        $dataIsArray = is_array($response['data'] ?? null);
-        if ($status < 200 || $status >= 300 || !$dataIsArray) {
-            error_log(
-                'KRAHILA live catalog read failed for ' . $sourceName .
-                ' with HTTP ' . $status .
-                ' and array_response=' . ($dataIsArray ? 'yes' : 'no') . '.'
-            );
+        if ($status < 200 || $status >= 300 || !is_array($response['data'] ?? null)) {
+            error_log('KRAHILA live catalog read returned an invalid response.');
             return ['ok' => false, 'products' => [], 'categories' => [], 'message' => 'Live product data could not be verified.'];
         }
     }
