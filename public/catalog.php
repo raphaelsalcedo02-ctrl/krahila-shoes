@@ -266,8 +266,14 @@ if ($sort !== 'featured') {
                                     <img
                                         src="<?= escapeOutput($product['image']) ?>"
                                         alt="<?= escapeOutput(getStorefrontProductImageAlt($product)) ?>"
+                                        data-product-image
                                         loading="lazy"
+                                        decoding="async"
                                     >
+                                    <?php $imageNotice = getStorefrontProductImageNotice($product); ?>
+                                    <?php if ($imageNotice !== ''): ?>
+                                        <span class="product-image-notice"><?= escapeOutput($imageNotice) ?></span>
+                                    <?php endif; ?>
                                 <?php else: ?>
                                     <div class="neutral-product-fallback" role="img"
                                         aria-label="Dedicated photograph pending">
@@ -322,5 +328,6 @@ if ($sort !== 'featured') {
 <footer class="site-footer">
     <p>&copy; <?= date('Y') ?> KRAHILA. All rights reserved.</p>
 </footer>
+<script src="assets/product-images.js" defer></script>
 </body>
 </html>

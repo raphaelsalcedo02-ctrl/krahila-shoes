@@ -167,11 +167,22 @@ function getDemoCatalogProducts(): array
             $productId = 'demo-' . str_pad((string) $productNumber, 3, '0', STR_PAD_LEFT);
             $sku = 'KRA-DEMO-' . str_pad((string) $productNumber, 3, '0', STR_PAD_LEFT);
             $variants = [];
-            $displayImage = match ($productId) {
-                'demo-001' => 'assets/images/ivory-leather-sneakers.jpg',
-                'demo-035' => 'assets/images/casual-slip-ons.jpg',
-                default => 'assets/images/products/' . $productId . '.png'
+            $imageStatus = match ($productId) {
+                'demo-001' => 'product_photo',
+                'demo-035' => 'representative_photo',
+                default => 'preview_illustration'
             };
+            $displayImage = match ($productId) {
+                'demo-001' => '/assets/images/ivory-leather-sneakers.jpg',
+                'demo-035' => '/assets/images/casual-slip-ons.jpg',
+                default => '/assets/images/products/' . $productId . '.png'
+            };
+
+            // Confirm that the referenced asset is part of the deployed public directory.
+            if (!is_file(__DIR__ . '/../public' . $displayImage)) {
+                $displayImage = null;
+                $imageStatus = 'missing';
+            }
             $cleanDescription = trim(preg_replace(
                 '/^(Fictional\s+)/i',
                 '',
@@ -202,6 +213,7 @@ function getDemoCatalogProducts(): array
                 'description' => $cleanDescription,
                 'price' => (float) $price,
                 'image' => $displayImage,
+                'image_status' => $imageStatus,
                 'image_alt' => $name . ' product',
                 'sizes' => $sizes,
                 'colors' => array_values(array_unique($optionColors)),
