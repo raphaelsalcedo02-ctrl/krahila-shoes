@@ -72,7 +72,12 @@ final class KrahilaSupabaseSessionHandler implements
         }
 
         $payload = $rows[0]['session_data'] ?? null;
-        return is_string($payload) ? $payload : false;
+        if (!is_string($payload)) {
+            return false;
+        }
+
+        $decodedPayload = base64_decode($payload, true);
+        return $decodedPayload === false ? false : $decodedPayload;
     }
 
     public function write(string $id, string $data): bool
@@ -83,7 +88,8 @@ final class KrahilaSupabaseSessionHandler implements
 
         $payload = [[
             'session_id' => $id,
-            'session_data' => $data,
+            // Base64 keeps arbitrary serialized PHP session bytes valid in JSON/text.
+            'session_data' => base64_encode($data),
             'expires_at' => $this->expiresAt(),
             'updated_at' => $this->now()
         ]];
