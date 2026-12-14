@@ -471,3 +471,131 @@ function callCreateCustomerOrderRpc(
         'order' => $result
     ];
 }
+
+
+function normalizeActiveShippingZone(array $record): ?array
+{
+    $id = normalizePositiveBigintId($record['id'] ?? null);
+    $name = $record['zone_name'] ?? null;
+    $province = $record['province'] ?? null;
+    $city = $record['city_or_municipality'] ?? null;
+    $fee = $record['shipping_fee'] ?? null;
+    $active = $record['is_active'] ?? null;
+
+    if (
+        $id === null ||
+        !is_string($name) || trim($name) === '' ||
+        ($province !== null && !is_string($province)) ||
+        ($city !== null && !is_string($city)) ||
+        (!is_string($province) || trim($province) === '') &&
+            (!is_string($city) || trim($city) === '') ||
+        (!is_int($fee) && !is_float($fee) && !is_string($fee)) ||
+        !is_numeric($fee) || !is_finite((float) $fee) || (float) $fee < 0 ||
+        $active !== true
+    ) {
+        return null;
+    }
+
+    return [
+        'id' => $id,
+        'zone_name' => trim($name),
+        'province' => is_string($province) && trim($province) !== '' ? trim($province) : null,
+        'city_or_municipality' => is_string($city) && trim($city) !== '' ? trim($city) : null,
+        'shipping_fee' => (string) $fee
+    ];
+}
+
+function loadActiveShippingZonesFromSupabase(string $accessToken): array
+{
+    if ($accessToken === '') {
+        return ['ok' => false, 'zones' => []];
+    }
+
+    try {
+        $response = supabaseRequest(
+            'GET',
+            'shipping_zones?is_active=eq.true'
+                . '&select=id,zone_name,province,city_or_municipality,shipping_fee,is_active'
+                . '&order=zone_name.asc',
+            null,
+            $accessToken,
+            10
+        );
+    } catch (RuntimeException $exception) {
+        error_log('KRAHILA shipping-zone read failed.');
+        return ['ok' => false, 'zones' => []];
+    }
+
+    $status = (int) ($response['status'] ?? 0);
+    $rows = $response['data'] ?? null;
+    if ($status < 200 || $status >= 300 || !is_array($rows)) {
+        error_log('KRAHILA shipping-zone read returned an invalid response.');
+        return ['ok' => false, 'zones' => []];
+    }
+
+    $zones = [];
+    foreach ($rows as $row) {
+        if (!is_array($row)) {
+            return ['ok' => false, 'zones' => []];
+        }
+        $zone = normalizeActiveShippingZone($row);
+        if ($zone === null || isset($zones[$zone['id']])) {
+            error_log('KRAHILA shipping-zone read returned invalid data.');
+            return ['ok' => false, 'zones' => []];
+        }
+        $zones[$zone['id']] = $zone;
+    }
+    return ['ok' => true, 'zones' => $zones];
+}
+
+function findActiveShippingZoneForAddress(array $zones, array $address): ?array
+{
+    $province = is_string($address['province'] ?? null)
+        ? strtolower(trim($address['province']))
+        : '';
+    $city = is_string($address['city_or_municipality'] ?? null)
+        ? strtolower(trim($address['city_or_municipality']))
+        : '';
+
+    if ($province === '' && $city === '') {
+        return null;
+    }
+
+    $matches = [];
+    foreach ($zones as $zone) {
+        if (!is_array($zone)) {
+            continue;
+        }
+        $zoneProvince = is_string($zone['province'] ?? null)
+            ? strtolower(trim($zone['province']))
+            : '';
+        $zoneCity = is_string($zone['city_or_municipality'] ?? null)
+            ? strtolower(trim($zone['city_or_municipality']))
+            : '';
+
+        $provinceMatch = $province !== '' && $zoneProvince !== '' && $province === $zoneProvince;
+        $cityMatch = $city !== '' && $zoneCity !== '' && $city === $zoneCity;
+        if (!$provinceMatch && !$cityMatch) {
+            continue;
+        }
+
+        // Keep the same priority as create_customer_order: exact city + province,
+        // then province-wide coverage, then city-only coverage.
+        $priority = $provinceMatch && $cityMatch ? 1 : ($provinceMatch ? 2 : 3);
+        $matches[] = ['priority' => $priority, 'zone' => $zone];
+    }
+
+    if ($matches === []) {
+        return null;
+    }
+
+    usort($matches, static function (array $a, array $b): int {
+        $priority = $a['priority'] <=> $b['priority'];
+        if ($priority !== 0) {
+            return $priority;
+        }
+        return (int) $a['zone']['id'] <=> (int) $b['zone']['id'];
+    });
+
+    return $matches[0]['zone'];
+}

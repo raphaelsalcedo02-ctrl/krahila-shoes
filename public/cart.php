@@ -2,75 +2,53 @@
 
 require_once __DIR__ . '/../app/session.php';
 require_once __DIR__ . '/../app/security.php';
-require_once __DIR__ . '/../app/shopping.php';
-require_once __DIR__ . '/../app/storefront_presentation.php';
+require_once __DIR__ . '/../app/live_catalog.php';
 
 $user = isLoggedIn() ? getCurrentUser() : null;
+$accessToken = is_array($user) && is_string($user['access_token'] ?? null)
+    ? $user['access_token']
+    : null;
 $actionError = '';
+$flashMessage = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $csrfToken = $_POST['csrf_token'] ?? null;
-
     if (!is_string($csrfToken) || !verifyCsrfToken($csrfToken)) {
         http_response_code(403);
         $actionError = 'Invalid security token. Refresh the page and try again.';
     } else {
-        $action = $_POST['action'] ?? null;
-        $result = ['ok' => false, 'message' => 'Invalid cart action.'];
-
-        if ($action === 'add') {
-            $productId = $_POST['product_id'] ?? null;
-            $rawQuantity = $_POST['quantity'] ?? '1';
-            $rawSize = $_POST['size'] ?? null;
-            $rawColor = $_POST['color'] ?? null;
-
-            if (
-                !is_string($productId) ||
-                ($rawSize !== null && !is_string($rawSize)) ||
-                ($rawColor !== null && !is_string($rawColor))
-            ) {
-                $result['message'] = 'Product or option values are invalid.';
-            } else {
-                $result = addDemoCartItem(
-                    $productId,
-                    $rawQuantity,
-                    $rawSize,
-                    $rawColor
-                );
-            }
+        $action = $_POST['action'] ?? '';
+        $variantId = $_POST['variant_id'] ?? '';
+        if (!is_string($variantId)) {
+            $result = ['ok' => false, 'message' => 'That cart item is invalid.'];
+        } elseif ($action === 'add') {
+            $result = liveCartAddItem($variantId, $_POST['quantity'] ?? '1', $accessToken);
         } elseif ($action === 'update') {
-            $lineKey = $_POST['line_key'] ?? null;
-            $rawQuantity = $_POST['quantity'] ?? null;
-
-            if (!is_string($lineKey)) {
-                $result['message'] = 'That cart item is invalid.';
-            } else {
-                $result = updateDemoCartItem($lineKey, $rawQuantity);
-            }
+            $result = liveCartUpdateItem($variantId, $_POST['quantity'] ?? null, $accessToken);
         } elseif ($action === 'remove') {
-            $lineKey = $_POST['line_key'] ?? null;
-
-            if (!is_string($lineKey)) {
-                $result['message'] = 'That cart item is invalid.';
-            } else {
-                $result = removeDemoCartItem($lineKey);
-            }
+            $result = liveCartRemoveItem($variantId);
+        } else {
+            $result = ['ok' => false, 'message' => 'Invalid cart action.'];
         }
 
         if ($result['ok']) {
-            setShoppingFlashMessage($result['message']);
             header('Location: cart.php', true, 303);
             exit;
         }
-
         http_response_code(400);
         $actionError = $result['message'];
     }
 }
 
-$cartItems = getDemoCartItems();
-$cartTotal = array_sum(array_column($cartItems, 'subtotal'));
-$flashMessage = consumeShoppingFlashMessage();
+$cartResult = getLiveCartItems($accessToken);
+$cartItems = $cartResult['ok'] ? $cartResult['items'] : [];
+$cartTotal = 0.0;
+$hasUnavailable = !$cartResult['ok'] || ($cartResult['has_unavailable'] ?? false);
+foreach ($cartItems as $item) {
+    if ($item['available']) {
+        $cartTotal += $item['subtotal'];
+    }
+}
 
 ?>
 <!DOCTYPE html>
@@ -86,13 +64,12 @@ $flashMessage = consumeShoppingFlashMessage();
     <a href="index.php" class="logo">KRAHILA</a>
     <nav class="main-nav" aria-label="Main navigation">
         <a href="index.php">Home</a>
-        <a href="catalog.php#categories">Categories</a>
         <a href="catalog.php">Products</a>
         <a href="cart.php" aria-current="page">Cart</a>
         <a href="wishlist.php">Wishlist</a>
         <?php if (isLoggedIn()): ?>
             <a href="account.php">My Account</a>
-            <span>Welcome, <?= escapeOutput($user['email'] ?? 'User') ?></span>
+            <span>Welcome, <?= escapeOutput($user['email'] ?? 'Customer') ?></span>
             <form method="POST" action="logout.php">
                 <input type="hidden" name="csrf_token" value="<?= escapeOutput(generateCsrfToken()) ?>">
                 <button type="submit" class="btn btn-primary">Log Out</button>
@@ -108,107 +85,65 @@ $flashMessage = consumeShoppingFlashMessage();
     <section class="section shopping-content">
         <span class="section-kicker">KRAHILA / CART</span>
         <h1>Your Shopping Cart</h1>
-        <aside class="demo-data-notice" role="note">
-            <strong>Cart preview — no purchase will be made.</strong>
-            Product information is provided for display purposes. Prices and
-            availability have not yet been verified.
-        </aside>
-
         <?php if ($actionError !== ''): ?>
             <p class="shopping-message shopping-message-error" role="alert">
                 <?= escapeOutput($actionError) ?>
             </p>
         <?php endif; ?>
-        <?php if ($flashMessage !== null): ?>
-            <p class="shopping-message shopping-message-success" role="status">
-                <?= escapeOutput($flashMessage) ?>
+        <?php if (!$cartResult['ok']): ?>
+            <p class="shopping-message shopping-message-error" role="alert">
+                <?= escapeOutput($cartResult['message']) ?>
             </p>
         <?php endif; ?>
 
         <?php if ($cartItems === []): ?>
             <div class="shopping-empty">
                 <h2>Your cart is empty</h2>
-                <p>Browse the collection to find a style you like.</p>
-                <a class="btn btn-primary" href="catalog.php">Continue shopping</a>
+                <p>Choose a live product with available stock to begin.</p>
+                <a class="btn btn-primary" href="catalog.php">Browse available products</a>
             </div>
         <?php else: ?>
             <div class="shopping-cart-layout">
                 <div class="cart-lines">
                     <?php foreach ($cartItems as $item): ?>
-                        <?php $product = $item['product']; ?>
                         <article class="cart-line">
-                            <a
-                                class="cart-line-image product-image"
-                                href="product.php?id=<?= rawurlencode($product['id']) ?>"
-                            >
-                                <?php if ($product['image'] !== null): ?>
-                                    <img
-                                        src="<?= escapeOutput($product['image']) ?>"
-                                        alt="<?= escapeOutput(getStorefrontProductImageAlt($product)) ?>"
-                                        loading="lazy"
-                                    >
-                                <?php else: ?>
-                                    <div class="neutral-product-fallback" role="img"
-                                        aria-label="Dedicated photograph pending">
-                                        <span>Photography pending</span>
-                                    </div>
-                                <?php endif; ?>
-                            </a>
                             <div class="cart-line-main">
-                                <h2>
-                                    <a href="product.php?id=<?= rawurlencode($product['id']) ?>">
-                                        <?= escapeOutput($product['name']) ?>
-                                    </a>
-                                </h2>
-                                <p class="product-category">
-                                    <?= escapeOutput($product['category_name']) ?>
-                                </p>
-                                <?php if ($item['size'] !== null): ?>
-                                    <p class="cart-option">Size: <?= escapeOutput($item['size']) ?></p>
+                                <h2><?= escapeOutput($item['product_name']) ?></h2>
+                                <?php if ($item['available']): ?>
+                                    <p class="product-category"><?= escapeOutput($item['product']['category_name']) ?></p>
+                                    <p class="cart-option">SKU: <?= escapeOutput($item['product']['sku']) ?></p>
+                                    <?php if ($item['size'] !== null): ?>
+                                        <p class="cart-option">Size: <?= escapeOutput($item['size']) ?></p>
+                                    <?php endif; ?>
+                                    <?php if ($item['color'] !== null): ?>
+                                        <p class="cart-option">Color: <?= escapeOutput($item['color']) ?></p>
+                                    <?php endif; ?>
+                                    <p class="cart-unit-price">Unit price: ₱<?= number_format($item['unit_price'], 2) ?></p>
+                                    <p class="availability-note"><?= (int) $item['stock_quantity'] ?> currently available</p>
+                                <?php else: ?>
+                                    <p class="shopping-message shopping-message-error">This option is no longer active or in stock. Remove it to continue.</p>
                                 <?php endif; ?>
-                                <?php if ($item['color'] !== null): ?>
-                                    <p class="cart-option">Color: <?= escapeOutput($item['color']) ?></p>
-                                <?php endif; ?>
-                                <p class="cart-unit-price">
-                                    Reference price: ₱<?= number_format($product['price'], 2) ?>
-                                </p>
-                                <p class="availability-note">Availability not verified</p>
                             </div>
                             <div class="cart-line-total">
                                 <p class="cart-subtotal">
-                                    ₱<?= number_format($item['subtotal'], 2) ?>
+                                    <?= $item['available'] ? '₱' . number_format($item['subtotal'], 2) : 'Unavailable' ?>
                                 </p>
-                                <form class="cart-quantity-form" method="POST" action="cart.php">
-                                    <input type="hidden" name="csrf_token" value="<?= escapeOutput(generateCsrfToken()) ?>">
-                                    <input type="hidden" name="action" value="update">
-                                    <input
-                                        type="hidden"
-                                        name="line_key"
-                                        value="<?= escapeOutput($item['line_key']) ?>"
-                                    >
-                                    <label for="quantity-<?= escapeOutput($item['line_key']) ?>">
-                                        Quantity
-                                    </label>
-                                    <input
-                                        id="quantity-<?= escapeOutput($item['line_key']) ?>"
-                                        type="number"
-                                        name="quantity"
-                                        min="1"
-                                        max="99"
-                                        step="1"
-                                        value="<?= $item['quantity'] ?>"
-                                        required
-                                    >
-                                    <button class="btn btn-secondary" type="submit">Update</button>
-                                </form>
+                                <?php if ($item['available']): ?>
+                                    <form class="cart-quantity-form" method="POST" action="cart.php">
+                                        <input type="hidden" name="csrf_token" value="<?= escapeOutput(generateCsrfToken()) ?>">
+                                        <input type="hidden" name="action" value="update">
+                                        <input type="hidden" name="variant_id" value="<?= escapeOutput($item['variant_id']) ?>">
+                                        <label>Quantity
+                                            <input type="number" name="quantity" min="1" max="<?= (int) min(99, $item['stock_quantity']) ?>"
+                                                value="<?= (int) $item['quantity'] ?>" required>
+                                        </label>
+                                        <button class="btn btn-secondary" type="submit">Update</button>
+                                    </form>
+                                <?php endif; ?>
                                 <form method="POST" action="cart.php">
                                     <input type="hidden" name="csrf_token" value="<?= escapeOutput(generateCsrfToken()) ?>">
                                     <input type="hidden" name="action" value="remove">
-                                    <input
-                                        type="hidden"
-                                        name="line_key"
-                                        value="<?= escapeOutput($item['line_key']) ?>"
-                                    >
+                                    <input type="hidden" name="variant_id" value="<?= escapeOutput($item['variant_id']) ?>">
                                     <button class="remove-link" type="submit">Remove item</button>
                                 </form>
                             </div>
@@ -223,15 +158,21 @@ $flashMessage = consumeShoppingFlashMessage();
                         <strong>₱<?= number_format($cartTotal, 2) ?></strong>
                     </div>
                     <p class="cart-summary-note">
-                        Shipping, payment, and live inventory are not connected.
+                        Shipping is calculated from the active method and destination zone at checkout.
                     </p>
                     <div class="cart-summary-total">
-                        <span>Reference total</span>
+                        <span>Current product subtotal</span>
                         <strong>₱<?= number_format($cartTotal, 2) ?></strong>
                     </div>
-                    <a class="btn btn-primary checkout-button" href="checkout.php">
-                        Continue to checkout preparation
-                    </a>
+                    <?php if ($hasUnavailable): ?>
+                        <p class="shopping-message shopping-message-error">
+                            Remove unavailable items before continuing.
+                        </p>
+                    <?php else: ?>
+                        <a class="btn btn-primary checkout-button" href="checkout.php">
+                            Continue to checkout
+                        </a>
+                    <?php endif; ?>
                     <a class="continue-shopping" href="catalog.php">Continue shopping</a>
                 </aside>
             </div>

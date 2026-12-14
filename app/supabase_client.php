@@ -11,14 +11,18 @@ function supabaseRequest(
 
     $url = rtrim($config['url'], '/') . '/rest/v1/' . ltrim($endpoint, '/');
 
-    $token = $accessToken ?: $config['publishable_key'];
-
+    // A Supabase publishable key (sb_publishable_...) identifies the
+    // application and belongs in apikey only. It is not a user JWT.
+    // Send Authorization only when a signed-in user's access token is present.
     $headers = [
         'apikey: ' . $config['publishable_key'],
-        'Authorization: Bearer ' . $token,
         'Content-Type: application/json',
         'Prefer: return=representation'
     ];
+
+    if (is_string($accessToken) && trim($accessToken) !== '') {
+        $headers[] = 'Authorization: Bearer ' . trim($accessToken);
+    }
 
     $curl = curl_init($url);
 
