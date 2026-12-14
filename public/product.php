@@ -92,6 +92,8 @@ if ($product === null) {
                             <img
                                 src="<?= escapeOutput($product['image']) ?>"
                                 alt="<?= escapeOutput(getStorefrontProductImageAlt($product)) ?>"
+                                data-product-image
+                                decoding="async"
                             >
                         <?php else: ?>
                             <div class="neutral-product-fallback neutral-product-fallback-large"
@@ -100,9 +102,10 @@ if ($product === null) {
                             </div>
                         <?php endif; ?>
                     </div>
-                    <?php if ($product['id'] === 'demo-035'): ?>
+                    <?php $imageNotice = getStorefrontProductImageNotice($product); ?>
+                    <?php if ($imageNotice !== ''): ?>
                         <figcaption class="product-image-caption">
-                            Representative casual-footwear photograph; exact product photography is not yet available.
+                            <?= escapeOutput($imageNotice) ?>
                         </figcaption>
                     <?php endif; ?>
                 </figure>
@@ -207,5 +210,6 @@ if ($product === null) {
 <footer class="site-footer">
     <p>&copy; <?= date('Y') ?> KRAHILA. All rights reserved.</p>
 </footer>
+<script src="assets/product-images.js" defer></script>
 </body>
 </html>
