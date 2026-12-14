@@ -4,7 +4,7 @@
  * Stores PHP session payloads in a private Supabase table.
  *
  * This is intended for stateless runtimes such as Vercel Container Functions.
- * The service-role key must be supplied only through a server-side environment
+ * The Supabase secret/service-role key must be supplied only through a server-side environment
  * variable. Never expose it to browser JavaScript or commit it to the repository.
  */
 final class KrahilaSupabaseSessionHandler implements
@@ -14,12 +14,12 @@ final class KrahilaSupabaseSessionHandler implements
     private const TABLE = 'php_sessions';
 
     private string $restEndpoint;
-    private string $serviceRoleKey;
+    private string $apiKey;
     private int $lifetime;
 
     public function __construct(
         string $supabaseUrl,
-        string $serviceRoleKey,
+        string $apiKey,
         int $lifetime
     ) {
         $scheme = parse_url($supabaseUrl, PHP_URL_SCHEME);
@@ -28,7 +28,7 @@ final class KrahilaSupabaseSessionHandler implements
         if (
             !is_string($scheme) || strtolower($scheme) !== 'https' ||
             !is_string($host) || $host === '' ||
-            $serviceRoleKey === ''
+            $apiKey === ''
         ) {
             throw new InvalidArgumentException(
                 'Supabase session storage requires a valid HTTPS URL and server key.'
@@ -37,7 +37,7 @@ final class KrahilaSupabaseSessionHandler implements
 
         $this->restEndpoint = rtrim($supabaseUrl, '/')
             . '/rest/v1/' . self::TABLE;
-        $this->serviceRoleKey = $serviceRoleKey;
+        $this->apiKey = $apiKey;
         $this->lifetime = max(300, $lifetime);
     }
 
@@ -160,11 +160,17 @@ final class KrahilaSupabaseSessionHandler implements
 
         $url = $this->restEndpoint . $query;
         $headers = [
-            'apikey: ' . $this->serviceRoleKey,
-            'Authorization: Bearer ' . $this->serviceRoleKey,
+            'apikey: ' . $this->apiKey,
             'Content-Type: application/json',
             'Accept: application/json'
         ];
+
+        // New Supabase secret keys are opaque API keys, not JWTs. Send them
+        // only in the apikey header; legacy service_role keys are JWTs and
+        // also need the Authorization bearer header to select service_role.
+        if (strpos($this->apiKey, 'sb_secret_') !== 0) {
+            $headers[] = 'Authorization: Bearer ' . $this->apiKey;
+        }
 
         if ($prefer !== null) {
             $headers[] = 'Prefer: ' . $prefer;
