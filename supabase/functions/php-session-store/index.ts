@@ -2,7 +2,10 @@
 // verify_jwt is disabled because this function performs its own high-entropy
 // shared-secret authentication before using Supabase's server-side secret key.
 
-const EXPECTED_TOKEN_SHA256 = "a749c608481cfcc03ec0a23e21087038e8ac9bf7efb7f75da404b101c16d804d";
+const EXPECTED_TOKEN_SHA256S = [
+  "a749c608481cfcc03ec0a23e21087038e8ac9bf7efb7f75da404b101c16d804d",
+  "0063a47ced138809ab1d1606a58d8625547510fde43ddb2966a1b8ff443d0751",
+] as const;
 const TABLE_URL = "/rest/v1/php_sessions";
 
 function json(data: unknown, status = 200): Response {
@@ -35,7 +38,7 @@ Deno.serve(async (request: Request): Promise<Response> => {
   if (suppliedToken.length !== 64) return json({ error: "Unauthorized" }, 401);
 
   const suppliedHash = await sha256Hex(suppliedToken);
-  if (!constantTimeHexEquals(suppliedHash, EXPECTED_TOKEN_SHA256)) {
+  if (!EXPECTED_TOKEN_SHA256S.some((expectedHash) => constantTimeHexEquals(suppliedHash, expectedHash))) {
     return json({ error: "Unauthorized" }, 401);
   }
 
