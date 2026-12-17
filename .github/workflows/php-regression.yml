@@ -1,0 +1,37 @@
+name: KRAHILA PHP regression checks
+
+on:
+  pull_request:
+    branches:
+      - main
+      - fix/vercel-krahila-hosting
+  push:
+    branches:
+      - fix/vercel-krahila-hosting
+      - fix/vercel-krahila-hosting-csrf
+
+permissions:
+  contents: read
+
+jobs:
+  php-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: curl
+          coverage: none
+
+      - name: Check CSRF helper syntax
+        run: php -l app/security.php
+
+      - name: Test malformed CSRF input handling
+        run: php tests/csrf_input_type_regression.php
+
+      - name: Test PHP session and CSRF persistence
+        run: php tests/session_csrf_regression.php
