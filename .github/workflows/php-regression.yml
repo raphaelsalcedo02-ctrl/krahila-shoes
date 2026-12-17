@@ -35,3 +35,12 @@ jobs:
 
       - name: Test PHP session and CSRF persistence
         run: php tests/session_csrf_regression.php
+
+      - name: Test persistent session handler configuration
+        run: php tests/session_store_handler_regression.php
+
+      - name: Test management role and route access
+        run: php tests/management_access_regression.php
+
+      - name: Lint management and authentication PHP files
+        run: find app public/management -name '*.php' -print0 | xargs -0 -n1 php -l

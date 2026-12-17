@@ -1,0 +1,143 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Regression checks for KRAHILA management access.
+ *
+ * Run from the repository root:
+ *   php tests/management_access_regression.php
+ *
+ * This test checks the application's declared role/navigation policy. It
+ * does not contact Supabase or modify staff accounts or business records.
+ */
+
+require_once __DIR__ . '/../app/auth.php';
+require_once __DIR__ . '/../app/management_navigation.php';
+require_once __DIR__ . '/../app/management_operations.php';
+
+function assertManagementPolicy(bool $condition, string $message): void
+{
+    if (!$condition) {
+        throw new RuntimeException('FAIL: ' . $message);
+    }
+
+    fwrite(STDOUT, 'PASS: ' . $message . "\n");
+}
+
+$expectedAdminPages = [
+    'dashboard',
+    'products',
+    'categories',
+    'inventory',
+    'suppliers',
+    'purchase-orders',
+    'sales',
+    'returns',
+    'payments',
+    'customers',
+    'shipments',
+    'reports',
+    'staff'
+];
+
+$adminPages = array_column(getManagementNavigationItems('admin'), 'page');
+assertManagementPolicy(
+    $adminPages === $expectedAdminPages,
+    'admin retains navigation access to all 13 management areas'
+);
+
+$managerPages = array_column(getManagementNavigationItems('manager'), 'page');
+assertManagementPolicy(
+    in_array('reports', $managerPages, true) &&
+    !in_array('staff', $managerPages, true),
+    'manager can access operational reports but not staff administration'
+);
+
+$salesPages = array_column(getManagementNavigationItems('sales'), 'page');
+assertManagementPolicy(
+    $salesPages === ['sales', 'returns', 'payments', 'customers'],
+    'sales role remains limited to its four assigned work areas'
+);
+
+$inventoryPages = array_column(getManagementNavigationItems('inventory'), 'page');
+assertManagementPolicy(
+    $inventoryPages === ['products', 'categories', 'inventory', 'purchase-orders'],
+    'inventory role remains limited to catalog and stock work areas'
+);
+
+assertManagementPolicy(
+    getManagementNavigationItems('customer') === [],
+    'customer accounts receive no staff management navigation'
+);
+
+assertManagementPolicy(
+    normalizeKrahilaRole(' ADMIN ') === 'admin',
+    'admin role normalization preserves the administrator role'
+);
+
+assertManagementPolicy(
+    normalizeKrahilaRole('manager') === 'manager' &&
+    normalizeKrahilaRole('sales') === 'sales' &&
+    normalizeKrahilaRole('inventory') === 'inventory' &&
+    normalizeKrahilaRole('customer') === 'customer',
+    'all supported KRAHILA roles remain recognized'
+);
+
+assertManagementPolicy(
+    normalizeKrahilaRole('owner') === null &&
+    normalizeKrahilaRole(['admin']) === null,
+    'unknown and malformed roles fail closed'
+);
+
+$modules = getManagementOperationsModules();
+assertManagementPolicy(
+    count($modules) === 8,
+    'all eight configured operations modules remain registered'
+);
+
+foreach ($modules as $moduleId => $module) {
+    $roles = $module['allowed_roles'] ?? [];
+    assertManagementPolicy(
+        is_array($roles) && in_array('admin', $roles, true),
+        'admin retains access to the ' . $moduleId . ' operations module'
+    );
+    assertManagementPolicy(
+        !in_array('customer', $roles, true),
+        'customer role cannot access the ' . $moduleId . ' operations module'
+    );
+}
+
+$directRoutePolicies = [
+    'index.php' => ['admin', 'manager'],
+    'products.php' => ['admin', 'manager', 'inventory'],
+    'categories.php' => ['admin', 'manager', 'inventory'],
+    'reports.php' => ['admin', 'manager'],
+    'staff.php' => ['admin']
+];
+
+foreach ($directRoutePolicies as $route => $expectedRoles) {
+    $path = __DIR__ . '/../public/management/' . $route;
+    $source = file_get_contents($path);
+    assertManagementPolicy(
+        is_string($source) &&
+        preg_match('/requireManagementAccess\s*\(\s*\[([^\]]+)\]\s*\)\s*;/', $source, $matches) === 1,
+        $route . ' enforces a route-level authorization guard'
+    );
+
+    preg_match_all('/[\'"]([a-z_]+)[\'"]/', $matches[1], $roleMatches);
+    assertManagementPolicy(
+        ($roleMatches[1] ?? []) === $expectedRoles,
+        $route . ' preserves its explicit role access policy'
+    );
+}
+
+$operationsRoute = file_get_contents(
+    __DIR__ . '/../public/management/operations.php'
+);
+assertManagementPolicy(
+    is_string($operationsRoute) &&
+    strpos($operationsRoute, "requireManagementAccess(\$module['allowed_roles']);") !== false,
+    'operations route applies the selected module role policy before loading its workspace'
+);
+
+echo "PASS: KRAHILA management access regression checks completed.\n";
