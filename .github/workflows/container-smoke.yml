@@ -63,3 +63,31 @@ jobs:
           test "$status" = 200
           grep -Fq 'Invalid request. Please refresh the page.' \
             /tmp/krahila-malformed-post.html
+
+          # Every management endpoint must reject an anonymous session before
+          # rendering or exposing operational records.
+          management_routes=(
+            "management/index.php"
+            "management/products.php"
+            "management/categories.php"
+            "management/reports.php"
+            "management/staff.php"
+            "management/operations.php?module=inventory"
+            "management/operations.php?module=suppliers"
+            "management/operations.php?module=purchase-orders"
+            "management/operations.php?module=sales"
+            "management/operations.php?module=returns"
+            "management/operations.php?module=shipping"
+            "management/operations.php?module=customers"
+          )
+          for route in "${management_routes[@]}"; do
+            status=$(curl --silent --show-error \
+              --output /dev/null \
+              --dump-header /tmp/krahila-management-headers.txt \
+              --write-out '%{http_code}' \
+              --cookie /tmp/krahila-cookies.txt \
+              --cookie-jar /tmp/krahila-cookies.txt \
+              "http://127.0.0.1:8080/$route")
+            test "$status" = 302
+            grep -Eiq '^Location: /login\\.php' /tmp/krahila-management-headers.txt
+          done
