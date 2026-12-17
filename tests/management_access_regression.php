@@ -165,4 +165,40 @@ assertManagementPolicy(
     'operations route checks the selected module role before loading its workspace'
 );
 
+$csrfCheckPosition = strpos($operationsRoute, 'verifyCsrfToken($csrfToken)');
+$mutationCalls = [
+    'updateManagementSupplier(',
+    'createManagementSupplier(',
+    'adjustManagementVariantStock(',
+    'createManagementStaffSale(',
+    'createManagementSalesReturn(',
+    'receiveManagementPurchaseOrder(',
+    'recordManagementSalesPayment('
+];
+assertManagementPolicy(
+    $csrfCheckPosition !== false,
+    'operations POST requests validate a CSRF token'
+);
+foreach ($mutationCalls as $mutationCall) {
+    $mutationPosition = strpos($operationsRoute, $mutationCall);
+    assertManagementPolicy(
+        $mutationPosition !== false && $mutationPosition > $csrfCheckPosition,
+        'CSRF validation precedes ' . $mutationCall . ' mutations'
+    );
+}
+
+$managementLayout = file_get_contents(
+    __DIR__ . '/../app/management_layout.php'
+);
+$logoutRoute = file_get_contents(
+    __DIR__ . '/../public/logout.php'
+);
+assertManagementPolicy(
+    is_string($managementLayout) &&
+    strpos($managementLayout, 'name="csrf_token"') !== false &&
+    is_string($logoutRoute) &&
+    strpos($logoutRoute, 'verifyCsrfToken($_POST[\'csrf_token\'] ?? null)') !== false,
+    'management logout form and logout endpoint both enforce CSRF protection'
+);
+
 echo "PASS: KRAHILA management access regression checks completed.\n";
