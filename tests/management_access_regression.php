@@ -138,6 +138,22 @@ foreach ($directRoutePolicies as $route => $expectedRoles) {
     );
 }
 
+$dashboardSource = file_get_contents(
+    __DIR__ . '/../public/management/index.php'
+);
+assertManagementPolicy(
+    is_string($dashboardSource) &&
+    strpos($dashboardSource, 'Product variants') !== false &&
+    strpos($dashboardSource, 'stock quantities are not calculated') !== false &&
+    strpos($dashboardSource, 'Demo low-stock variants') === false,
+    'dashboard labels variant totals accurately without claiming to calculate low stock'
+);
+assertManagementPolicy(
+    is_string($dashboardSource) &&
+    strpos($dashboardSource, "1,000+ means the cap was reached") !== false,
+    'dashboard count cards disclose the 1,001-row result cap'
+);
+
 $operationsRoute = file_get_contents(
     __DIR__ . '/../public/management/operations.php'
 );
