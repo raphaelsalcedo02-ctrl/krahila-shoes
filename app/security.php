@@ -2,23 +2,32 @@
 
 function generateCsrfToken(): string
 {
-    if (empty($_SESSION['csrf_token'])) {
+    $sessionToken = $_SESSION['csrf_token'] ?? null;
+
+    if (
+        !is_string($sessionToken) ||
+        preg_match('/^[a-f0-9]{64}$/D', $sessionToken) !== 1
+    ) {
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
     }
 
     return $_SESSION['csrf_token'];
 }
 
-function verifyCsrfToken(?string $token): bool
+function verifyCsrfToken(mixed $token): bool
 {
+    $sessionToken = $_SESSION['csrf_token'] ?? null;
+
     if (
-        empty($_SESSION['csrf_token']) ||
-        empty($token)
+        !is_string($sessionToken) ||
+        preg_match('/^[a-f0-9]{64}$/D', $sessionToken) !== 1 ||
+        !is_string($token) ||
+        preg_match('/^[a-f0-9]{64}$/D', $token) !== 1
     ) {
         return false;
     }
 
-    return hash_equals($_SESSION['csrf_token'], $token);
+    return hash_equals($sessionToken, $token);
 }
 
 function escapeOutput(?string $value): string
