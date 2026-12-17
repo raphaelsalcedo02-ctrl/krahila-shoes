@@ -9,16 +9,20 @@ function generateCsrfToken(): string
     return $_SESSION['csrf_token'];
 }
 
-function verifyCsrfToken(?string $token): bool
+function verifyCsrfToken(mixed $token): bool
 {
+    $sessionToken = $_SESSION['csrf_token'] ?? null;
+
     if (
-        empty($_SESSION['csrf_token']) ||
-        empty($token)
+        !is_string($sessionToken) ||
+        $sessionToken === '' ||
+        !is_string($token) ||
+        $token === ''
     ) {
         return false;
     }
 
-    return hash_equals($_SESSION['csrf_token'], $token);
+    return hash_equals($sessionToken, $token);
 }
 
 function escapeOutput(?string $value): string
