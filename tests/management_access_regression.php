@@ -89,6 +89,36 @@ assertManagementPolicy(
     'unknown and malformed roles fail closed'
 );
 
+$supplierCreate = validateManagementSupplierAction(['action' => 'create']);
+$supplierUpdate = validateManagementSupplierAction([
+    'action' => 'update',
+    'supplier_id' => '42'
+]);
+$supplierInvalidId = validateManagementSupplierAction([
+    'action' => 'update',
+    'supplier_id' => ['42']
+]);
+$supplierInvalidAction = validateManagementSupplierAction([
+    'action' => ['update']
+]);
+assertManagementPolicy(
+    $supplierCreate['ok'] === true &&
+    $supplierCreate['action'] === 'create' &&
+    $supplierCreate['supplier_id'] === null,
+    'supplier creation accepts only the explicit create action'
+);
+assertManagementPolicy(
+    $supplierUpdate['ok'] === true &&
+    $supplierUpdate['action'] === 'update' &&
+    $supplierUpdate['supplier_id'] === 42,
+    'supplier update accepts a validated positive integer ID'
+);
+assertManagementPolicy(
+    $supplierInvalidId['ok'] === false &&
+    $supplierInvalidAction['ok'] === false,
+    'supplier update rejects malformed IDs and non-string actions'
+);
+
 $modules = getManagementOperationsModules();
 assertManagementPolicy(
     count($modules) === 8,
@@ -165,7 +195,22 @@ assertManagementPolicy(
     'operations route checks the selected module role before loading its workspace'
 );
 
+assertManagementPolicy(
+    is_string($operationsRoute) &&
+    strpos($operationsRoute, 'OPERATIONS / CONTROLLED WORKFLOWS') !== false &&
+    strpos($operationsRoute, 'Protected operations workspace') !== false &&
+    strpos($operationsRoute, 'Changes are not available from this page.') === false,
+    'operations page copy accurately distinguishes guarded actions from read-only views'
+);
 $csrfCheckPosition = strpos($operationsRoute, 'verifyCsrfToken($csrfToken)');
+$invalidModulePosition = strpos($operationsRoute, 'elseif ($invalidModule)');
+assertManagementPolicy(
+    strpos($operationsRoute, '$load = !$invalidModule') !== false &&
+    $invalidModulePosition !== false &&
+    $csrfCheckPosition !== false &&
+    $invalidModulePosition > $csrfCheckPosition,
+    'invalid operations modules cannot load inventory data or reach write handlers'
+);
 $mutationCalls = [
     'updateManagementSupplier(',
     'createManagementSupplier(',

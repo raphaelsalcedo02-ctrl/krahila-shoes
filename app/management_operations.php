@@ -188,6 +188,50 @@ function loadManagementOperationsRows(
     return ['ok' => true, 'rows' => $validRows, 'status' => $status];
 }
 
+function validateManagementSupplierAction(array $input): array
+{
+    $action = $input['action'] ?? 'create';
+
+    if (!is_string($action) || !in_array($action, ['create', 'update'], true)) {
+        return [
+            'ok' => false,
+            'action' => null,
+            'supplier_id' => null,
+            'error' => 'Choose a valid supplier action.'
+        ];
+    }
+
+    if ($action === 'create') {
+        return [
+            'ok' => true,
+            'action' => 'create',
+            'supplier_id' => null,
+            'error' => null
+        ];
+    }
+
+    $supplierId = filter_var(
+        $input['supplier_id'] ?? null,
+        FILTER_VALIDATE_INT
+    );
+
+    if ($supplierId === false || $supplierId <= 0) {
+        return [
+            'ok' => false,
+            'action' => null,
+            'supplier_id' => null,
+            'error' => 'A valid supplier ID is required.'
+        ];
+    }
+
+    return [
+        'ok' => true,
+        'action' => 'update',
+        'supplier_id' => $supplierId,
+        'error' => null
+    ];
+}
+
 function validateManagementSupplierInput(array $input): array
 {
     $allowed = [
