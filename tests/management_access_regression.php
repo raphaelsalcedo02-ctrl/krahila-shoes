@@ -125,6 +125,13 @@ foreach ($directRoutePolicies as $route => $expectedRoles) {
     );
 
     preg_match_all('/[\'"]([a-z_]+)[\'"]/', $matches[1], $roleMatches);
+    $guardPosition = strpos($source, 'requireManagementAccess');
+    $outputPosition = strpos($source, '<!DOCTYPE html>');
+    assertManagementPolicy(
+        $guardPosition !== false &&
+        ($outputPosition === false || $guardPosition < $outputPosition),
+        $route . ' checks authorization before rendering a response'
+    );
     assertManagementPolicy(
         ($roleMatches[1] ?? []) === $expectedRoles,
         $route . ' preserves its explicit role access policy'
@@ -136,8 +143,10 @@ $operationsRoute = file_get_contents(
 );
 assertManagementPolicy(
     is_string($operationsRoute) &&
-    strpos($operationsRoute, "requireManagementAccess(\$module['allowed_roles']);") !== false,
-    'operations route applies the selected module role policy before loading its workspace'
+    strpos($operationsRoute, "requireManagementAccess(\$module['allowed_roles']);") !== false &&
+    strpos($operationsRoute, 'requireManagementAccess') <
+        strpos($operationsRoute, 'loadManagementOperationsRows'),
+    'operations route checks the selected module role before loading its workspace'
 );
 
 echo "PASS: KRAHILA management access regression checks completed.\n";
