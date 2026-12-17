@@ -89,5 +89,5 @@ jobs:
               --cookie-jar /tmp/krahila-cookies.txt \
               "http://127.0.0.1:8080/$route")
             test "$status" = 302
-            grep -Eiq '^Location: /login\\.php' /tmp/krahila-management-headers.txt
+            grep -Eiq '^Location: /login\.php' /tmp/krahila-management-headers.txt
           done

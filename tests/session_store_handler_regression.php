@@ -86,4 +86,4 @@ assertSessionHandler(
     'session handler rejects validation requests with invalid session identifiers'
 );
 
-echo "PASS: KRAHILA session-store handler regression checks completed.\\n";
+echo "PASS: KRAHILA session-store handler regression checks completed.\n";
