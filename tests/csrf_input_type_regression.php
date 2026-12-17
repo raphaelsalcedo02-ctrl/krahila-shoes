@@ -2,14 +2,13 @@
 declare(strict_types=1);
 
 /**
- * Regression coverage for non-string CSRF inputs.
+ * Regression coverage for CSRF token generation and malformed request input.
  *
  * Run from the repository root:
  *   php tests/csrf_input_type_regression.php
  *
- * This test uses an isolated local PHP session and no external services.
+ * Uses an isolated local PHP session and no external services.
  */
-
 if (PHP_SAPI !== 'cli') {
     fwrite(STDERR, "This regression check must be run from the CLI.\n");
     exit(1);
@@ -42,18 +41,46 @@ try {
         is_string($token) && preg_match('/^[a-f0-9]{64}$/D', $token) === 1,
         'generated token is a 256-bit hexadecimal string'
     );
-    assertCsrfInput(verifyCsrfToken($token), 'valid string token is accepted');
+    assertCsrfInput(verifyCsrfToken($token), 'valid token is accepted');
     assertCsrfInput(!verifyCsrfToken(null), 'null token is rejected');
-    assertCsrfInput(!verifyCsrfToken(''), 'empty string token is rejected');
+    assertCsrfInput(!verifyCsrfToken(''), 'empty token is rejected');
     assertCsrfInput(!verifyCsrfToken(123), 'integer token is rejected without a TypeError');
     assertCsrfInput(!verifyCsrfToken(['token']), 'array token is rejected without a TypeError');
-    assertCsrfInput(!verifyCsrfToken((object) ['token' => 'value']), 'object token is rejected without a TypeError');
+    assertCsrfInput(
+        !verifyCsrfToken((object) ['token' => 'value']),
+        'object token is rejected without a TypeError'
+    );
+    assertCsrfInput(
+        !verifyCsrfToken(str_repeat('a', 63)),
+        'wrong-length string token is rejected'
+    );
 
     $_SESSION['csrf_token'] = ['corrupted'];
-    assertCsrfInput(!verifyCsrfToken($token), 'non-string stored session token is rejected');
+    assertCsrfInput(
+        !verifyCsrfToken($token),
+        'non-string stored session token is rejected'
+    );
+    $recoveredToken = generateCsrfToken();
+    assertCsrfInput(
+        is_string($recoveredToken) &&
+        preg_match('/^[a-f0-9]{64}$/D', $recoveredToken) === 1,
+        'token generation repairs a corrupted session value'
+    );
+    assertCsrfInput(
+        verifyCsrfToken($recoveredToken),
+        'repaired session token validates successfully'
+    );
 
-    $_SESSION['csrf_token'] = '';
-    assertCsrfInput(!verifyCsrfToken($token), 'empty stored session token is rejected');
+    $_SESSION['csrf_token'] = 'weak-token';
+    assertCsrfInput(
+        !verifyCsrfToken('weak-token'),
+        'malformed stored token is rejected even when submitted unchanged'
+    );
+    $rotatedToken = generateCsrfToken();
+    assertCsrfInput(
+        $rotatedToken !== 'weak-token' && verifyCsrfToken($rotatedToken),
+        'token generation replaces a malformed stored token'
+    );
 
     echo "PASS: KRAHILA CSRF input-type regression checks completed.\n";
 } finally {

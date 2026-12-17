@@ -2,7 +2,12 @@
 
 function generateCsrfToken(): string
 {
-    if (empty($_SESSION['csrf_token'])) {
+    $sessionToken = $_SESSION['csrf_token'] ?? null;
+
+    if (
+        !is_string($sessionToken) ||
+        preg_match('/^[a-f0-9]{64}$/D', $sessionToken) !== 1
+    ) {
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
     }
 
@@ -15,9 +20,9 @@ function verifyCsrfToken(mixed $token): bool
 
     if (
         !is_string($sessionToken) ||
-        $sessionToken === '' ||
+        preg_match('/^[a-f0-9]{64}$/D', $sessionToken) !== 1 ||
         !is_string($token) ||
-        $token === ''
+        preg_match('/^[a-f0-9]{64}$/D', $token) !== 1
     ) {
         return false;
     }

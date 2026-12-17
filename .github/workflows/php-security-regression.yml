@@ -1,0 +1,47 @@
+name: KRAHILA authentication security checks
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - csrf-hardening-20261217
+
+permissions:
+  contents: read
+
+jobs:
+  php-security-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: curl
+          coverage: none
+
+      - name: Lint authentication and session files
+        run: |
+          php -l app/security.php
+          php -l app/session.php
+          php -l app/supabase_session_handler.php
+          php -l app/auth.php
+          php -l public/login.php
+          php -l public/logout.php
+
+      - name: Reject malformed CSRF input and repair corrupted session tokens
+        run: php tests/csrf_input_type_regression.php
+
+      - name: Verify session and CSRF persistence across requests
+        run: php tests/session_csrf_regression.php
+
+      - name: Verify persistent session handler input validation
+        run: php tests/session_store_handler_regression.php
+
+      - name: Verify administrator role compatibility
+        run: php tests/admin_role_regression.php
