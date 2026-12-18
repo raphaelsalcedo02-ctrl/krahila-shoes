@@ -10,10 +10,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verifyCsrfToken($_POST['csrf_token'] ?? null)) {
         $error = 'Invalid request. Please refresh the page.';
     } else {
-        $email = trim($_POST['email'] ?? '');
-        $password = $_POST['password'] ?? '';
+        $emailInput = getStringInput($_POST, 'email');
+        $passwordInput = getStringInput($_POST, 'password');
+        $email = $emailInput === null ? '' : trim($emailInput);
+        $password = $passwordInput ?? '';
 
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $password === '') {
+        if (
+            $emailInput === null ||
+            $passwordInput === null ||
+            !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+            $password === ''
+        ) {
             $error = 'Please enter a valid email and password.';
         } else {
             try {
