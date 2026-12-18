@@ -30,6 +30,13 @@ function verifyCsrfToken(mixed $token): bool
     return hash_equals($sessionToken, $token);
 }
 
+function getStringInput(array $input, string $key): ?string
+{
+    $value = $input[$key] ?? null;
+
+    return is_string($value) ? $value : null;
+}
+
 function escapeOutput(?string $value): string
 {
     return htmlspecialchars(
