@@ -1,0 +1,93 @@
+name: KRAHILA container smoke test
+
+on:
+  pull_request:
+    branches:
+      - main
+      - fix/vercel-krahila-hosting
+  push:
+    branches:
+      - fix/vercel-krahila-hosting
+      - fix/vercel-krahila-hosting-csrf
+
+permissions:
+  contents: read
+
+jobs:
+  apache-php-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build the production PHP container
+        run: docker build --tag krahila-php-smoke .
+
+      - name: Smoke-test login, secure cookies, and malformed CSRF in Apache
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --detach --name krahila-php-smoke \
+            --publish 127.0.0.1:8080:80 \
+            --env KRAHILA_SESSION_STORE=files \
+            krahila-php-smoke
+          trap 'docker rm --force krahila-php-smoke >/dev/null 2>&1 || true' EXIT
+
+          ready=false
+          for attempt in {1..30}; do
+            if curl --silent --show-error --fail \
+              --header 'X-Forwarded-Proto: https' \
+              --cookie-jar /tmp/krahila-cookies.txt \
+              --dump-header /tmp/krahila-login-headers.txt \
+              --output /tmp/krahila-login.html \
+              http://127.0.0.1:8080/login.php; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          test "$ready" = true
+
+          grep -Eiq '^Set-Cookie: PHPSESSID=.*;.*secure;.*httponly;.*samesite=Lax' \
+            /tmp/krahila-login-headers.txt
+          grep -Eq 'value="[a-f0-9]{64}"' /tmp/krahila-login.html
+
+          status=$(curl --silent --show-error \
+            --output /tmp/krahila-malformed-post.html \
+            --write-out '%{http_code}' \
+            --header 'X-Forwarded-Proto: https' \
+            --cookie /tmp/krahila-cookies.txt \
+            --cookie-jar /tmp/krahila-cookies.txt \
+            --data 'csrf_token%5B%5D=malformed&email=test%40example.invalid&password=not-a-real-password' \
+            http://127.0.0.1:8080/login.php)
+          test "$status" = 200
+          grep -Fq 'Invalid request. Please refresh the page.' \
+            /tmp/krahila-malformed-post.html
+
+          # Every management endpoint must reject an anonymous session before
+          # rendering or exposing operational records.
+          management_routes=(
+            "management/index.php"
+            "management/products.php"
+            "management/categories.php"
+            "management/reports.php"
+            "management/staff.php"
+            "management/operations.php?module=inventory"
+            "management/operations.php?module=suppliers"
+            "management/operations.php?module=purchase-orders"
+            "management/operations.php?module=sales"
+            "management/operations.php?module=returns"
+            "management/operations.php?module=shipping"
+            "management/operations.php?module=customers"
+          )
+          for route in "${management_routes[@]}"; do
+            status=$(curl --silent --show-error \
+              --output /dev/null \
+              --dump-header /tmp/krahila-management-headers.txt \
+              --write-out '%{http_code}' \
+              --cookie /tmp/krahila-cookies.txt \
+              --cookie-jar /tmp/krahila-cookies.txt \
+              "http://127.0.0.1:8080/$route")
+            test "$status" = 302
+            grep -Eiq '^Location: /login\.php' /tmp/krahila-management-headers.txt
+          done

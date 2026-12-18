@@ -81,7 +81,7 @@ renderManagementHeader('Dashboard', 'dashboard');
     <span class="data-notice-mark" aria-hidden="true">i</span>
     <p>
         <strong>Live database status.</strong>
-        Counts below are returned records from verified Supabase tables.
+        Counts below are returned records from verified Supabase tables. Each query is capped at 1,001 rows; 1,000+ means the cap was reached.
         Date-specific sales summaries remain unavailable.
     </p>
 </section>
@@ -90,44 +90,44 @@ renderManagementHeader('Dashboard', 'dashboard');
     <article class="metric-card">
         <span class="metric-label">Sales records</span>
         <strong class="metric-value">
-            <?= $liveCounts['Sales'] === null ? 'Unavailable' : (int) $liveCounts['Sales'] ?>
+            <?= $liveCounts['Sales'] === null ? 'Unavailable' : ($liveCounts['Sales'] > 1000 ? '1,000+' : (int) $liveCounts['Sales']) ?>
         </strong>
         <span class="metric-detail">
             <?= $liveCounts['Sales'] === null
                 ? 'Sales records could not be read'
-                : 'Live returned record count; zero means no visible records' ?>
+                : 'Live returned row count; 1,000+ means the result cap was reached' ?>
         </span>
     </article>
     <article class="metric-card">
         <span class="metric-label">Purchase orders</span>
         <strong class="metric-value">
-            <?= $liveCounts['Purchase orders'] === null ? 'Unavailable' : (int) $liveCounts['Purchase orders'] ?>
+            <?= $liveCounts['Purchase orders'] === null ? 'Unavailable' : ($liveCounts['Purchase orders'] > 1000 ? '1,000+' : (int) $liveCounts['Purchase orders']) ?>
         </strong>
-        <span class="metric-detail">Live returned record count</span>
+        <span class="metric-detail">Live returned row count; 1,000+ means the result cap was reached</span>
     </article>
     <article class="metric-card">
         <span class="metric-label">Products</span>
         <strong class="metric-value">
-            <?= $liveCounts['Products'] === null ? 'Unavailable' : (int) $liveCounts['Products'] ?>
+            <?= $liveCounts['Products'] === null ? 'Unavailable' : ($liveCounts['Products'] > 1000 ? '1,000+' : (int) $liveCounts['Products']) ?>
         </strong>
         <span class="metric-detail">Live returned record count</span>
     </article>
     <article class="metric-card">
         <span class="metric-label">Inventory movements</span>
         <strong class="metric-value">
-            <?= $liveCounts['Inventory movements'] === null ? 'Unavailable' : (int) $liveCounts['Inventory movements'] ?>
+            <?= $liveCounts['Inventory movements'] === null ? 'Unavailable' : ($liveCounts['Inventory movements'] > 1000 ? '1,000+' : (int) $liveCounts['Inventory movements']) ?>
         </strong>
         <span class="metric-detail">Live returned record count</span>
     </article>
     <article class="metric-card">
-        <span class="metric-label">Demo low-stock variants</span>
+        <span class="metric-label">Product variants</span>
         <strong class="metric-value">
             <?php
             $variantCount = $liveCounts['Product variants'] ?? null;
-            echo $variantCount === null ? 'Unavailable' : (string) $variantCount . ' demo';
+            echo $variantCount === null ? 'Unavailable' : ($variantCount > 1000 ? '1,000+' : (string) $variantCount);
             ?>
         </strong>
-        <span class="metric-detail">Live stock zero; not available for sale</span>
+        <span class="metric-detail">Record count only; stock quantities are not calculated</span>
     </article>
 </section>
 

@@ -21,13 +21,17 @@ require_once __DIR__ . '/../../app/management_layout.php';
 
 $user = getCurrentUser();
 $accessToken = is_array($user) ? ($user['access_token'] ?? null) : null;
-$load = is_string($accessToken)
+$load = !$invalidModule && is_string($accessToken)
     ? loadManagementOperationsRows(
         $module['table'],
         $module['select'],
         $accessToken
     )
-    : ['ok' => false, 'rows' => [], 'status' => 403];
+    : [
+        'ok' => false,
+        'rows' => [],
+        'status' => $invalidModule ? 400 : 403
+    ];
 
 $actionMessage = '';
 $actionError = '';
@@ -38,22 +42,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!is_string($csrfToken) || !verifyCsrfToken($csrfToken)) {
         http_response_code(403);
         $actionError = 'Invalid security token.';
-    } elseif (!is_string($accessToken)) {
+    } elseif ($invalidModule) {
+        http_response_code(400);
+        $actionError = 'Select a valid operations module.';
+    } elseif (!is_string($accessToken) || $accessToken === '') {
         http_response_code(403);
         $actionError = 'Your authenticated session could not be verified.';
     } elseif ($moduleId === 'suppliers') {
-        $action = $_POST['action'] ?? 'create';
-        $validated = validateManagementSupplierInput($_POST);
-        if (!$validated['ok']) {
+        $actionValidation = validateManagementSupplierAction($_POST);
+        if (!$actionValidation['ok']) {
             http_response_code(400);
-            $actionError = implode(' ', $validated['errors']);
+            $actionError = $actionValidation['error'];
         } else {
-            $supplierId = (int) ($_POST['supplier_id'] ?? 0);
-            if ($action === 'update' && $supplierId <= 0) {
+            $validated = validateManagementSupplierInput($_POST);
+            if (!$validated['ok']) {
                 http_response_code(400);
-                $actionError = 'A valid supplier ID is required.';
+                $actionError = implode(' ', $validated['errors']);
             } else {
-                $result = $action === 'update'
+                $supplierId = $actionValidation['supplier_id'];
+                $result = $actionValidation['action'] === 'update'
                     ? updateManagementSupplier($accessToken, $supplierId, $validated['payload'])
                     : createManagementSupplier($accessToken, $validated['payload']);
                 if ($result['ok']) {
@@ -267,9 +274,9 @@ renderManagementHeader($module['title'], $moduleId);
 ?>
 <section class="dashboard-intro" aria-labelledby="operations-heading">
     <div>
-        <span class="management-section-kicker">OPERATIONS / READ ONLY</span>
+        <span class="management-section-kicker">OPERATIONS / CONTROLLED WORKFLOWS</span>
         <h2 id="operations-heading"><?= escapeOutput($module['title']) ?></h2>
-        <p>Verified database records only. Changes are not available from this page.</p>
+        <p>Verified records and role-authorized actions for this operations area.</p>
     </div>
     <?php if ($load['ok']): ?>
         <span class="dashboard-date">
@@ -289,9 +296,10 @@ renderManagementHeader($module['title'], $moduleId);
 <section class="data-notice" aria-label="Operations data status">
     <span class="data-notice-mark" aria-hidden="true">i</span>
     <p>
-        <strong>Read-only database view.</strong>
-        This page does not create, update, receive, return, or pay records.
-        Live row visibility depends on the current RLS policies and role.
+        <strong>Protected operations workspace.</strong>
+        Records are loaded through the signed-in user's role and Supabase RLS.
+        Actions shown for this module require server-side role checks, CSRF
+        validation, and database rules.
     </p>
 </section>
 
