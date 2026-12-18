@@ -36,6 +36,27 @@ try {
     session_start();
     require_once __DIR__ . '/../app/security.php';
 
+    assertCsrfInput(
+        getStringInput(['email' => 'person@example.com'], 'email') === 'person@example.com',
+        'string form fields are read unchanged'
+    );
+    assertCsrfInput(
+        getStringInput([], 'email') === null,
+        'missing form fields return null'
+    );
+    assertCsrfInput(
+        getStringInput(['email' => ['person@example.com']], 'email') === null,
+        'array form fields are rejected without a TypeError'
+    );
+    assertCsrfInput(
+        getStringInput(['email' => 123], 'email') === null,
+        'numeric form fields are rejected without a TypeError'
+    );
+    assertCsrfInput(
+        getStringInput(['email' => (object) ['value' => 'person@example.com']], 'email') === null,
+        'object form fields are rejected without a TypeError'
+    );
+
     $token = generateCsrfToken();
     assertCsrfInput(
         is_string($token) && preg_match('/^[a-f0-9]{64}$/D', $token) === 1,
