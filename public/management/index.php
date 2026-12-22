@@ -5,9 +5,11 @@ requireManagementAccess(['admin', 'manager']);
 
 require_once __DIR__ . '/../../app/management_layout.php';
 require_once __DIR__ . '/../../app/supabase_client.php';
+require_once __DIR__ . '/../../app/management_analytics.php';
 
 $user = getCurrentUser();
 $accessToken = is_array($user) ? ($user['access_token'] ?? null) : null;
+$managementDemoAnalytics = getManagementDemoAnalytics($accessToken);
 
 $countTables = [
     'Products' => 'products',
@@ -82,7 +84,7 @@ renderManagementHeader('Dashboard', 'dashboard');
     <p>
         <strong>Live database status.</strong>
         Counts below are returned records from verified Supabase tables.
-        Date-specific sales summaries remain unavailable.
+        The separate 2024–2026 chart is simulated demo data, not actual completed sales or payments.
     </p>
 </section>
 
@@ -130,6 +132,8 @@ renderManagementHeader('Dashboard', 'dashboard');
         <span class="metric-detail">Live stock zero; not available for sale</span>
     </article>
 </section>
+
+<?php require __DIR__ . '/../../app/management_analytics_view.php'; ?>
 
 <section class="dashboard-lower">
     <article class="dashboard-panel activity-panel">
