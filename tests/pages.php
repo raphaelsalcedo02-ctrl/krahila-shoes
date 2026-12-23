@@ -13,11 +13,18 @@ function renderGuestPage(string $route): string {
     return ob_get_clean();
 }
 $routes = ['/', '/catalog.php', '/cart.php', '/login.php', '/register.php', '/catalog.php?category=sneakers&q=Metro'];
+foreach (getDemoCatalogCategories() as $category) $routes[] = '/catalog.php?category='.$category['id'];
 foreach (getDemoCatalogProducts() as $product) $routes[] = '/product.php?id='.$product['id'];
 $links = [];
 foreach ($routes as $route) {
     $html = renderGuestPage($route);
     if (!str_contains($html, '</html>')) throw new RuntimeException($route);
+    if ($route === '/catalog.php' && (!str_contains($html,'20 results') || str_contains($html,'demo-005'))) {
+        throw new RuntimeException('Catalog includes an archived style or is incomplete');
+    }
+    if (str_starts_with($route,'/catalog.php?category=') && !str_contains($route,'&') && !str_contains($html,'4 results')) {
+        throw new RuntimeException('Unexpected category size '.$route);
+    }
     if (str_contains($route, 'q=Metro') && (!str_contains($html,'Metro Court Low') || str_contains($html,'Harbor Canvas 5'))) {
         throw new RuntimeException('Search failed');
     }

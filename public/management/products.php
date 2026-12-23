@@ -248,8 +248,8 @@ renderManagementHeader('Products', 'products');
     <span class="data-notice-mark" aria-hidden="true">i</span>
     <p>
         <strong>Live database view.</strong>
-        This read-only page shows up to 1,000 records returned by Supabase. It
-        does not include fictional storefront products or change database records.
+        This read-only page shows active storefront products from Supabase.
+        Archived products remain available in historical transactions.
     </p>
 </section>
 
