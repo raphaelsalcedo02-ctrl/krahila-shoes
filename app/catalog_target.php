@@ -1,9 +1,10 @@
 <?php
+// Only mapped styles have verified product photos and size/color combinations.
 function targetCatalog(array $products): array
 {
     $bySku = array_column($products, null, 'sku');
     $target = [];
-    $file = fopen(__DIR__.'/../database/catalog-40.csv', 'r');
+    $file = fopen(__DIR__.'/../database/catalog-active.csv', 'r');
     try {
         fgetcsv($file, escape: '');
         while ($row = fgetcsv($file, escape: '')) {
@@ -13,7 +14,6 @@ function targetCatalog(array $products): array
                 $p['name'] !== $name || (float)$price !== $p['price'] || isset($target[$sku])) {
                 throw new RuntimeException('Catalog mapping mismatch');
             }
-            // The full demo lists extra sizes. Only offer the reconciled pairs here.
             $p['sizes_by_color'] = [];
             foreach ($p['variants'] as &$variant) {
                 $p['sizes_by_color'][$variant['color']][] = $variant['size'];
@@ -28,16 +28,23 @@ function targetCatalog(array $products): array
         fclose($file);
     }
     $counts = array_count_values(array_column($target, 'category_id'));
-    if (count($counts) !== 5 || min($counts) !== 8 || max($counts) !== 8) {
-        throw new RuntimeException('Unbalanced catalog');
-    }
-    // Keep the first four reconciled SKUs per category, matching the live catalog.
-    $activeSkus = [1,2,3,4,21,22,23,24,36,37,38,39,48,49,50,51,63,64,65,66];
-    $activeSkus = array_map(static fn(int $n): string => sprintf('KRA-DEMO-%03d', $n), $activeSkus);
-    $target = array_intersect_key($target, array_flip($activeSkus));
-    $counts = array_count_values(array_column($target, 'category_id'));
-    if (count($target) !== 20 || count($counts) !== 5 || min($counts) !== 4 || max($counts) !== 4) {
+    if (count($counts) !== 5 || min($counts) !== 4 || max($counts) !== 4) {
         throw new RuntimeException('Unbalanced active catalog');
+    }
+    // Keep CLI audits and the isolated school ledger independent of external services.
+    if (PHP_SAPI !== 'cli' && (getenv('VERCEL') === '1' || getenv('KRAHILA_DEMO') !== '1')) {
+        require_once __DIR__.'/supabase_client.php';
+        try {
+            $result = supabaseRequest('GET', 'products?select=sku&is_active=eq.true&sku=in.('
+                . implode(',', array_keys($target)) . ')', null, null, 8);
+            if ($result['status'] !== 200 || !is_array($result['data'])) {
+                throw new RuntimeException('Invalid catalog response');
+            }
+            $target = array_intersect_key($target, array_flip(array_column($result['data'], 'sku')));
+        } catch (RuntimeException $e) {
+            http_response_code(503);
+            exit('The catalog is temporarily unavailable. Please try again shortly.');
+        }
     }
     return array_values($target);
 }

@@ -66,8 +66,11 @@ function prepareSchoolDb(PDO $db): void
         foreach (getDemoCatalogProducts() as $p) foreach ($p['variants'] as $v) {
             $expected[implode('|',[$p['sku'],$v['size'],$v['color']])] = true;
         }
+        $activeSkus = array_column(getDemoCatalogProducts(), 'sku');
+        $expectedCount = count($expected);
         while ($row=fgetcsv($file,escape:'')) {
             [$sku,$id,$size,$color]=$row;
+            if (!in_array($sku, $activeSkus, true)) continue;
             $key=implode('|',[$sku,$size,$color]);
             if (!isset($expected[$key])) throw new LogicException('Unmapped variant');
             unset($expected[$key]);
@@ -77,7 +80,7 @@ function prepareSchoolDb(PDO $db): void
                 [$id,$qty,'Opening count','opening','simulation']);
         }
         fclose($file);
-        if ($expected || (int)$db->query('SELECT count(*) FROM stock')->fetchColumn()!==200) throw new LogicException('Incomplete variant map');
+        if ($expected || (int)$db->query('SELECT count(*) FROM stock')->fetchColumn()!==$expectedCount) throw new LogicException('Incomplete variant map');
         $db->exec('PRAGMA user_version=1');
     });
 }
@@ -87,7 +90,9 @@ function schoolMoney(int $cents): string { return '₱'.number_format($cents/100
 function schoolStock(PDO $db): array
 {
     $stock=[];
+    $active = array_column(getDemoCatalogProducts(), null, 'sku');
     foreach ($db->query('SELECT * FROM stock ORDER BY id') as $v) {
+        if (!isset($active[$v['sku']])) continue;
         $stock[$v['sku']][$v['color']][$v['size']]=$v['qty'];
     }
     return $stock;

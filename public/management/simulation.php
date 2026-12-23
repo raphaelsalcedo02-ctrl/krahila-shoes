@@ -11,6 +11,15 @@ $stockRole=in_array($role,['admin','manager','inventory'],true);
 $saleRole=in_array($role,['admin','manager','sales'],true);
 $db=schoolDb();
 $products=array_column(getDemoCatalogProducts(),null,'sku');
+$variants = [];
+$totals = ['units'=>0,'missing'=>0,'low'=>0];
+foreach ($db->query('SELECT * FROM stock ORDER BY id', PDO::FETCH_ASSOC) as $variant) {
+    if (!isset($products[$variant['sku']])) continue;
+    $variants[$variant['id']] = $variant;
+    $totals['units'] += $variant['qty'];
+    $totals['missing'] += (int)($variant['qty'] == 0);
+    $totals['low'] += (int)($variant['qty'] > 0 && $variant['qty'] <= 5);
+}
 $csrf=generateCsrfToken();
 $message=$_SESSION['school_message'] ?? '';
 unset($_SESSION['school_message']);
@@ -25,6 +34,9 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
     $qty=filter_var($_POST['quantity'] ?? '',FILTER_VALIDATE_INT);
     try {
         if (!$id) throw new DomainException('Select a valid record.');
+        if (in_array($action,['Receive','Adjust','Sell'],true) && !isset($variants[$id])) {
+            throw new DomainException('Choose an active variant.');
+        }
         if ($stockRole && in_array($action,['Receive','Adjust'],true)) {
             schoolAdjust($db,$id,(int)$qty,$action,$request,$actor);
         } elseif ($saleRole && $action==='Sell') {
@@ -44,8 +56,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
 function schoolFields(string $csrf): void {
     echo '<input type="hidden" name="csrf_token" value="'.$csrf.'"><input type="hidden" name="request" value="'.bin2hex(random_bytes(16)).'">';
 }
-$variants=$db->query('SELECT * FROM stock ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
-$totals=$db->query('SELECT sum(qty) units,sum(qty=0) missing,sum(qty BETWEEN 1 AND 5) low FROM stock')->fetch();
+
 renderManagementHeader('School simulation','simulation');
 ?>
 <section class="dashboard-panel trends">
