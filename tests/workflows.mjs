@@ -84,6 +84,13 @@ try {
             'categories.php':[...staff,'inventory'],
             'reports.php':staff,'export.php':staff,'operations.php?module=sales':[...staff,'sales'],
             'operations.php?module=inventory':[...staff,'inventory'],'operations.php?module=customers':[...staff,'sales']};
+        Object.assign(rules, {
+            'operations.php?module=shipping':staff,
+            'operations.php?module=suppliers':staff,
+            'operations.php?module=purchase-orders':[...staff,'inventory'],
+            'operations.php?module=returns':[...staff,'sales'],
+            'operations.php?module=payments':[...staff,'sales']
+        });
         for (const [path,roles] of Object.entries(rules)) {
             const html=await page('management/'+path,roles.includes(role)?200:403);
             if (path==='index.php' && staff.includes(role)) assert.equal(html.match(/<progress /g)?.length,3);
