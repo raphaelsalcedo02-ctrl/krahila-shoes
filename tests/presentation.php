@@ -6,7 +6,7 @@ function ensureDemo($ok){if (!$ok) throw new RuntimeException('Simulation assert
 function deniedDemo($callback){try{$callback();}catch(DomainException $e){return;}throw new RuntimeException('Expected rejection');}
 $db=new PDO('sqlite::memory:');
 prepareSchoolDb($db);prepareSchoolDb($db);
-ensureDemo($db->query('SELECT count(*) FROM stock')->fetchColumn()===200);
+ensureDemo($db->query('SELECT count(*) FROM stock')->fetchColumn()===100);
 $line=['product'=>['sku'=>'KRA-DEMO-001'],'color'=>'Ivory','size'=>'38','quantity'=>3];
 $quote=schoolQuote($db,[$line],'standard','province');
 ensureDemo($quote['total']===569700-28485+11000);

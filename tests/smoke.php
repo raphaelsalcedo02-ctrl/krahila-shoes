@@ -6,7 +6,7 @@ function checkResult(bool $ok, string $label): void {
     if (!$ok) throw new RuntimeException($label);
 }
 $products = getDemoCatalogProducts();
-checkResult(count($products) === 40 && count(getDemoCatalogCategories()) === 5, 'catalog');
+checkResult(count($products) === 20 && count(getDemoCatalogCategories()) === 5, 'catalog');
 foreach ($products as $product) {
     checkResult(is_file(__DIR__.'/../public/'.$product['image']), $product['id']);
 }

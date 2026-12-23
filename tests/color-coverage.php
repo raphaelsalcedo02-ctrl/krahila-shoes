@@ -5,7 +5,7 @@ $seen=[]; $variants=0; $missing=[];
 $products=getDemoCatalogProducts();
 foreach (getDemoCatalogCategories() as $category) {
     $styles = array_filter($products, fn($p) => $p['category_id'] === $category['id']);
-    if (count($styles) !== 8 || !str_ends_with($category['image'], '.jpg')
+    if (count($styles) !== 4 || !str_ends_with($category['image'], '.jpg')
         || !in_array($category['image'], array_column($styles, 'image'), true)) {
         throw new RuntimeException('Invalid category photograph for ' . $category['id']);
     }
@@ -29,4 +29,4 @@ foreach($products as $p) {
     }
 }
 echo count($seen)." unique colors, $variants matching cart images. Missing ".implode(', ',$missing)."\n";
-if (count($seen)!==113 || $variants!==200) exit(1);
+if ($missing || count($seen)!==56 || $variants!==100) exit(1);

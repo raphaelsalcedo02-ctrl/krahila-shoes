@@ -38,6 +38,17 @@ const api = http.createServer(async (req,res)=>{
         if (req.method==='GET') return res.end(objects.get(file));
         return send({});
     }
+    const query = new URL(req.url,'http://localhost').searchParams;
+    if (path==='/rest/v1/products' && query.get('select')==='id') {
+        res.setHeader('Content-Range',query.get('is_active')==='eq.true'?'0-0/7':'0-0/49');
+        return send([{id:1}]);
+    }
+    if (path==='/rest/v1/product_variants' && query.get('select')?.includes('stock_quantity')) {
+        const active = query.get('products.is_active')==='eq.true' && query.get('select').includes('products!inner');
+        const n=active?13:290;
+        res.setHeader('Content-Range','0-'+(n-1)+'/'+n);
+        return send(Array.from({length:n},(_,i)=>({id:i+1,stock_quantity:4,reorder_level:2})));
+    }
     res.setHeader('Content-Range','*/0');
     return send([]);
 });
@@ -54,7 +65,7 @@ const dir=mkdtempSync(join(tmpdir(),'krahila-qa-'));
 const php = spawn(process.env.PHP_BINARY || 'C:/xampp/php/php.exe',
     ['-d','session.save_path='+dir,'-S',base.slice(7),'api/index.php'],
     {windowsHide:true,env:{...process.env,SUPABASE_URL:backend,SUPABASE_PUBLISHABLE_KEY:'fixture',
-    KRAHILA_SESSION_STORE:'files',VERCEL:'0',KRAHILA_DEMO:'1',KRAHILA_DEMO_DIR:dir,KRAHILA_CATALOG_SIZE:'40'}});
+    KRAHILA_SESSION_STORE:'files',VERCEL:'0',KRAHILA_DEMO:'1',KRAHILA_DEMO_DIR:dir,KRAHILA_CATALOG_SIZE:''}});
 let cookie='',csrf='';
 let errors=0;
 php.stderr.on('data',chunk=>{if (/Fatal error|Warning:|Deprecated:/.test(chunk.toString())) errors++;});
@@ -93,6 +104,10 @@ try {
         });
         for (const [path,roles] of Object.entries(rules)) {
             const html=await page('management/'+path,roles.includes(role)?200:403);
+            if (path==='index.php' && staff.includes(role)) {
+                assert.match(html,/Active products<\/span>\s*<strong class="metric-value">\s*7\s*<\/strong>/);
+                assert.match(html,/Active product variants<\/span>\s*<strong class="metric-value">\s*13\s*<\/strong>/);
+            }
             if (path==='index.php' && staff.includes(role)) assert.equal(html.match(/<progress /g)?.length,3);
             if (path.includes('period=') && staff.includes(role)) assert.equal(html.match(/<progress /g)?.length,12);
         }

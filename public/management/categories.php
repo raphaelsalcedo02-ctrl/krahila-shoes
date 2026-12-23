@@ -17,7 +17,7 @@ if (is_string($accessToken) && $accessToken !== '') {
     try {
         $response = supabaseRequest(
             'GET',
-            'categories?select=id,name,description,is_active,created_at&order=id.asc',
+            'categories?select=id,name,description,is_active,created_at,products!inner(id)&products.is_active=eq.true&order=id.asc',
             null,
             $accessToken,
             15
@@ -53,7 +53,7 @@ renderManagementHeader('Categories', 'categories');
     <div>
         <span class="management-section-kicker">CATALOG</span>
         <h2 id="categories-heading">Category records</h2>
-        <p>Read-only category view. Demo categories remain inactive.</p>
+        <p>Categories with active products.</p>
     </div>
     <?php if ($loadError === ''): ?>
         <span class="dashboard-date"><?= count($categories) ?> record<?= count($categories) === 1 ? '' : 's' ?></span>
@@ -62,7 +62,7 @@ renderManagementHeader('Categories', 'categories');
 
 <section class="data-notice" aria-label="Category data status">
     <span class="data-notice-mark" aria-hidden="true">i</span>
-    <p><strong>Live database view.</strong> The five KRAHILA categories are fiction/demo records and must remain inactive.</p>
+    <p><strong>Live database view.</strong> Counts include active products only. The category flag is managed separately.</p>
 </section>
 
 <?php if ($loadError !== ''): ?>
@@ -72,13 +72,14 @@ renderManagementHeader('Categories', 'categories');
 <?php else: ?>
     <div class="management-table-wrap">
         <table class="management-table">
-            <thead><tr><th>ID</th><th>Name</th><th>Description</th><th>Status</th></tr></thead>
+            <thead><tr><th>ID</th><th>Name</th><th>Description</th><th>Active products</th><th>Category flag</th></tr></thead>
             <tbody>
             <?php foreach ($categories as $category): ?>
                 <tr>
                     <td><?= escapeOutput((string) $category['id']) ?></td>
                     <th scope="row"><?= escapeOutput((string) $category['name']) ?></th>
                     <td><?= escapeOutput(is_string($category['description'] ?? null) ? $category['description'] : '') ?></td>
+                    <td><?= count($category['products']) ?></td>
                     <td><span class="management-status-badge<?= ($category['is_active'] ?? false) ? ' is-active' : '' ?>"><?= ($category['is_active'] ?? false) ? 'Active' : 'Inactive' ?></span></td>
                 </tr>
             <?php endforeach; ?>
