@@ -11,6 +11,8 @@ const id = randomUUID();
 const sessions = new Map(), objects = new Map();
 const salesOnly=process.argv.includes('--sales-entry');
 let submitted=0;
+const purchasing=process.argv.includes('--purchasing');
+let supplier,order,stock=8;
 const profile = {id,full_name:'Fixture Customer',phone:null,avatar_url:null};
 const api = http.createServer(async (req,res)=>{
     const chunks = [];
@@ -45,6 +47,36 @@ const api = http.createServer(async (req,res)=>{
         return send({});
     }
     const query = new URL(req.url,'http://localhost').searchParams;
+    if(purchasing) {
+        const list=rows=>{res.setHeader('Content-Range',rows.length?'0-0/1':'*/0');return send(rows)};
+        if(path==='/rest/v1/rpc/save_supplier_catalog') {
+            const input=JSON.parse(data);
+            supplier={...input.p_details,id:1,is_active:true,supplier_products:input.p_products.map(product_id=>({product_id}))};
+            return send(1);
+        }
+        if(path==='/rest/v1/suppliers') {
+            if(req.method==='PATCH') supplier.is_active=JSON.parse(data).is_active;
+            return list(supplier?[supplier]:[]);
+        }
+        if(path==='/rest/v1/products') return list([{id:3,name:'Runner',sku:'KRA-DEMO-003',product_variants:[{id:5,size:38,color:'Red',stock_quantity:stock}]}]);
+        if(path==='/rest/v1/rpc/order_supplier_stock') {
+            const input=JSON.parse(data), line=input.p_items[0];
+            order={id:6,supplier_id:input.p_supplier,status:'ordered',order_date:'2026-12-23',order_number:input.p_number,
+                notes:'[DEMO DATA] Academic receiving only',total_amount:line.qty*line.cost,purchase_order_items:[{
+                id:7,variant_id:line.variant_id,quantity_received:0,quantity_ordered:line.qty,unit_cost:line.cost,purchase_receipts:[]}]};
+            return send(6);
+        }
+        if(path==='/rest/v1/purchase_orders') return list(order?[order]:[]);
+        if(path==='/rest/v1/rpc/receive_supplier_stock') {
+            const input=JSON.parse(data),line=order.purchase_order_items[0];
+            if(input.p_prior!==line.quantity_received){res.statusCode=409;return send({});}
+            line.quantity_received+=input.p_units;
+            stock+=input.p_units;
+            line.purchase_receipts.push({receipt_ref:input.p_reference,units:input.p_units,received_at:'2026-12-23T00:00:00Z'});
+            order.status='received';
+            return send(9);
+        }
+    }
     if (path==='/rest/v1/products' && query.get('select')==='id') {
         res.setHeader('Content-Range',query.get('is_active')==='eq.true'?'0-0/7':'0-0/49');
         return send([{id:1}]);
@@ -89,7 +121,7 @@ const dir=mkdtempSync(join(tmpdir(),'krahila-qa-'));
 const php = spawn(process.env.PHP_BINARY || 'C:/xampp/php/php.exe',
     ['-d','session.save_path='+dir,'-S',base.slice(7),'api/index.php'],
     {windowsHide:true,env:{...process.env,SUPABASE_URL:backend,SUPABASE_PUBLISHABLE_KEY:'fixture',
-    KRAHILA_SESSION_STORE:'files',VERCEL:'0',KRAHILA_DEMO:salesOnly?'0':'1',KRAHILA_DEMO_DIR:dir,KRAHILA_CATALOG_SIZE:''}});
+    KRAHILA_SESSION_STORE:'files',VERCEL:'0',KRAHILA_DEMO:(salesOnly||purchasing)?'0':'1',KRAHILA_DEMO_DIR:dir,KRAHILA_CATALOG_SIZE:''}});
 let cookie='',csrf='';
 let errors=0;
 php.stderr.on('data',chunk=>{if (/Fatal error|Warning:|Deprecated:/.test(chunk.toString())) errors++;});
@@ -113,6 +145,39 @@ try {
         cookie='';csrf='';
         await page('login.php');
         await page('login.php',302,{email:role+'@example.test',password:randomUUID()});
+        if(purchasing) {
+            const dirPage='management/operations.php?module=suppliers',poPage='management/operations.php?module=purchase-orders';
+            const supplierForm={action:'create',supplier_name:'Sample Shoes',phone:'09000000000',email:'sample@example.invalid','products[]':3};
+            if(role==='admin'){
+                await page(dirPage);
+                await page(dirPage,403,{...supplierForm,csrf_token:'wrong'});
+                await page(dirPage,400,{...supplierForm,email:'bad'});
+                await page(dirPage,303,supplierForm);
+                await page(dirPage,303,{...supplierForm,action:'update',supplier_id:1,contact_person:'Test Person'});
+                assert.match(await page(dirPage+'&q=Runner'),/Test Person/);
+                assert.doesNotMatch(await page(dirPage+'&q=missing'),/Test Person/);
+                assert.match(await page(dirPage+'&id=1'),/Red \/ 38/);
+                await page(dirPage,303,{action:'order',supplier_id:1,reference:'TEST-1','qty[5]':3,'cost[5]':'10.50'});
+                assert.match(await page(dirPage+'&id=1'),/31.50/);
+            } else if(role==='manager'){
+                await page(dirPage);
+                await page(dirPage,303,{supplier_id:1,action:'archive'});
+                assert.match(await page(dirPage+'&status=inactive'),/Sample Shoes/);
+                await page(dirPage,303,{supplier_id:1,action:'restore'});
+            } else {
+                await page(dirPage,403);
+                if(role==='inventory'){
+                    await page(poPage);
+                    const delivery={action:'receive',order_id:6,item_id:7,prior:0,units:3,reference:'DR-001'};
+                    await page(poPage,303,delivery);
+                    await page(poPage,409,delivery);
+                    assert.match(await page(poPage),/DR-001/);
+                    assert.equal(stock,11);
+                } else await page(poPage,403);
+            }
+            console.log('Purchasing '+role+' passed');
+            continue;
+        }
         if(salesOnly) {
             if(role==='admin') {
                 for(const module of ['sales','payments']) {

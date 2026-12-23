@@ -1,0 +1,15 @@
+.purchasing { min-width:0; overflow-wrap:anywhere; }
+.purchasing .dashboard-panel { margin:16px 0; min-height:0; }
+.purchasing summary { color:var(--management-charcoal); cursor:pointer; font-weight:bold; padding:8px 0; }
+.purchasing details[open] > summary { margin-bottom:10px; }
+.purchasing .purchase-fields,.purchasing .purchase-checks { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); align-items:end; margin:14px 0; }
+.purchasing label { display:grid; gap:5px; font-size:14px; min-width:0; }
+.purchasing input:not([type=checkbox]),.purchasing select { width:100%; min-width:0; padding:10px; font:inherit; border:1px solid var(--management-line); border-radius:6px; background:white; }
+.purchasing fieldset { border:1px solid var(--management-line); min-width:0; margin:12px 0; }
+.purchasing .purchase-checks label { display:flex; align-items:center; }
+.purchasing input[type=checkbox] { accent-color:var(--management-charcoal); }
+.purchasing .purchase-line { border-top:1px solid var(--management-line); padding-top:14px; margin-top:12px; }
+.purchasing a { text-decoration:underline; font-weight:bold; }
+.purchasing .management-table td { white-space:normal; max-width:380px; }
+.purchasing .management-filter-submit { cursor:pointer; }
+.purchasing details + form { margin-top:12px; }

@@ -27,6 +27,10 @@ require_once __DIR__ . '/../../app/management_layout.php';
 
 $user = getCurrentUser();
 $accessToken = is_array($user) ? ($user['access_token'] ?? null) : null;
+if (in_array($moduleId, ['suppliers','purchase-orders'], true)) {
+    require __DIR__.'/../../app/purchasing_view.php';
+    exit;
+}
 $load = is_string($accessToken)
     ? loadManagementOperationsRows(
         $module['table'],
@@ -47,29 +51,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!is_string($accessToken)) {
         http_response_code(403);
         $actionError = 'Your authenticated session could not be verified.';
-    } elseif ($moduleId === 'suppliers') {
-        $action = $_POST['action'] ?? 'create';
-        $validated = validateManagementSupplierInput($_POST);
-        if (!$validated['ok']) {
-            http_response_code(400);
-            $actionError = implode(' ', $validated['errors']);
-        } else {
-            $supplierId = (int) ($_POST['supplier_id'] ?? 0);
-            if ($action === 'update' && $supplierId <= 0) {
-                http_response_code(400);
-                $actionError = 'A valid supplier ID is required.';
-            } else {
-                $result = $action === 'update'
-                    ? updateManagementSupplier($accessToken, $supplierId, $validated['payload'])
-                    : createManagementSupplier($accessToken, $validated['payload']);
-                if ($result['ok']) {
-                    header('Location: operations.php?module=suppliers', true, 303);
-                    exit;
-                }
-                http_response_code((int) $result['status'] >= 400 ? (int) $result['status'] : 502);
-                $actionError = 'Supplier record could not be confirmed.';
-            }
-        }
     } elseif ($moduleId === 'inventory') {
         $variantId = filter_var($_POST['variant_id'] ?? null, FILTER_VALIDATE_INT);
         $quantityChange = filter_var($_POST['quantity_change'] ?? null, FILTER_VALIDATE_INT);
@@ -173,31 +154,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             http_response_code((int) $result['status'] >= 400 ? (int) $result['status'] : 502);
             $actionError = 'Return could not be confirmed.';
-        }
-    } elseif ($moduleId === 'purchase-orders') {
-        $purchaseOrderId = filter_var($_POST['purchase_order_id'] ?? null, FILTER_VALIDATE_INT);
-        $purchaseOrderItemId = filter_var($_POST['purchase_order_item_id'] ?? null, FILTER_VALIDATE_INT);
-        $quantityReceived = filter_var($_POST['quantity_received'] ?? null, FILTER_VALIDATE_INT);
-        if (
-            $purchaseOrderId === false || $purchaseOrderId <= 0 ||
-            $purchaseOrderItemId === false || $purchaseOrderItemId <= 0 ||
-            $quantityReceived === false || $quantityReceived <= 0
-        ) {
-            http_response_code(400);
-            $actionError = 'Enter valid purchase receiving values.';
-        } else {
-            $result = receiveManagementPurchaseOrder(
-                $accessToken,
-                (int) $purchaseOrderId,
-                (int) $purchaseOrderItemId,
-                (int) $quantityReceived
-            );
-            if ($result['ok']) {
-                header('Location: operations.php?module=purchase-orders', true, 303);
-                exit;
-            }
-            http_response_code((int) $result['status'] >= 400 ? (int) $result['status'] : 502);
-            $actionError = 'Purchase receipt could not be confirmed.';
         }
     } elseif ($moduleId === 'payments') {
         unset($_SESSION['operation_requests'][$moduleId][$_POST['request_key']]);
@@ -326,16 +282,6 @@ renderManagementHeader($module['title'], $moduleId);
         HTTP status: <?= (int) $load['status'] ?>.
     </p>
 <?php else: ?>
-    <?php if ($moduleId === 'purchase-orders'): ?>
-        <form class="management-filter-form" method="POST" action="operations.php?module=purchase-orders">
-            <input type="hidden" name="csrf_token" value="<?= escapeOutput(generateCsrfToken()) ?>">
-            <label>Purchase order ID<input name="purchase_order_id" type="number" min="1" required></label>
-            <label>Purchase order item ID<input name="purchase_order_item_id" type="number" min="1" required></label>
-            <label>Quantity received<input name="quantity_received" type="number" min="1" required></label>
-            <button type="submit" class="management-filter-submit">Receive purchase items</button>
-        </form>
-        <p class="account-notice">Demo catalog variants are rejected. Receiving changes live stock only when an approved purchase fixture exists.</p>
-    <?php endif; ?>
     <?php if ($moduleId === 'sales'): ?>
         <p><a href="sales.php">Sales analytics, receipts and reports</a></p>
         <form class="management-filter-form" method="POST" action="operations.php?module=sales">
@@ -417,37 +363,6 @@ renderManagementHeader($module['title'], $moduleId);
             <button type="submit" class="management-filter-submit">Apply stock adjustment</button>
         </form>
         <p class="account-notice">Demo catalog variants are rejected by the database RPC. No test fixture should be used for live inventory changes.</p>
-    <?php endif; ?>
-    <?php if ($moduleId === 'suppliers'): ?>
-        <form class="management-filter-form" method="POST" action="operations.php?module=suppliers">
-            <input type="hidden" name="csrf_token" value="<?= escapeOutput(generateCsrfToken()) ?>">
-            <input type="hidden" name="action" value="create">
-            <label>Supplier name<input name="supplier_name" maxlength="150" required></label>
-            <label>Contact person<input name="contact_person" maxlength="100"></label>
-            <label>Email<input name="email" type="email" maxlength="150"></label>
-            <label>Phone<input name="phone" maxlength="30"></label>
-            <label>Address<input name="address" maxlength="1000"></label>
-            <input type="hidden" name="is_active" value="1">
-            <button type="submit" class="management-filter-submit">Add supplier</button>
-        </form>
-
-        <?php foreach ($visibleRows as $row): ?>
-            <details class="management-edit-panel">
-                <summary>Edit <?= escapeOutput((string) ($row['supplier_name'] ?? 'supplier')) ?></summary>
-                <form class="management-filter-form" method="POST" action="operations.php?module=suppliers">
-                    <input type="hidden" name="csrf_token" value="<?= escapeOutput(generateCsrfToken()) ?>">
-                    <input type="hidden" name="action" value="update">
-                    <input type="hidden" name="supplier_id" value="<?= escapeOutput((string) ($row['id'] ?? '')) ?>">
-                    <label>Supplier name<input name="supplier_name" maxlength="150" value="<?= escapeOutput((string) ($row['supplier_name'] ?? '')) ?>" required></label>
-                    <label>Contact person<input name="contact_person" maxlength="100" value="<?= escapeOutput((string) ($row['contact_person'] ?? '')) ?>"></label>
-                    <label>Email<input name="email" type="email" maxlength="150" value="<?= escapeOutput((string) ($row['email'] ?? '')) ?>"></label>
-                    <label>Phone<input name="phone" maxlength="30" value="<?= escapeOutput((string) ($row['phone'] ?? '')) ?>"></label>
-                    <label>Address<input name="address" maxlength="1000" value="<?= escapeOutput((string) ($row['address'] ?? '')) ?>"></label>
-                    <input type="hidden" name="is_active" value="<?= ($row['is_active'] ?? false) ? '1' : '0' ?>">
-                    <button type="submit" class="management-filter-submit">Save supplier</button>
-                </form>
-            </details>
-        <?php endforeach; ?>
     <?php endif; ?>
     <form class="management-filter-form" method="GET" action="operations.php">
         <input type="hidden" name="module" value="<?= escapeOutput($moduleId) ?>">
