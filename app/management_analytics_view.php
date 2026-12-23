@@ -44,12 +44,12 @@ try {
 }
 try {
     $stock = $low = $variants = 0;
-    foreach (reportRows('product_variants?select=id,stock_quantity,reorder_level', $accessToken) as $variant) {
+    foreach (reportRows('product_variants?select=id,stock_quantity,reorder_level,products!inner(is_active)&products.is_active=eq.true', $accessToken) as $variant) {
         $variants++;
         $stock += $variant['stock_quantity'];
         $low += (int)($variant['stock_quantity'] <= $variant['reorder_level']);
     }
-    echo "<h3>Current inventory · all visible products</h3><p>$stock units on hand · $low of $variants variants at or below reorder level</p>";
+    echo "<h3>Current inventory · active products</h3><p>$stock units on hand · $low of $variants variants at or below reorder level</p>";
 } catch (Exception $error) {
     echo '<p>Inventory unavailable.</p>';
 }

@@ -260,7 +260,7 @@ if ($moduleId === 'inventory' && is_string($accessToken)) {
     try {
         $variantResponse = supabaseRequest(
             'GET',
-            'product_variants?select=id,product_id,size,color,stock_quantity,reorder_level&limit=1000',
+            'product_variants?select=id,product_id,size,color,stock_quantity,reorder_level,products!inner(is_active)&products.is_active=eq.true&limit=1000',
             null,
             $accessToken,
             15

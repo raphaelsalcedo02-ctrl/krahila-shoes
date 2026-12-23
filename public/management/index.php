@@ -18,7 +18,7 @@ $countTables = [
     'Sales' => 'sales',
     'Returns' => 'sales_returns',
     'Payments' => 'payments',
-    'Product variants' => 'product_variants'
+
 ];
 $liveCounts = array_fill_keys(array_keys($countTables), null);
 $activeStock = null;
@@ -48,7 +48,7 @@ if (is_string($accessToken) && $accessToken !== '') {
         try {
             $response = supabaseRequest(
                 'GET',
-                $table . '?select=id&limit=1',
+                $table . '?select=id&limit=1' . ($table === 'products' ? '&is_active=eq.true' : ''),
                 null,
                 $accessToken,
                 15, true
@@ -132,7 +132,7 @@ renderManagementHeader('Dashboard', 'dashboard');
         <span class="metric-detail">Live returned record count</span>
     </article>
     <article class="metric-card">
-        <span class="metric-label">Products</span>
+        <span class="metric-label">Active products</span>
         <strong class="metric-value">
             <?= $liveCounts['Products'] === null ? 'Unavailable' : (int) $liveCounts['Products'] ?>
         </strong>
@@ -146,14 +146,14 @@ renderManagementHeader('Dashboard', 'dashboard');
         <span class="metric-detail">Live returned record count</span>
     </article>
     <article class="metric-card">
-        <span class="metric-label">Product variants</span>
+        <span class="metric-label">Active product variants</span>
         <strong class="metric-value">
             <?php
-            $variantCount = $liveCounts['Product variants'] ?? null;
+            $variantCount = $activeStock['variants'] ?? null;
             echo $variantCount === null ? 'Unavailable' : (string) $variantCount;
             ?>
         </strong>
-        <span class="metric-detail">All visible variants, including inactive products</span>
+        <span class="metric-detail">Variants belonging to active products</span>
     </article>
 </section>
 
