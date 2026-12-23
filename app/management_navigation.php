@@ -10,7 +10,7 @@ function getManagementNavigationItems(?string $role = null): array
         ['label' => 'Inventory', 'page' => 'inventory', 'href' => 'operations.php?module=inventory'],
         ['label' => 'Suppliers', 'page' => 'suppliers', 'href' => 'operations.php?module=suppliers'],
         ['label' => 'Purchase Orders', 'page' => 'purchase-orders', 'href' => 'operations.php?module=purchase-orders'],
-        ['label' => 'Sales', 'page' => 'sales', 'href' => 'operations.php?module=sales'],
+        ['label' => 'Sales', 'page' => 'sales', 'href' => 'sales.php'],
         ['label' => 'Returns', 'page' => 'returns', 'href' => 'operations.php?module=returns'],
         ['label' => 'Payments', 'page' => 'payments', 'href' => 'operations.php?module=payments'],
         ['label' => 'Customers', 'page' => 'customers', 'href' => 'operations.php?module=customers'],

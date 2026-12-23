@@ -19,8 +19,8 @@ checkResult(updateDemoCartItem($key,'2')['ok'] && removeDemoCartItem($key)['ok']
 $sale = ['sale_number'=>'DEMO-1','sale_date'=>'2023-12-31T16:00:00Z','sale_status'=>'completed',
     'payment_status'=>'paid','customer_id'=>11,'total_amount'=>'100.51','sale_items'=>[
         ['product_name_snapshot'=>'Court','quantity'=>2]]];
-$real = array_replace($sale,['sale_number'=>'ORD-1','total_amount'=>'50']);
-$rows = [$sale,$sale,$real,array_replace($real,['payment_status'=>'pending'])];
+$real = array_replace($sale,['sale_number'=>'ORD-1','total_amount'=>'50','payments'=>[['id'=>1,'status'=>'completed','amount'=>50,'paid_at'=>'2024-01-01']]]);
+$rows = [$sale,$sale,$real,array_replace($real,['payment_status'=>'pending','payments'=>[]])];
 [$months,$top] = salesSeries($rows,'2024',true);
 checkResult(count($months)===12 && $months['2024-01']['amount']===20102 && count($months['2024-01']['buyers'])===1 && $top['Court']===4, 'monthly');
 [$years] = salesSeries($rows,'all',false);

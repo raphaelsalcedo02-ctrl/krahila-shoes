@@ -175,8 +175,8 @@ renderManagementHeader('Dashboard', 'dashboard');
         <article class="metric-card"><span class="metric-label">Cancelled Orders</span><strong class="metric-value"><?= $orderMetrics['cancelled_orders'] ?></strong></article>
         <article class="metric-card"><span class="metric-label">Paid Orders</span><strong class="metric-value"><?= $orderMetrics['paid_orders'] ?></strong></article>
         <article class="metric-card"><span class="metric-label">Unpaid Orders</span><strong class="metric-value"><?= $orderMetrics['unpaid_orders'] ?></strong></article>
-        <article class="metric-card"><span class="metric-label">Total Collected Revenue</span><strong class="metric-value">₱<?= number_format($orderMetrics['collected_revenue_cents'] / 100, 2) ?></strong><span class="metric-detail">Paid orders only</span></article>
-        <article class="metric-card"><span class="metric-label">Outstanding Payments</span><strong class="metric-value">₱<?= number_format($orderMetrics['outstanding_payments_cents'] / 100, 2) ?></strong><span class="metric-detail">Unpaid non-cancelled orders</span></article>
+        <article class="metric-card"><span class="metric-label">Total Collected Revenue</span><strong class="metric-value">₱<?= number_format($orderMetrics['collected_revenue_cents'] / 100, 2) ?></strong><span class="metric-detail">Verified customer payments less refunds</span></article>
+        <article class="metric-card"><span class="metric-label">Outstanding Payments</span><strong class="metric-value">₱<?= number_format($orderMetrics['outstanding_payments_cents'] / 100, 2) ?></strong><span class="metric-detail">Customer balances excluding cancelled orders</span></article>
     </section>
 </section>
 <?php endif; ?>

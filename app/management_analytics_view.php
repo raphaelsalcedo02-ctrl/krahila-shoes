@@ -17,7 +17,7 @@ require_once __DIR__ . '/management_analytics.php';
 <label>From<input type="date" name="from" min="2024-01-01" max="2026-12-31" value="<?= $from ?>"></label>
 <label>Through<input type="date" name="until" min="2024-01-01" max="2026-12-31" value="<?= $until ?>"></label>
 <button>Apply</button><button formaction="export.php">Export CSV</button></form>
-<h3><?= $demo ? 'Simulated value · excluded from revenue' : 'Gross paid revenue · completed sales only' ?></h3>
+<h3><?= $demo ? 'Simulated value · excluded from revenue' : 'Net verified revenue · completed customer sales' ?></h3>
 <?php
 try {
     [$series,$top,$categories,$statuses]=dashboardSales((string)$accessToken);

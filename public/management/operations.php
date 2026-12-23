@@ -105,7 +105,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
         $actionError = 'Cancellation could not be confirmed. Refresh sales.';
+    } elseif (in_array($moduleId,['sales','payments'],true)
+        && (!is_string($_POST['request_key'] ?? null)
+            || !isset($_SESSION['operation_requests'][$moduleId][$_POST['request_key']]))) {
+        http_response_code(409);
+        $actionError = 'This form was already submitted or expired. Review the records before retrying.';
     } elseif ($moduleId === 'sales') {
+        unset($_SESSION['operation_requests'][$moduleId][$_POST['request_key']]);
         $variantId = filter_var($_POST['variant_id'] ?? null, FILTER_VALIDATE_INT);
         $quantity = filter_var($_POST['quantity'] ?? null, FILTER_VALIDATE_INT);
         $customerIdRaw = $_POST['customer_id'] ?? '';
@@ -194,6 +200,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $actionError = 'Purchase receipt could not be confirmed.';
         }
     } elseif ($moduleId === 'payments') {
+        unset($_SESSION['operation_requests'][$moduleId][$_POST['request_key']]);
         $saleId = filter_var($_POST['sale_id'] ?? null, FILTER_VALIDATE_INT);
         $amount = is_string($_POST['amount'] ?? null) ? trim($_POST['amount']) : '';
         $reference = is_string($_POST['payment_reference'] ?? null) ? trim($_POST['payment_reference']) : '';
@@ -201,7 +208,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $paymentStatus = is_string($_POST['payment_status'] ?? null) ? $_POST['payment_status'] : '';
         $notes = is_string($_POST['notes'] ?? null) ? trim($_POST['notes']) : '';
         if (
-            $saleId === false || $saleId <= 0 ||
+            $saleId === false || $saleId <= 0 || $reference === '' ||
             !is_numeric($amount) || (float) $amount <= 0 ||
             !in_array($paymentMethod, ['cash','gcash','maya','bank_transfer','other'], true) ||
             !in_array($paymentStatus, ['pending','completed','failed','refunded'], true)
@@ -275,14 +282,20 @@ if ($moduleId === 'inventory' && is_string($accessToken)) {
     }
 }
 
+if (in_array($moduleId,['sales','payments'],true)) {
+    $requestKey = bin2hex(random_bytes(24));
+    $requests = $_SESSION['operation_requests'][$moduleId] ?? [];
+    $requests[$requestKey] = true;
+    $_SESSION['operation_requests'][$moduleId] = array_slice($requests,-8,null,true);
+}
 renderManagementHeader($module['title'], $moduleId);
 
 ?>
 <section class="dashboard-intro" aria-labelledby="operations-heading">
     <div>
-        <span class="management-section-kicker">OPERATIONS / READ ONLY</span>
+        <span class="management-section-kicker">OPERATIONS</span>
         <h2 id="operations-heading"><?= escapeOutput($module['title']) ?></h2>
-        <p>Verified database records only. Changes are not available from this page.</p>
+        <p>Live records and actions available to your role.</p>
     </div>
     <?php if ($load['ok']): ?>
         <span class="dashboard-date">
@@ -302,9 +315,8 @@ renderManagementHeader($module['title'], $moduleId);
 <section class="data-notice" aria-label="Operations data status">
     <span class="data-notice-mark" aria-hidden="true">i</span>
     <p>
-        <strong>Read-only database view.</strong>
-        This page does not create, update, receive, return, or pay records.
-        Live row visibility depends on the current RLS policies and role.
+        <strong>Live operations.</strong>
+        Confirm the transaction details before submitting. If a request times out, check the records before retrying.
     </p>
 </section>
 
@@ -325,7 +337,9 @@ renderManagementHeader($module['title'], $moduleId);
         <p class="account-notice">Demo catalog variants are rejected. Receiving changes live stock only when an approved purchase fixture exists.</p>
     <?php endif; ?>
     <?php if ($moduleId === 'sales'): ?>
+        <p><a href="sales.php">Sales analytics, receipts and reports</a></p>
         <form class="management-filter-form" method="POST" action="operations.php?module=sales">
+            <input type="hidden" name="request_key" value="<?= $requestKey ?>">
             <input type="hidden" name="csrf_token" value="<?= escapeOutput(generateCsrfToken()) ?>">
             <label>Customer ID (optional)<input name="customer_id" type="number" min="1"></label>
             <label>Live variant ID<input name="variant_id" type="number" min="1" required></label>
@@ -360,7 +374,8 @@ renderManagementHeader($module['title'], $moduleId);
         <form class="management-filter-form" method="POST" action="operations.php?module=payments">
             <input type="hidden" name="csrf_token" value="<?= escapeOutput(generateCsrfToken()) ?>">
             <label>Sale ID<input name="sale_id" type="number" min="1" required></label>
-            <label>Payment reference<input name="payment_reference" maxlength="100"></label>
+            <input type="hidden" name="request_key" value="<?= $requestKey ?>">
+            <label>Unique payment reference<input name="payment_reference" maxlength="100" required></label>
             <label>Payment method
                 <select name="payment_method">
                     <option value="cash">Cash</option><option value="gcash">GCash</option>

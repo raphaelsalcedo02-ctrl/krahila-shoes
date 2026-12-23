@@ -9,6 +9,8 @@ import { once } from 'node:events';
 import { randomUUID } from 'node:crypto';
 const id = randomUUID();
 const sessions = new Map(), objects = new Map();
+const salesOnly=process.argv.includes('--sales-entry');
+let submitted=0;
 const profile = {id,full_name:'Fixture Customer',phone:null,avatar_url:null};
 const api = http.createServer(async (req,res)=>{
     const chunks = [];
@@ -26,6 +28,10 @@ const api = http.createServer(async (req,res)=>{
     const token = req.headers.authorization?.slice(7);
     const role = sessions.get(token);
     if (!role) {res.statusCode=401; return send({});}
+    if(path==='/rest/v1/rpc/create_staff_sale' || path==='/rest/v1/rpc/record_sales_payment'){
+        submitted++;
+        return send([{sale_id:42}]);
+    }
     if (path === '/auth/v1/logout') {sessions.delete(token);return send({});}
     if (path === '/rest/v1/profiles') {
         if (req.method==='PATCH') Object.assign(profile,JSON.parse(data));
@@ -49,6 +55,14 @@ const api = http.createServer(async (req,res)=>{
         res.setHeader('Content-Range','0-'+(n-1)+'/'+n);
         return send(Array.from({length:n},(_,i)=>({id:i+1,stock_quantity:4,reorder_level:2})));
     }
+    if(path==='/rest/v1/sales' && query.get('select')?.includes('sales_returns(')) {
+        res.setHeader('Content-Range','0-0/1');
+        return send([{id:41,sale_number:'DEMO-41',sale_date:'2025-12-31T16:00:00Z',customer_id:1,
+            customers:{full_name:'=Fixture'},subtotal:1500,discount:0,total_amount:1500,shipping_total:0,
+            sale_status:'pending',payment_status:'pending',order_status:'pending',delivery_status:'pending',
+            payment_method:'cash',payments:[],sales_returns:[],sale_items:[{id:1,product_name_snapshot:'Archived trainer',
+            quantity:2,unit_price:750,line_total:1500,product_variants:{products:{categories:{name:'Sports Shoes'}}}}]}]);
+    }
     res.setHeader('Content-Range','*/0');
     return send([]);
 });
@@ -65,7 +79,7 @@ const dir=mkdtempSync(join(tmpdir(),'krahila-qa-'));
 const php = spawn(process.env.PHP_BINARY || 'C:/xampp/php/php.exe',
     ['-d','session.save_path='+dir,'-S',base.slice(7),'api/index.php'],
     {windowsHide:true,env:{...process.env,SUPABASE_URL:backend,SUPABASE_PUBLISHABLE_KEY:'fixture',
-    KRAHILA_SESSION_STORE:'files',VERCEL:'0',KRAHILA_DEMO:'1',KRAHILA_DEMO_DIR:dir,KRAHILA_CATALOG_SIZE:''}});
+    KRAHILA_SESSION_STORE:'files',VERCEL:'0',KRAHILA_DEMO:salesOnly?'0':'1',KRAHILA_DEMO_DIR:dir,KRAHILA_CATALOG_SIZE:''}});
 let cookie='',csrf='';
 let errors=0;
 php.stderr.on('data',chunk=>{if (/Fatal error|Warning:|Deprecated:/.test(chunk.toString())) errors++;});
@@ -89,6 +103,25 @@ try {
         cookie='';csrf='';
         await page('login.php');
         await page('login.php',302,{email:role+'@example.test',password:randomUUID()});
+        if(salesOnly) {
+            if(role==='admin') {
+                for(const module of ['sales','payments']) {
+                    const route='management/operations.php?module='+module;
+                    const form=await page(route);
+                    const request_key=form.match(/name="request_key" value="([a-f0-9]+)"/)?.[1];
+                    assert.ok(request_key);
+                    const payload={request_key,variant_id:'1',quantity:'1',payment_method:'cash',
+                        sale_id:'42',amount:'15.00',payment_reference:'QA-42',payment_status:'completed'};
+                    const before=submitted;
+                    await page(route,303,payload);
+                    await page(route,409,payload);
+                    assert.equal(submitted,before+1);
+                }
+                console.log('Staff sale and payment form replay blocked');
+                break;
+            }
+            continue;
+        }
         await page('index.php');
         const staff=['admin','manager'];
         const rules={'index.php':staff,'index.php?period=2026&source=paid':staff,'staff.php':['admin'],'products.php':[...staff,'inventory'],
@@ -110,6 +143,18 @@ try {
             }
             if (path==='index.php' && staff.includes(role)) assert.equal(html.match(/<progress /g)?.length,3);
             if (path.includes('period=') && staff.includes(role)) assert.equal(html.match(/<progress /g)?.length,12);
+        }
+        const salesRole=[...staff,'sales'].includes(role);
+        const sales=await page('management/sales.php',salesRole?200:403);
+        const csv=await page('management/sales.php?view=csv',staff.includes(role)?200:403);
+        if(staff.includes(role)) assert.match(csv,/'=Fixture/);
+        if(salesRole) {
+            assert.match(sales,/Archived trainer/);
+            assert.match(await page('management/sales.php?id=41'),/Transaction summary/);
+            assert.match(await page('management/sales.php?view=print'),/DEMO-41/);
+            assert.match(await page('management/sales.php?source=customer'),/No transactions/);
+            await page('management/sales.php?from=2026-02-31',400);
+            await page('management/sales.php?id=999',404);
         }
         const sim='management/simulation.php';
         await page(sim,role==='customer'?403:200);

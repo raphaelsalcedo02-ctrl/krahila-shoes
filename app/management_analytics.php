@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/supabase_client.php';
+require_once __DIR__ . '/sales_ledger.php';
 
 // Read every visible page, including when PostgREST imposes a smaller page size.
 function reportRows(string $query, string $token): Generator
@@ -25,11 +26,10 @@ function salesSeries(iterable $sales, string $year, bool $demo, string $from='20
     $series = array_fill_keys($periods, ['amount'=>0, 'orders'=>0, 'buyers'=>[]]);
     $units = $categories = $statuses = [];
     foreach ($sales as $sale) {
-        $simulated = preg_match('/^(KRA-)?DEMO-/i', $sale['sale_number'])
-            || preg_match('/^synthetic\b/i', $sale['notes'] ?? '')
-            || str_starts_with($sale['payment_method'] ?? '', 'demo');
+        $ledger = salesLedger($sale);
+        $simulated = $ledger['source'] !== 'customer';
         if ($simulated !== $demo) continue;
-        if (!$demo && (empty($sale['sale_number']) || $sale['sale_status'] !== 'completed' || $sale['payment_status'] !== 'paid')) continue;
+        if (!$demo && !$ledger['revenue']) continue;
         if (empty($sale['sale_date'])) continue;
         $date = (new DateTimeImmutable($sale['sale_date'], $zone))->setTimezone($zone);
         $day=$date->format('Y-m-d');
@@ -41,7 +41,7 @@ function salesSeries(iterable $sales, string $year, bool $demo, string $from='20
         // Web reservations have no captured payment. Keep them out of historical totals.
         if (str_starts_with($sale['sale_number'], 'KRA-DEMO-WEB-')) continue;
         $series[$key]['orders']++;
-        $series[$key]['amount'] += (int) round(100 * $sale['total_amount']);
+        $series[$key]['amount'] += $demo ? $ledger['total'] : $ledger['revenue'];
         if ($sale['customer_id'] !== null) $series[$key]['buyers'][$sale['customer_id']] = true;
         foreach ($sale['sale_items'] as $item) {
             $name = $item['product_name_snapshot'] ?: ($item['product_variants']['products']['name'] ?? 'Unidentified');
@@ -73,7 +73,7 @@ function dashboardPeriod(): array
 function dashboardSales(string $token): array
 {
     return salesSeries(reportRows(
-        'sales?select=id,sale_number,sale_date,total_amount,payment_method,payment_status,sale_status,customer_id,notes,sale_items(quantity,product_name_snapshot,product_variants(products(name,categories(name))))'
+        'sales?select=id,sale_number,sale_date,total_amount,payment_method,payment_status,sale_status,order_status,customer_id,notes,payments(id,payment_reference,status,amount,paid_at),sale_items(quantity,product_name_snapshot,product_variants(products(name,categories(name))))'
         . '&sale_date=gte.2023-12-31T16:00:00Z&sale_date=lt.2026-12-31T16:00:00Z',$token
     ),...dashboardPeriod());
 }

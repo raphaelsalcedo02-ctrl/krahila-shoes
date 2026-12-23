@@ -151,7 +151,7 @@ renderManagementHeader('Orders', 'orders');
         <strong class="metric-value"><?= $metrics['unpaid_orders'] ?></strong>
     </article>
     <article class="metric-card">
-        <span class="metric-label">Total Collected Revenue</span>
+        <span class="metric-label">Net customer collections</span>
         <strong class="metric-value">₱<?= number_format($metrics['collected_revenue_cents'] / 100, 2) ?></strong>
         <span class="metric-detail">Paid orders only</span>
     </article>

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/supabase_client.php';
 require_once __DIR__ . '/order_status.php';
+require_once __DIR__ . '/sales_ledger.php';
 require_once __DIR__ . '/management_analytics.php';
 
 function buildOrderShippingAddress(array $sale): string
@@ -93,6 +94,7 @@ function normalizeManagementOrderRow(array $row): array
         'items' => $items,
         'total_quantity' => $totalQty,
         'total_amount' => (float) ($row['total_amount'] ?? 0),
+        'ledger' => salesLedger($row),
         'sale_date' => (string) ($row['sale_date'] ?? ''),
         'shipping_address' => buildOrderShippingAddress($row),
         'payment_method' => (string) ($row['payment_method'] ?? ''),
@@ -116,14 +118,14 @@ function loadManagementOrdersFromSupabase(string $accessToken): array
     $extendedSelect = 'id,sale_number,sale_date,total_amount,payment_method,payment_status,sale_status,'
         . 'order_status,delivery_status,estimated_delivery_date,shipping_address_snapshot,'
         . 'shipping_zone_name_snapshot,notes,'
-        . 'customers(id,full_name,email,phone,address),'
+        . 'payments(id,payment_reference,status,amount,paid_at),customers(id,full_name,email,phone,address),'
         . 'sale_items(id,quantity,unit_price,line_total,product_name_snapshot,size_snapshot,color_snapshot,'
         . 'product_variants(size,color,products(name))),'
         . 'order_status_history(id,status_type,previous_status,new_status,changed_by_email,note,created_at)';
 
     $baseSelect = 'id,sale_number,sale_date,total_amount,payment_method,payment_status,sale_status,'
         . 'shipping_zone_name_snapshot,notes,'
-        . 'customers(id,full_name,email,phone,address),'
+        . 'payments(id,payment_reference,status,amount,paid_at),customers(id,full_name,email,phone,address),'
         . 'sale_items(id,quantity,unit_price,line_total,product_name_snapshot,size_snapshot,color_snapshot,'
         . 'product_variants(size,color,products(name)))';
 
@@ -180,7 +182,8 @@ function computeOrderManagementMetrics(array $orders): array
         $orderStatus = $order['order_status'];
         $deliveryStatus = $order['delivery_status'];
         $paymentStatus = $order['payment_status'];
-        $amountCents = (int) round(100 * (float) $order['total_amount']);
+        $metrics['collected_revenue_cents'] += $order['ledger']['collected'];
+        $metrics['outstanding_payments_cents'] += $order['ledger']['outstanding'];
 
         if ($orderStatus === 'pending') {
             $metrics['pending_orders']++;
@@ -200,12 +203,8 @@ function computeOrderManagementMetrics(array $orders): array
 
         if ($paymentStatus === 'paid') {
             $metrics['paid_orders']++;
-            $metrics['collected_revenue_cents'] += $amountCents;
         } elseif ($paymentStatus === 'unpaid') {
             $metrics['unpaid_orders']++;
-            if ($orderStatus !== 'cancelled') {
-                $metrics['outstanding_payments_cents'] += $amountCents;
-            }
         }
     }
 

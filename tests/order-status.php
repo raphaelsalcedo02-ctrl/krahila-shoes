@@ -51,6 +51,7 @@ $sampleOrders = [
         'sale_number' => 'ORD-002',
         'sale_date' => '2026-06-11T10:00:00+08:00',
         'total_amount' => '2200.00',
+        'payments' => [['id'=>10,'amount'=>2200,'status'=>'completed','paid_at'=>'2026-06-11T11:00:00+08:00']],
         'payment_method' => 'gcash',
         'order_status' => 'processing',
         'delivery_status' => 'shipped',
