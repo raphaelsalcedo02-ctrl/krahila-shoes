@@ -7,36 +7,36 @@ function getDemoCatalogCategories(): array
             'id' => 'sneakers',
             'name' => 'Sneakers',
             'description' => 'Everyday sneaker styles.',
-            'image' => 'assets/images/categories/sneakers.svg',
+            'image' => 'assets/images/product-photos/sneakers/demo-001-ivory.jpg',
             'image_alt' => 'Ivory leather sneaker'
         ],
         [
             'id' => 'casual-shoes',
             'name' => 'Casual Shoes',
             'description' => 'Relaxed shoes for daily wear.',
-            'image' => 'assets/images/categories/casual-shoes.svg',
+            'image' => 'assets/images/product-photos/casual-shoes/demo-021-navy.jpg',
             'image_alt' => 'Casual slip-on footwear'
         ],
         [
             'id' => 'formal-shoes',
             'name' => 'Formal Shoes',
             'description' => 'Polished styles for formal occasions.',
-            'image' => 'assets/images/categories/formal-shoes.svg',
-            'image_alt' => 'Representative formal footwear'
+            'image' => 'assets/images/product-photos/formal-shoes/demo-039-senator-wingtip.jpg',
+            'image_alt' => 'Senator Wingtip dress shoes'
         ],
         [
             'id' => 'sports-shoes',
             'name' => 'Sports Shoes',
             'description' => 'Athletic and training footwear.',
-            'image' => 'assets/images/categories/sports-shoes.svg',
+            'image' => 'assets/images/product-photos/sports-shoes/demo-048-blue.jpg',
             'image_alt' => 'Sport trainers'
         ],
         [
             'id' => 'sandals',
             'name' => 'Sandals',
             'description' => 'Open footwear for warm-weather comfort.',
-            'image' => 'assets/images/categories/sandals.svg',
-            'image_alt' => 'Representative casual footwear'
+            'image' => 'assets/images/product-photos/sandals/demo-064-palmweave-flat.jpg',
+            'image_alt' => 'Palmweave Flat sandals'
         ]
     ];
 }

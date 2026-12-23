@@ -2,7 +2,15 @@
 if (PHP_SAPI!=='cli') exit;
 require __DIR__.'/../app/shopping.php';
 $seen=[]; $variants=0; $missing=[];
-foreach(getDemoCatalogProducts() as $p) {
+$products=getDemoCatalogProducts();
+foreach (getDemoCatalogCategories() as $category) {
+    $styles = array_filter($products, fn($p) => $p['category_id'] === $category['id']);
+    if (count($styles) !== 8 || !str_ends_with($category['image'], '.jpg')
+        || !in_array($category['image'], array_column($styles, 'image'), true)) {
+        throw new RuntimeException('Invalid category photograph for ' . $category['id']);
+    }
+}
+foreach($products as $p) {
     foreach ($p['colors'] as $color) {
         $file=$p['color_images'][$color] ?? '';
         if (!$file || !is_file(__DIR__.'/../public/'.$file)) {

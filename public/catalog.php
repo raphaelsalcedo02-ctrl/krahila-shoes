@@ -188,7 +188,6 @@ if ($sort !== 'featured') {
                     </div>
                     <div class="category-info">
                         <h3><?= escapeOutput($category['name']) ?></h3>
-                        <p>Explore <?= escapeOutput($category['name']) ?> styles.</p>
                         <span class="category-count">
                             <?= $categoryCount ?> style<?= $categoryCount === 1 ? '' : 's' ?>
                         </span>

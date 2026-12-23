@@ -13,7 +13,16 @@ const results = document.getElementById('results');
       await doc.fonts.ready;
       const overflow=doc.documentElement.scrollWidth-doc.documentElement.clientWidth;
       const broken=[...doc.images].filter(img=>img.complete&&!img.naturalWidth).length;
-      const failed=overflow>1||broken||!doc.querySelector('meta[name=viewport]')||/Fatal error|Warning:/.test(doc.body.innerText);
+      let categoryError=false;
+      if (page==='catalog.php' || page==='index.php') {
+        const cards=[...doc.querySelectorAll('.category-card')];
+        const columns=cards.filter(card=>card.offsetTop===cards[0].offsetTop).length;
+        const home=page==='index.php';
+        const expected=width>(home?1000:900)?5:width>(home?700:600)?3:2;
+        categoryError=cards.length!==5 || columns!==expected
+          || cards.some(card=>!card.querySelector('img[src*="product-photos/"][src$=".jpg"]'));
+      }
+      const failed=categoryError||overflow>1||broken||!doc.querySelector('meta[name=viewport]')||/Fatal error|Warning:/.test(doc.body.innerText);
       if(failed) {
         failures++;
         results.textContent += [...doc.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>doc.documentElement.clientWidth+1).slice(0,4).map(el=>el.className||el.tagName).join(',')+' ';

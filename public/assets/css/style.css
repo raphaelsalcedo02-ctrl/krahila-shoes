@@ -236,8 +236,8 @@ button {
 
 .category-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(10px, 1.2vw, 18px);
 }
 
 .category-card {
@@ -258,9 +258,9 @@ button {
 
 .category-image {
     width: 100%;
-    aspect-ratio: 1 / 1;
-    padding: 16px;
-    background: #f7f3ea;
+    height: clamp(112px, 11vw, 158px);
+    padding: 8px;
+    background: var(--white);
 }
 
 .category-image img {
@@ -272,11 +272,13 @@ button {
 }
 
 .category-info {
-    padding: 17px;
+    padding: 10px 12px 14px;
 }
 
 .category-card h3 {
-    margin-bottom: 5px;
+    margin-bottom: 3px;
+    font-size: clamp(14px, 1.2vw, 17px);
+    line-height: 1.35;
 }
 
 .category-card p,
@@ -290,7 +292,7 @@ button {
 .category-count {
     margin: 0;
     color: #80622e;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /* PRODUCT GRID */
@@ -1136,7 +1138,7 @@ button {
     }
 
     .category-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .catalog-controls {
@@ -1204,7 +1206,7 @@ button {
 
     .catalog-controls,
     .category-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .catalog-listing-heading {
