@@ -20,7 +20,7 @@ if (!is_string($accessToken) || $accessToken === '') {
         $productResponse = supabaseRequest(
             'GET',
             'products?select=id,category_id,sku,name,brand,price,is_active'
-                . '&order=name.asc&limit=1000',
+                . '&is_active=eq.true&order=name.asc&limit=1000',
             null,
             $accessToken,
             15
@@ -233,7 +233,7 @@ renderManagementHeader('Products', 'products');
     <div>
         <span class="management-section-kicker">CATALOG</span>
         <h2 id="products-heading">Product records</h2>
-        <p>Read-only view of product records returned by Supabase.</p>
+        <p>Read-only view of active product records returned by Supabase.</p>
     </div>
     <?php if ($loadError === ''): ?>
         <span class="dashboard-date">
@@ -246,7 +246,7 @@ renderManagementHeader('Products', 'products');
     <span class="data-notice-mark" aria-hidden="true">i</span>
     <p>
         <strong>Live database view.</strong>
-        This read-only page shows up to 1,000 records returned by Supabase. It
+        This read-only page shows up to 1,000 active records returned by Supabase. It
         does not include fictional storefront products or change database records.
     </p>
 </section>
