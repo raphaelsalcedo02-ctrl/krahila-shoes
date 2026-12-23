@@ -22,7 +22,7 @@ function getManagementNavigationItems(?string $role = null): array
     require_once __DIR__.'/presentation.php';
     if (presentationEnabled()) $items[]=['label'=>'School simulation','page'=>'simulation','href'=>'simulation.php'];
     foreach (['expenses'=>'Expenses','profit'=>'Profit and Loss','notifications'=>'Notifications','audit'=>'Audit Logs'] as $key=>$label) {
-        $items[]=['page'=>$key,'label'=>$label,'href'=>'office.php?page='.$key];
+        $items[]=['page'=>$key,'label'=>$label,'href'=>'office.php?area='.$key];
     }
     $items[]=['page'=>'pos','label'=>'Point of Sale','href'=>'pos.php'];
     $groups=[

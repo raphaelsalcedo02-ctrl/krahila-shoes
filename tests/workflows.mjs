@@ -154,7 +154,7 @@ try {
         await page('login.php');
         await page('login.php',302,{email:role+'@example.test',password:randomUUID()});
         if(office) {
-            const exp='management/office.php?page=expenses',style='management/style.php';
+            const exp='management/office.php?area=expenses',style='management/style.php';
             if(role==='admin'||role==='manager'){
                 await page(exp);
                 const record={action:'save',category:'Rent',description:'<test>',expense_date:'2026-01-01',payment_method:'Cash',reference:'RENT-001',amount:'200.25'};
@@ -231,8 +231,8 @@ try {
         }
         await page('index.php');
         const staff=['admin','manager'];
-        const rules={'pos.php':[...staff,'sales'],'style.php':['admin'],'office.php?page=expenses':staff,'office.php?page=profit':staff,
-            'office.php?page=audit':['admin'],'office.php?page=notifications':staff,'index.php':staff,'index.php?period=2026&source=paid':staff,'staff.php':['admin'],'products.php':[...staff,'inventory'],
+        const rules={'pos.php':[...staff,'sales'],'style.php':['admin'],'office.php?area=expenses':staff,'office.php?area=profit':staff,
+            'office.php?area=audit':['admin'],'office.php?area=notifications':staff,'index.php':staff,'index.php?period=2026&source=paid':staff,'staff.php':['admin'],'products.php':[...staff,'inventory'],
             'categories.php':[...staff,'inventory'],
             'reports.php':staff,'export.php':staff,'operations.php?module=sales':[...staff,'sales'],
             'operations.php?module=inventory':[...staff,'inventory'],'operations.php?module=customers':[...staff,'sales']};

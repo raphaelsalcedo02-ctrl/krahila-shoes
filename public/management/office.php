@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__.'/../../app/authorization.php';
 $modules=['expenses'=>'Expenses','profit'=>'Profit and Loss','notifications'=>'Notifications','audit'=>'Audit Logs'];
-$page=(string)($_GET['page']??'expenses');
+$page=(string)($_GET['area']??'expenses');
 if (!isset($modules[$page])) {http_response_code(404);exit;}
 requireManagementAccess($page==='audit'?['admin']:['admin','manager']);
 require_once __DIR__.'/../../app/management_layout.php';
@@ -9,7 +9,7 @@ require_once __DIR__.'/../../app/finance.php';
 require_once __DIR__.'/../../app/presentation.php';
 $token=getCurrentUser()['access_token']??'';
 if (!$token) {http_response_code(403);exit;}
-$base='office.php?page='.$page;
+$base='office.php?area='.$page;
 $fields=['category'=>'Category','description'=>'Description','amount'=>'Amount (PHP)','expense_date'=>'Expense date','payment_method'=>'Payment method','reference'=>'Receipt / unique reference'];
 function officeDate(string $value):bool {
     return preg_match('/^\d{4}-\d{2}-\d{2}$/D',$value) && checkdate((int)substr($value,5,2),(int)substr($value,8),(int)substr($value,0,4));
@@ -84,7 +84,7 @@ renderManagementHeader($modules[$page],$page);
 <section class="dashboard-panel">
 <h2><?= $modules[$page] ?> <?= $page==='notifications'?' · '.$unread.' unread':'' ?></h2>
 <form class="management-filter-form" method="get">
-<input type="hidden" name="page" value="<?= $page ?>">
+<input type="hidden" name="area" value="<?= $page ?>">
 <label>Year or month <input name="period" placeholder="2026 or 2026-03" value="<?= $period ?>" pattern="20[0-9]{2}(-[0-9]{2})?"></label>
 <?php if ($page!=='profit'): ?><label>Search <input name="q" value="<?= escapeOutput($q) ?>"></label><?php endif ?>
 <button>Filter</button><button name="csv" value="1">Export CSV</button>

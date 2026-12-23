@@ -190,7 +190,7 @@ require_once __DIR__.'/../../app/finance.php';
 try {
     statementCards(liveStatement($accessToken));
     $inbox=supabaseRequest('GET','notifications?select=id&is_read=eq.false&limit=1',null,$accessToken,6,true);
-    if (isset($inbox['count'])) echo '<a href="office.php?page=notifications">'.(int)$inbox['count'].' unread notifications</a>';
+    if (isset($inbox['count'])) echo '<a href="office.php?area=notifications">'.(int)$inbox['count'].' unread notifications</a>';
 } catch (Throwable $e) {echo '<p>Financial results unavailable.</p>';}
 ?>
 </section>
