@@ -1415,3 +1415,132 @@ body { background:#fbfaf8; color:#171918; font-family:Inter, "Segoe UI", Arial, 
 .school-line img { object-fit:contain; }
 .school-line strong { margin-left:auto; }
 .school-panel .btn { margin:10px 0; white-space:normal; }
+
+/* Customer Order Tracking & Status Badges */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+.badge-yellow { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.badge-blue { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+.badge-purple { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+.badge-green { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.badge-red { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.badge-gray { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
+
+.order-status-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 14px;
+}
+.delivery-tracker {
+    list-style: none;
+    margin: 14px 0 16px;
+    padding: 12px 10px;
+    background: #f8f6f1;
+    border: 1px solid #e6e1d8;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+}
+.delivery-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: #6b7280;
+}
+.delivery-step-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: #d1d5db;
+    border: 2px solid #9ca3af;
+}
+.delivery-step.is-done {
+    color: #166534;
+    font-weight: 600;
+}
+.delivery-step.is-done .delivery-step-dot {
+    background: #16a34a;
+    border-color: #166534;
+}
+.delivery-step.is-current {
+    color: #173d2d;
+    font-weight: 700;
+}
+.delivery-step.is-current .delivery-step-dot {
+    background: #173d2d;
+    border-color: #173d2d;
+    box-shadow: 0 0 0 3px rgba(23, 61, 45, 0.2);
+}
+.delivery-step.is-halted .delivery-step-dot {
+    background: #fee2e2;
+    border-color: #dc2626;
+}
+.delivery-halted-note {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: #fee2e2;
+    color: #991b1b;
+    font-size: 0.88rem;
+}
+.order-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 6px 16px;
+    margin-bottom: 12px;
+}
+.order-meta-grid p {
+    margin: 0;
+}
+.order-history-details {
+    margin-top: 12px;
+    font-size: 0.88rem;
+}
+.order-history-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #173d2d;
+}
+.order-history-list {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+}
+.order-history-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 10px;
+    background: #f8f6f1;
+    border-radius: 6px;
+}
+.order-history-type {
+    font-weight: 700;
+    color: #173d2d;
+}
+.order-history-list time {
+    margin-left: auto;
+    color: #6b7280;
+    font-size: 0.8rem;
+}
+@media (max-width: 640px) {
+    .delivery-tracker {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

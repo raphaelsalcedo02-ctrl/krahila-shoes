@@ -5,6 +5,7 @@ requireManagementAccess(['admin', 'manager']);
 
 require_once __DIR__ . '/../../app/management_layout.php';
 require_once __DIR__ . '/../../app/supabase_client.php';
+require_once __DIR__ . '/../../app/management_orders.php';
 
 $user = getCurrentUser();
 $accessToken = is_array($user) ? ($user['access_token'] ?? null) : null;
@@ -22,9 +23,14 @@ $countTables = [
 $liveCounts = array_fill_keys(array_keys($countTables), null);
 $activeStock = null;
 $customers = null;
+$orderMetrics = null;
 
 if (is_string($accessToken) && $accessToken !== '') {
     require_once __DIR__ . '/../../app/management_analytics.php';
+    $ordersResult = loadManagementOrdersFromSupabase($accessToken);
+    if ($ordersResult['ok']) {
+        $orderMetrics = computeOrderManagementMetrics($ordersResult['orders']);
+    }
     try {
         $stats = ['variants'=>0, 'units'=>0, 'low'=>0];
         foreach (reportRows('product_variants?select=id,stock_quantity,reorder_level,products!inner(is_active)&products.is_active=eq.true', $accessToken) as $option) {
@@ -150,6 +156,30 @@ renderManagementHeader('Dashboard', 'dashboard');
         <span class="metric-detail">All visible variants, including inactive products</span>
     </article>
 </section>
+
+<?php if ($orderMetrics !== null): ?>
+<section class="dashboard-panel" aria-label="Order and payment summary">
+    <div class="panel-heading">
+        <div>
+            <span class="management-section-kicker">ORDER &amp; PAYMENT STATUS</span>
+            <h2>Order fulfillment overview</h2>
+        </div>
+        <a class="management-store-link" href="orders.php">Manage orders →</a>
+    </div>
+    <section class="dashboard-metrics order-kpi-grid">
+        <article class="metric-card"><span class="metric-label">Total Orders</span><strong class="metric-value"><?= $orderMetrics['total_orders'] ?></strong></article>
+        <article class="metric-card"><span class="metric-label">Pending Orders</span><strong class="metric-value"><?= $orderMetrics['pending_orders'] ?></strong></article>
+        <article class="metric-card"><span class="metric-label">Processing Orders</span><strong class="metric-value"><?= $orderMetrics['processing_orders'] ?></strong></article>
+        <article class="metric-card"><span class="metric-label">Shipped Orders</span><strong class="metric-value"><?= $orderMetrics['shipped_orders'] ?></strong></article>
+        <article class="metric-card"><span class="metric-label">Delivered Orders</span><strong class="metric-value"><?= $orderMetrics['delivered_orders'] ?></strong></article>
+        <article class="metric-card"><span class="metric-label">Cancelled Orders</span><strong class="metric-value"><?= $orderMetrics['cancelled_orders'] ?></strong></article>
+        <article class="metric-card"><span class="metric-label">Paid Orders</span><strong class="metric-value"><?= $orderMetrics['paid_orders'] ?></strong></article>
+        <article class="metric-card"><span class="metric-label">Unpaid Orders</span><strong class="metric-value"><?= $orderMetrics['unpaid_orders'] ?></strong></article>
+        <article class="metric-card"><span class="metric-label">Total Collected Revenue</span><strong class="metric-value">₱<?= number_format($orderMetrics['collected_revenue_cents'] / 100, 2) ?></strong><span class="metric-detail">Paid orders only</span></article>
+        <article class="metric-card"><span class="metric-label">Outstanding Payments</span><strong class="metric-value">₱<?= number_format($orderMetrics['outstanding_payments_cents'] / 100, 2) ?></strong><span class="metric-detail">Unpaid non-cancelled orders</span></article>
+    </section>
+</section>
+<?php endif; ?>
 
 <?php require __DIR__ . '/../../app/management_analytics_view.php'; ?>
 <section class="dashboard-lower">

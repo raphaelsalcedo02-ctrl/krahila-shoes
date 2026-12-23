@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/supabase_client.php';
+require_once __DIR__ . '/order_status.php';
 
 function cancelDemoReservation(string $token, $number): bool
 {
@@ -189,6 +190,35 @@ function normalizeCustomerOrderRecord(array $record): ?array
         ];
     }
 
+    $history = [];
+    if (is_array($record['order_status_history'] ?? null)) {
+        $history = array_values(array_filter($record['order_status_history'], 'is_array'));
+        usort($history, static function (array $a, array $b): int {
+            return strcmp((string) ($b['created_at'] ?? ''), (string) ($a['created_at'] ?? ''));
+        });
+    }
+
+    $shippingAddressParts = [];
+    foreach ([
+        $record['shipping_address_snapshot'] ?? null,
+        $record['shipping_recipient_name'] ?? null,
+        $record['shipping_address_line'] ?? null,
+        $record['shipping_city'] ?? null,
+        $record['shipping_province'] ?? null,
+        $shippingZoneName,
+    ] as $part) {
+        if (is_string($part) && trim($part) !== '') {
+            $trimmed = trim($part);
+            if (!in_array($trimmed, $shippingAddressParts, true)) {
+                $shippingAddressParts[] = $trimmed;
+            }
+        }
+    }
+
+    $orderStatus = normalizeOrderStatusValue($record['order_status'] ?? null, $saleStatus);
+    $deliveryStatus = normalizeDeliveryStatusValue($record['delivery_status'] ?? null, $saleStatus);
+    $paymentStatusNormalized = normalizePaymentStatusValue($paymentStatus);
+
     return [
         'id' => $id,
         'sale_number' => trim($saleNumber),
@@ -196,7 +226,19 @@ function normalizeCustomerOrderRecord(array $record): ?array
         'subtotal' => (string) $subtotal,
         'total_amount' => (string) $totalAmount,
         'sale_status' => trim($saleStatus),
+        'order_status' => $orderStatus,
+        'delivery_status' => $deliveryStatus,
         'payment_status' => trim($paymentStatus),
+        'payment_status_normalized' => $paymentStatusNormalized,
+        'payment_method' => is_string($record['payment_method'] ?? null)
+            ? trim($record['payment_method'])
+            : null,
+        'estimated_delivery_date' => is_string($record['estimated_delivery_date'] ?? null)
+            ? trim($record['estimated_delivery_date'])
+            : null,
+        'shipping_address' => $shippingAddressParts !== []
+            ? implode(', ', $shippingAddressParts)
+            : null,
         'shipping_method_name' => is_string($shippingMethodName)
             ? trim($shippingMethodName)
             : null,
@@ -212,6 +254,7 @@ function normalizeCustomerOrderRecord(array $record): ?array
         'shipping_total' => $shippingTotal !== null
             ? (string) $shippingTotal
             : null,
+        'history' => $history,
         'items' => $normalizedItems
     ];
 }
@@ -274,8 +317,18 @@ function loadCustomerOrdersFromSupabase(string $accessToken): array
         return ['ok' => false, 'orders' => []];
     }
 
-    $endpoint = 'sales?select=id,sale_number,sale_date,subtotal,total_amount,'
-        . 'sale_status,payment_status,shipping_method_name_snapshot,'
+    $extendedEndpoint = 'sales?select=id,sale_number,sale_date,subtotal,total_amount,'
+        . 'sale_status,order_status,delivery_status,estimated_delivery_date,'
+        . 'payment_method,payment_status,shipping_address_snapshot,'
+        . 'shipping_method_name_snapshot,shipping_method_fee,shipping_zone_name_snapshot,'
+        . 'shipping_zone_fee,shipping_total,'
+        . 'sale_items(id,quantity,unit_price,line_total,'
+        . 'product_name_snapshot,size_snapshot,color_snapshot),'
+        . 'order_status_history(id,status_type,previous_status,new_status,note,created_at)'
+        . '&order=sale_date.desc&limit=50';
+
+    $baseEndpoint = 'sales?select=id,sale_number,sale_date,subtotal,total_amount,'
+        . 'sale_status,payment_method,payment_status,shipping_method_name_snapshot,'
         . 'shipping_method_fee,shipping_zone_name_snapshot,'
         . 'shipping_zone_fee,shipping_total,'
         . 'sale_items(id,quantity,unit_price,line_total,'
@@ -285,11 +338,20 @@ function loadCustomerOrdersFromSupabase(string $accessToken): array
     try {
         $response = supabaseRequest(
             'GET',
-            $endpoint,
+            $extendedEndpoint,
             null,
             $accessToken,
             10
         );
+        if ((int) ($response['status'] ?? 0) === 400) {
+            $response = supabaseRequest(
+                'GET',
+                $baseEndpoint,
+                null,
+                $accessToken,
+                10
+            );
+        }
     } catch (RuntimeException $exception) {
         error_log('KRAHILA customer order-history read failed.');
         return ['ok' => false, 'orders' => []];

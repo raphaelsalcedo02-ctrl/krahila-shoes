@@ -113,8 +113,13 @@ unset($_SESSION['confirmed_order']);
                 authenticated account.
             </p>
             <div class="address-list">
-                <?php foreach ($orderLoad['orders'] as $order): ?>
-                    <article class="address-card">
+                <?php foreach ($orderLoad['orders'] as $order):
+                    $orderStatus = $order['order_status'] ?? normalizeOrderStatusValue(null, $order['sale_status']);
+                    $deliveryStatus = $order['delivery_status'] ?? normalizeDeliveryStatusValue(null, $order['sale_status']);
+                    $paymentStatus = $order['payment_status_normalized'] ?? normalizePaymentStatusValue($order['payment_status']);
+                    $tracking = customerTrackingSteps($orderStatus, $deliveryStatus);
+                ?>
+                    <article class="address-card customer-order-card">
                         <div class="address-card-heading">
                             <div>
                                 <span class="section-kicker">ORDER</span>
@@ -124,27 +129,65 @@ unset($_SESSION['confirmed_order']);
                                 ₱<?= number_format((float) $order['total_amount'], 2) ?>
                             </strong>
                         </div>
-                        <p>
-                            Placed:
-                            <time><?= escapeOutput($order['sale_date']) ?></time>
-                        </p>
-                        <p>
-                            Order status:
-                            <?= escapeOutput(ucwords(str_replace('_', ' ', $order['sale_status']))) ?>
-                        </p>
-                        <p>
-                            Payment status:
-                            <?= escapeOutput(ucwords(str_replace('_', ' ', $order['payment_status']))) ?>
-                        </p>
-                        <?php if ($order['shipping_method_name'] !== null): ?>
-                            <p>
-                                Shipping:
-                                <?= escapeOutput($order['shipping_method_name']) ?>
-                                <?php if ($order['shipping_method_fee'] !== null): ?>
-                                    — ₱<?= number_format((float) ($order['shipping_total'] ?? $order['shipping_method_fee']), 2) ?>
-                                <?php endif; ?>
+                        <div class="order-status-badges" aria-label="Order statuses">
+                            <span class="status-badge <?= escapeOutput(statusBadgeClass($orderStatus)) ?>">
+                                Order: <?= escapeOutput(statusDisplayLabel($orderStatus, 'order')) ?>
+                            </span>
+                            <span class="status-badge <?= escapeOutput(statusBadgeClass($deliveryStatus)) ?>">
+                                Delivery: <?= escapeOutput(statusDisplayLabel($deliveryStatus, 'delivery')) ?>
+                            </span>
+                            <span class="status-badge <?= escapeOutput(statusBadgeClass($paymentStatus)) ?>">
+                                Payment: <?= escapeOutput(statusDisplayLabel($paymentStatus, 'payment')) ?>
+                            </span>
+                        </div>
+
+                        <ol class="delivery-tracker" aria-label="Delivery progress">
+                            <?php foreach ($tracking['steps'] as $step): ?>
+                                <li class="delivery-step is-<?= escapeOutput($step['state']) ?>">
+                                    <span class="delivery-step-dot" aria-hidden="true"></span>
+                                    <span class="delivery-step-label"><?= escapeOutput($step['label']) ?></span>
+                                </li>
+                            <?php endforeach; ?>
+                        </ol>
+                        <?php if ($tracking['halted']): ?>
+                            <p class="delivery-halted-note">
+                                Delivery status: <strong><?= escapeOutput($tracking['halt_label']) ?></strong>
                             </p>
                         <?php endif; ?>
+
+                        <div class="order-meta-grid">
+                            <p>
+                                <strong>Placed:</strong>
+                                <time><?= escapeOutput(substr($order['sale_date'], 0, 10)) ?></time>
+                            </p>
+                            <?php if (!empty($order['payment_method'])): ?>
+                                <p>
+                                    <strong>Payment method:</strong>
+                                    <?= escapeOutput(formatPaymentMethodLabel($order['payment_method'])) ?>
+                                </p>
+                            <?php endif; ?>
+                            <?php if (!empty($order['estimated_delivery_date'])): ?>
+                                <p>
+                                    <strong>Estimated delivery:</strong>
+                                    <time><?= escapeOutput($order['estimated_delivery_date']) ?></time>
+                                </p>
+                            <?php endif; ?>
+                            <?php if (!empty($order['shipping_address'])): ?>
+                                <p>
+                                    <strong>Shipping address:</strong>
+                                    <?= escapeOutput($order['shipping_address']) ?>
+                                </p>
+                            <?php endif; ?>
+                            <?php if ($order['shipping_method_name'] !== null): ?>
+                                <p>
+                                    <strong>Shipping:</strong>
+                                    <?= escapeOutput($order['shipping_method_name']) ?>
+                                    <?php if ($order['shipping_method_fee'] !== null): ?>
+                                        — ₱<?= number_format((float) ($order['shipping_total'] ?? $order['shipping_method_fee']), 2) ?>
+                                    <?php endif; ?>
+                                </p>
+                            <?php endif; ?>
+                        </div>
                         <?php if ($order['sale_status'] === 'pending') renderCancellationForm($order['sale_number']); ?>
                         <?php if ($order['items'] !== []): ?>
                             <ul class="checkout-items">
@@ -166,6 +209,24 @@ unset($_SESSION['confirmed_order']);
                                     </li>
                                 <?php endforeach; ?>
                             </ul>
+                        <?php endif; ?>
+                        <?php if (!empty($order['history'])): ?>
+                            <details class="order-history-details">
+                                <summary>Order status history (<?= count($order['history']) ?>)</summary>
+                                <ul class="order-history-list">
+                                    <?php foreach ($order['history'] as $entry): ?>
+                                        <li>
+                                            <span class="order-history-type"><?= escapeOutput(ucfirst((string) ($entry['status_type'] ?? ''))) ?></span>
+                                            <span>
+                                                <?= escapeOutput(statusDisplayLabel((string) ($entry['previous_status'] ?? ''), (string) ($entry['status_type'] ?? 'order'))) ?>
+                                                →
+                                                <strong><?= escapeOutput(statusDisplayLabel((string) ($entry['new_status'] ?? ''), (string) ($entry['status_type'] ?? 'order'))) ?></strong>
+                                            </span>
+                                            <time><?= escapeOutput(substr((string) ($entry['created_at'] ?? ''), 0, 16)) ?></time>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </details>
                         <?php endif; ?>
                     </article>
                 <?php endforeach; ?>

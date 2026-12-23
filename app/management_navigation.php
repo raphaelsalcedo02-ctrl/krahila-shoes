@@ -4,6 +4,7 @@ function getManagementNavigationItems(?string $role = null): array
 {
     $items = [
         ['label' => 'Dashboard', 'page' => 'dashboard', 'href' => 'index.php'],
+        ['label' => 'Orders', 'page' => 'orders', 'href' => 'orders.php'],
         ['label' => 'Products', 'page' => 'products', 'href' => 'products.php'],
         ['label' => 'Categories', 'page' => 'categories', 'href' => 'categories.php'],
         ['label' => 'Inventory', 'page' => 'inventory', 'href' => 'operations.php?module=inventory'],
@@ -27,11 +28,11 @@ function getManagementNavigationItems(?string $role = null): array
     $allowedPages = [
         'admin' => null,
         'manager' => ['simulation',
-            'dashboard', 'products', 'categories', 'inventory',
+            'dashboard', 'orders', 'products', 'categories', 'inventory',
             'suppliers', 'purchase-orders', 'sales', 'returns',
             'payments', 'customers', 'shipments', 'reports'
         ],
-        'sales' => ['simulation','sales', 'returns', 'payments', 'customers'],
+        'sales' => ['simulation','orders', 'sales', 'returns', 'payments', 'customers'],
         'inventory' => ['simulation','products', 'categories', 'inventory', 'purchase-orders'],
         'customer' => []
     ];
