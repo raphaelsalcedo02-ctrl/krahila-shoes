@@ -145,6 +145,7 @@ $flashMessage = consumeShoppingFlashMessage();
                                         src="<?= escapeOutput($product['image']) ?>"
                                         alt="<?= escapeOutput(getStorefrontProductImageAlt($product)) ?>"
                                         loading="lazy"
+                                        decoding="async"
                                     >
                                 <?php else: ?>
                                     <div class="neutral-product-fallback" role="img"

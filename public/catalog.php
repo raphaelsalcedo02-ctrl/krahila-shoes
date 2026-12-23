@@ -177,6 +177,7 @@ if ($sort !== 'featured') {
                                 src="<?= escapeOutput($category['image']) ?>"
                                 alt="<?= escapeOutput(getStorefrontCategoryImageAlt($category)) ?>"
                                 loading="lazy"
+                                decoding="async"
                             >
                         <?php else: ?>
                             <div class="neutral-category-fallback" role="img"
@@ -303,6 +304,7 @@ if ($sort !== 'featured') {
                                         src="<?= escapeOutput($product['image']) ?>"
                                         alt="<?= escapeOutput(getStorefrontProductImageAlt($product)) ?>"
                                         loading="lazy"
+                                        decoding="async"
                                     >
                                 <?php else: ?>
                                     <div class="neutral-product-fallback" role="img"

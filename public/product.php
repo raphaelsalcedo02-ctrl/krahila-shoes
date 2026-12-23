@@ -92,6 +92,7 @@ if ($product === null) {
                             <img
                                 src="<?= escapeOutput($product['image']) ?>"
                                 alt="<?= escapeOutput(getStorefrontProductImageAlt($product)) ?>"
+                                decoding="async"
                             >
                         <?php else: ?>
                             <div class="neutral-product-fallback neutral-product-fallback-large"
@@ -107,7 +108,7 @@ if ($product === null) {
                     <?php endif; ?>
                 <div class="color-gallery" aria-label="Preview by color">
                     <?php foreach ($product['color_images'] as $shade=>$photo): ?>
-                    <button type="button" data-shade="<?= escapeOutput($shade) ?>"><img width="65" height="58" src="<?= escapeOutput($photo) ?>" alt=""><?= escapeOutput($shade) ?></button>
+                    <button type="button" data-shade="<?= escapeOutput($shade) ?>"><img width="65" height="58" src="<?= escapeOutput($photo) ?>" alt="" loading="lazy" decoding="async"><?= escapeOutput($shade) ?></button>
                     <?php endforeach ?>
                 </div>
                 <figcaption id="variant-note" aria-live="polite"></figcaption>

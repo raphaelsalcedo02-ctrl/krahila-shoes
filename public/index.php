@@ -99,7 +99,7 @@ $featuredProducts = array_slice($featuredProducts,0,8);
                 <a class="category-card redesigned-category-card" href="catalog.php?category=<?= rawurlencode($category['id']) ?>#products">
                     <div class="category-image">
                         <?php if ($category['image'] !== null): ?>
-                            <img src="<?= escapeOutput($category['image']) ?>" alt="<?= escapeOutput(getStorefrontCategoryImageAlt($category)) ?>" loading="lazy">
+                            <img src="<?= escapeOutput($category['image']) ?>" alt="<?= escapeOutput(getStorefrontCategoryImageAlt($category)) ?>" loading="lazy" decoding="async">
                         <?php endif; ?>
                     </div>
                     <div class="category-info"><h3><?= escapeOutput($category['name']) ?></h3><p><?= $categoryCount ?> styles to explore</p><span class="category-arrow" aria-hidden="true">↗</span></div>
@@ -118,7 +118,7 @@ $featuredProducts = array_slice($featuredProducts,0,8);
             <?php foreach ($featuredProducts as $product): ?>
                 <article class="product-card redesigned-product-card">
                     <a class="product-image-link" href="product.php?id=<?= rawurlencode($product['id']) ?>" aria-label="View <?= escapeOutput($product['name']) ?>">
-                        <div class="product-image"><img src="<?= escapeOutput($product['image']) ?>" alt="<?= escapeOutput(getStorefrontProductImageAlt($product)) ?>" loading="lazy"></div>
+                        <div class="product-image"><img src="<?= escapeOutput($product['image']) ?>" alt="<?= escapeOutput(getStorefrontProductImageAlt($product)) ?>" loading="lazy" decoding="async"></div>
                     </a>
                     <div class="product-info"><p class="product-category"><?= escapeOutput($product['category_name']) ?></p><h3><a href="product.php?id=<?= rawurlencode($product['id']) ?>"><?= escapeOutput($product['name']) ?></a></h3><p class="product-price">₱<?= number_format($product['price'], 2) ?></p><a class="product-card-link" href="product.php?id=<?= rawurlencode($product['id']) ?>">View details <span>→</span></a></div>
                 </article>
