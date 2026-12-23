@@ -62,7 +62,7 @@ function salesSeries(iterable $sales, string $year, bool $demo, string $from='20
 
 function dashboardPeriod(bool $chart = false): array
 {
-    $year=in_array($_GET['period'] ?? '', ['2024','2025','2026'],true) ? $_GET['period'] : 'all';
+    $year=is_string($_GET['period']??null) && preg_match('/^20(2[4-9]|[3-9][0-9])$/D',$_GET['period']) ? $_GET['period'] : 'all';
     if ($chart && $year === 'all') $year='2026';
     $month = $_GET['month'] ?? 'all';
     if ($year==='all' || !is_string($month) || !preg_match('/^(0[1-9]|1[0-2])$/D',$month)) $month='all';

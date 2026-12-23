@@ -1,5 +1,15 @@
 <?php
 require_once __DIR__.'/management_analytics.php';
+$years=['2024','2025','2026'];
+try {
+    if (!empty($accessToken)) {
+        $latest=supabaseRequest('GET','sales?select=sale_date&sale_date=not.is.null&order=sale_date.desc&limit=1',null,$accessToken,6);
+        if (!empty($latest['data'][0]['sale_date'])) {
+            $last=(new DateTimeImmutable($latest['data'][0]['sale_date']))->setTimezone(new DateTimeZone('Asia/Manila'));
+            $years=array_map('strval',range(2024,min(2099,max(2026,(int)$last->format('Y')))));
+        }
+    }
+} catch (Throwable $e) {error_log('Latest sale date unavailable');}
 [$year,$demo,,,$month] = dashboardPeriod(true);
 ?>
 <section class="dashboard-panel trends" id="trends">
@@ -7,7 +17,7 @@ require_once __DIR__.'/management_analytics.php';
 <form action="index.php#trends" method="get" id="trend-controls">
     <label>Year
         <select name="period">
-        <?php foreach (['2024','2025','2026'] as $option): ?>
+        <?php foreach ($years as $option): ?>
             <option <?= $year===$option?'selected':'' ?>><?= $option ?></option>
         <?php endforeach ?>
         </select>

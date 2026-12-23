@@ -5,7 +5,8 @@ requireManagementAccess(['admin', 'manager', 'inventory']);
 
 require_once __DIR__ . '/../../app/management_layout.php';
 require_once __DIR__ . '/../../app/demo_catalog.php';
-$mappedSkus = array_column(getDemoCatalogProducts(), 'sku');
+$editor=getAuthenticatedUserRole()==='admin';
+$archived=$editor && ($_GET['archived']??'')==='1';
 require_once __DIR__ . '/../../app/supabase_client.php';
 
 $user = getCurrentUser();
@@ -22,7 +23,7 @@ if (!is_string($accessToken) || $accessToken === '') {
         $productResponse = supabaseRequest(
             'GET',
             'products?select=id,category_id,sku,name,brand,price,is_active'
-                . '&is_active=eq.true&sku=in.(' . implode(',', $mappedSkus) . ')&order=name.asc&limit=1000',
+                . '&is_active=eq.'.($archived?'false':'true').'&order=name.asc&limit=1000',
             null,
             $accessToken,
             15
@@ -235,7 +236,7 @@ renderManagementHeader('Products', 'products');
     <div>
         <span class="management-section-kicker">CATALOG</span>
         <h2 id="products-heading">Product records</h2>
-        <p>Read-only view of product records returned by Supabase.</p>
+        <?php if ($editor): ?><a href="style.php">+ Add Product</a> · <a href="products.php?archived=<?= $archived?'0':'1' ?>"><?= $archived?'Active':'Archived' ?> products</a><?php endif ?>
     </div>
     <?php if ($loadError === ''): ?>
         <span class="dashboard-date">
@@ -248,7 +249,7 @@ renderManagementHeader('Products', 'products');
     <span class="data-notice-mark" aria-hidden="true">i</span>
     <p>
         <strong>Live database view.</strong>
-        This read-only page shows active storefront products from Supabase.
+        Showing <?= $archived?"archived":"active" ?> products from Supabase.
         Archived products remain available in historical transactions.
     </p>
 </section>
@@ -320,6 +321,7 @@ renderManagementHeader('Products', 'products');
                         <tr>
                             <th scope="row">
                                 <?= escapeOutput($product['name']) ?>
+                                <?php if ($editor): ?><a href="style.php?id=<?= (int)$product['id'] ?>">View / Edit</a><?php endif ?>
                                 <?php if ($product['brand'] !== ''): ?>
                                     <span class="management-product-brand">
                                         <?= escapeOutput($product['brand']) ?>

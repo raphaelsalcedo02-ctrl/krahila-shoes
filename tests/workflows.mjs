@@ -10,7 +10,8 @@ import { randomUUID } from 'node:crypto';
 const id = randomUUID();
 const sessions = new Map(), objects = new Map();
 const salesOnly=process.argv.includes('--sales-entry');
-let submitted=0;
+let submitted=0,expense;
+const office=process.argv.includes('--office');
 const purchasing=process.argv.includes('--purchasing');
 let supplier,order,stock=8;
 const profile = {id,full_name:'Fixture Customer',phone:null,avatar_url:null};
@@ -34,6 +35,13 @@ const api = http.createServer(async (req,res)=>{
         submitted++;
         return send([{sale_id:42}]);
     }
+    if (office && path==='/rest/v1/expenses') {
+        if(req.method==='POST') expense={id:1,archived:false,staff:id,...JSON.parse(data)};
+        if(req.method==='PATCH') Object.assign(expense,JSON.parse(data));
+        res.setHeader('Content-Range',expense?'0-0/1':'*/0');
+        return send(expense?[expense]:[]);
+    }
+    if (office && path==='/rest/v1/rpc/manage_style') return send(1);
     if (path === '/auth/v1/logout') {sessions.delete(token);return send({});}
     if (path === '/rest/v1/profiles') {
         if (req.method==='PATCH') Object.assign(profile,JSON.parse(data));
@@ -121,7 +129,7 @@ const dir=mkdtempSync(join(tmpdir(),'krahila-qa-'));
 const php = spawn(process.env.PHP_BINARY || 'C:/xampp/php/php.exe',
     ['-d','session.save_path='+dir,'-S',base.slice(7),'api/index.php'],
     {windowsHide:true,env:{...process.env,SUPABASE_URL:backend,SUPABASE_PUBLISHABLE_KEY:'fixture',
-    KRAHILA_SESSION_STORE:'files',VERCEL:'0',KRAHILA_DEMO:(salesOnly||purchasing)?'0':'1',KRAHILA_DEMO_DIR:dir,KRAHILA_CATALOG_SIZE:''}});
+    KRAHILA_SESSION_STORE:'files',VERCEL:'0',KRAHILA_DEMO:(salesOnly||purchasing||office)?'0':'1',KRAHILA_DEMO_DIR:dir,KRAHILA_CATALOG_SIZE:''}});
 let cookie='',csrf='';
 let errors=0;
 php.stderr.on('data',chunk=>{if (/Fatal error|Warning:|Deprecated:/.test(chunk.toString())) errors++;});
@@ -145,6 +153,30 @@ try {
         cookie='';csrf='';
         await page('login.php');
         await page('login.php',302,{email:role+'@example.test',password:randomUUID()});
+        if(office) {
+            const exp='management/office.php?page=expenses',style='management/style.php';
+            if(role==='admin'||role==='manager'){
+                await page(exp);
+                const record={action:'save',category:'Rent',description:'<test>',expense_date:'2026-01-01',payment_method:'Cash',reference:'RENT-001',amount:'200.25'};
+                await page(exp,400,{...record,amount:'-1'});
+                await page(exp,403,{...record,csrf_token:'wrong'});
+                await page(exp,303,record);
+                assert.match(await page(exp+'&q=Rent'),/&lt;test&gt;/);
+                await page(exp,303,{...record,id:1,amount:'300.75'});
+                assert.match(await page(exp+'&period=2026-01&csv=1'),/300.75/);
+                await page(exp,303,{id:1,action:'archive'});
+                assert.equal(expense.archived,true);
+                await page(exp,303,{id:1,action:'restore'});
+                assert.equal(expense.archived,false);
+            } else await page(exp,403);
+            if(role==='admin'){
+                await page(style);
+                await page(style,400,{action:'archive'});
+                await page(style,303,{action:'save',sku:'QA-001',name:'Test',price:'200',category:'1'});
+            } else await page(style,403);
+            console.log('Office '+role+' passed');
+            continue;
+        }
         if(purchasing) {
             const dirPage='management/operations.php?module=suppliers',poPage='management/operations.php?module=purchase-orders';
             const supplierForm={action:'create',supplier_name:'Sample Shoes',phone:'09000000000',email:'sample@example.invalid','products[]':3};
@@ -199,7 +231,8 @@ try {
         }
         await page('index.php');
         const staff=['admin','manager'];
-        const rules={'index.php':staff,'index.php?period=2026&source=paid':staff,'staff.php':['admin'],'products.php':[...staff,'inventory'],
+        const rules={'pos.php':[...staff,'sales'],'style.php':['admin'],'office.php?page=expenses':staff,'office.php?page=profit':staff,
+            'office.php?page=audit':['admin'],'office.php?page=notifications':staff,'index.php':staff,'index.php?period=2026&source=paid':staff,'staff.php':['admin'],'products.php':[...staff,'inventory'],
             'categories.php':[...staff,'inventory'],
             'reports.php':staff,'export.php':staff,'operations.php?module=sales':[...staff,'sales'],
             'operations.php?module=inventory':[...staff,'inventory'],'operations.php?module=customers':[...staff,'sales']};

@@ -110,3 +110,9 @@ Verified ../krahila-5d07f03.bundle (full history). Local branch presentation/fin
 - Installed supplier catalog and receiving migration. Three labeled demo suppliers cover 20 active products and 100 variants. Live rollback tests exercised supplier saves, ordering, partial receipts, duplicate and stale submissions, archive and access checks. No test orders retained. After rollback 1,477 stock units, 203 movements and 362 sales remained.
 - XAMPP lint passed for 71 PHP files. Eight PHP suites, role workflows, sales entry and purchasing fixtures passed. Manager fixture obtains a fresh form token after login. Chrome tested chart filters, leap day, tooltip, source and four viewport sizes.
 - Production authenticated browser verification remains pending. Deploy separately after GitHub synchronization.
+
+## Admin upgrade — incremental release
+- Applied krahila_office_and_catalog (office + catalog editor scripts) and krahila_confirmed_counter_checkout. Enabled five existing categories and retained 20 active products, 100 variants, 738 active units, 52 customers, 362 sales. Catalog now queries available variants and photos, with original local photo mappings.
+- Added admin style editing, cost snapshots, role-filtered sidebar, financial reports, expense forms, audit and notification views, channel filtering and walk-in checkout. Staff must verify receipts. Demo products remain excluded from real POS.
+- 78 XAMPP syntax checks, nine PHP suites, five role workflows, office and purchasing fixtures, payment replay, Chrome chart and 100 live variant image matches passed. Supabase rollback tests for office, product lifecycle, receiving and POS passed.
+- Pending real authenticated browser and binary upload checks, expanded PO lifecycle/payables, category editing, staff administration, returns and refunds, settings and full reporting coverage. No profit extrapolation from missing historical costs.

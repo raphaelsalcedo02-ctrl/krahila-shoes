@@ -32,9 +32,10 @@ if (is_string($accessToken) && $accessToken !== '') {
         $orderMetrics = computeOrderManagementMetrics($ordersResult['orders']);
     }
     try {
-        $stats = ['variants'=>0, 'units'=>0, 'low'=>0];
+        $stats = ['variants'=>0, 'units'=>0, 'low'=>0,'out'=>0];
         foreach (reportRows('product_variants?select=id,stock_quantity,reorder_level,products!inner(is_active)&products.is_active=eq.true', $accessToken) as $option) {
             $stats['variants']++;
+            if ((int)$option['stock_quantity']===0) $stats['out']++;
             $stats['units'] += (int)$option['stock_quantity'];
             if ($option['stock_quantity'] <= $option['reorder_level']) $stats['low']++;
         }
@@ -97,7 +98,7 @@ renderManagementHeader('Dashboard', 'dashboard');
         <p>Customers including demo records · <?= $customers === null ? 'Unavailable' : (int)$customers ?></p>
         <?php if ($activeStock !== null): ?>
         <p>Active demonstration inventory · <?= $activeStock['variants'] ?> variants ·
-            <?= $activeStock['units'] ?> units · <?= $activeStock['low'] ?> at or below reorder level</p>
+            <?= $activeStock['units'] ?> units · <?= $activeStock['low'] ?> at or below reorder level · <?= $activeStock['out'] ?> out of stock</p>
         <?php else: ?><p>Active inventory unavailable.</p><?php endif; ?>
     </div>
     <span class="dashboard-date"><?= escapeOutput(date('F j, Y')) ?></span>
@@ -182,23 +183,18 @@ renderManagementHeader('Dashboard', 'dashboard');
 <?php endif; ?>
 
 <?php require __DIR__ . '/../../app/management_analytics_view.php'; ?>
-<section class="dashboard-lower">
-    <article class="dashboard-panel activity-panel">
-        <div class="panel-heading">
-            <div>
-                <span class="management-section-kicker">RECENT UPDATES</span>
-                <h2>Activity</h2>
-            </div>
-            <span class="panel-tag">Unavailable</span>
-        </div>
-        <div class="empty-state">
-            <span class="empty-state-icon" aria-hidden="true">—</span>
-            <h3>Activity unavailable</h3>
-            <p>No authorized activity-log read source is available. This is not a zero-activity assertion.</p>
-        </div>
-    </article>
-
-    <article class="dashboard-panel quick-links-panel">
+<section class="dashboard-panel">
+<h2>Actual business results</h2>
+<?php
+require_once __DIR__.'/../../app/finance.php';
+try {
+    statementCards(liveStatement($accessToken));
+    $inbox=supabaseRequest('GET','notifications?select=id&is_read=eq.false&limit=1',null,$accessToken,6,true);
+    if (isset($inbox['count'])) echo '<a href="office.php?page=notifications">'.(int)$inbox['count'].' unread notifications</a>';
+} catch (Throwable $e) {echo '<p>Financial results unavailable.</p>';}
+?>
+</section>
+<section class="dashboard-lower"><article class="dashboard-panel quick-links-panel">
         <div class="panel-heading">
             <div>
                 <span class="management-section-kicker">WORKSPACE</span>

@@ -130,11 +130,11 @@ $growth=salesGrowth($annual[$focus]??0,$annual[$focus-1]??0);
 <?php if (!$print): ?>
 <form method="get" class="management-filter-form sales-filters">
 <?php salesSelect('source','Records',SALES_SOURCES); salesSelect('year','Year',array_combine($years,$years));
-salesSelect('month','Month',$months); salesSelect('category','Category',$categoryNames); salesSelect('status','Payment',$states); ?>
+salesSelect('month','Month',$months); salesSelect('category','Category',$categoryNames); salesSelect('status','Payment',$states); salesSelect('channel','Channel',['pos'=>'Walk-in POS','online'=>'Online','simulation'=>'Simulation']); ?>
 <label>From<input name="from" type="date" value="<?= escapeOutput($filters['from']) ?>"></label>
 <label>Through<input name="until" type="date" value="<?= escapeOutput($filters['until']) ?>"></label>
 <label>Search<input name="q" value="<?= escapeOutput($filters['q']) ?>" placeholder="Customer, ID, SKU, product"></label>
-<button class="management-filter-submit">Apply filters</button><a href="<?= salesLink(array_fill_keys(['year','month','from','until','category','status','q'],'')) ?>">Clear</a>
+<button class="management-filter-submit">Apply filters</button><a href="<?= salesLink(array_fill_keys(['year','month','from','until','category','status','channel','q'],'')) ?>">Clear</a>
 </form>
 <?php endif ?>
 <section class="dashboard-intro">
@@ -181,7 +181,7 @@ $records=$print?$report['records']:array_slice($report['records'],($page-1)*25,2
 <tbody>
 <?php foreach ($records as $record): $sale=$record['sale']; ?>
 <tr>
-<td><a href="<?= salesLink(['id'=>$sale['id']]) ?>">#<?= (int)$sale['id'] ?> · <?= escapeOutput($sale['sale_number']) ?></a><br><?= $record['stamp'] ?><br><small><?= SALES_SOURCES[$source] ?></small></td>
+<td><a href="<?= salesLink(['id'=>$sale['id']]) ?>">#<?= (int)$sale['id'] ?> · <?= escapeOutput($sale['sale_number']) ?></a><br><?= $record['stamp'] ?><br><small><?= SALES_SOURCES[$source] ?> · <?= escapeOutput(salesChannel($sale)) ?></small></td>
 <td><?= escapeOutput($record['customer']) ?></td>
 <td><?php foreach ($record['lines'] as $item): ?><div><?= escapeOutput($item['name'].' '.$item['option']) ?> · <?= $item['qty'] ?> × <?= salesMoney($item['unit']) ?></div><?php endforeach ?></td>
 <td><?= salesMoney($record['ledger']['total']) ?><br><small><?= $source==='customer'?'Revenue':'Value' ?> <?= salesMoney($record['selected']) ?></small></td>

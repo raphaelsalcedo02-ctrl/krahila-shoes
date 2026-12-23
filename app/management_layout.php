@@ -29,9 +29,12 @@ function renderManagementHeader(string $pageTitle, string $activePage): void
                 <span class="management-brand-caption">Management Portal</span>
             </a>
 
-            <div class="management-nav-label">Workspace</div>
+            <?php $section=null; ?>
             <nav class="management-nav">
-                <?php foreach (getManagementNavigationItems($role) as $item): ?>
+                <?php foreach (getManagementNavigationItems($role) as $item):
+                    if ($section!==$item['section']): $section=$item['section']; ?>
+                    <div class="management-nav-label"><?= escapeOutput($section) ?></div>
+                    <?php endif ?>
                     <?php if ($item['href'] !== null): ?>
                         <a
                             class="management-nav-item<?= $item['page'] === $activePage ? ' is-active' : '' ?>"
