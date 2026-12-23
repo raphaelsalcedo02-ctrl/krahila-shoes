@@ -60,15 +60,22 @@ $profileWarning = $profileLoad['ok']
 <main class="account-main">
     <section class="section account-content">
         <span class="section-kicker">KRAHILA / ACCOUNT</span>
-        <h1>Welcome<?= $profile['full_name'] !== ''
-            ? ', ' . escapeOutput($profile['full_name'])
-            : '' ?></h1>
-        <p class="account-email"><?= escapeOutput($user['email'] ?? '') ?></p>
+        <div class="account-profile-heading">
+            <?php if (!empty($profile['avatar_url'])): ?>
+                <img class="profile-avatar-image" src="avatar.php" alt="Your profile picture">
+            <?php else: ?>
+                <div class="profile-avatar-fallback" aria-label="Default profile avatar">
+                    <?= escapeOutput(strtoupper(substr(trim($profile['full_name'] ?: ($user['email'] ?? 'K')), 0, 1))) ?>
+                </div>
+            <?php endif; ?>
+            <div><h1>Welcome<?= $profile['full_name'] !== ''
+                ? ', ' . escapeOutput($profile['full_name'])
+                : '' ?></h1><p class="account-email"><?= escapeOutput($user['email'] ?? '') ?></p></div>
+        </div>
         <aside class="account-notice" role="note">
             Your email is from your authenticated sign-in. Profile details load
             from your saved account when available; unavailable saves fall back
-            to this session. Delivery addresses are currently stored only in
-            this browser session. Order history and delivery services are not connected.
+            to this session. Review your delivery addresses and order history below.
         </aside>
         <?php if ($profileWarning !== ''): ?>
             <p class="account-message account-message-error" role="alert">

@@ -699,3 +699,15 @@ a.management-nav-item:focus-visible {
         padding: 18px;
     }
 }
+
+.trends { margin-block: 1.5rem; padding: clamp(1rem,3vw,2rem); min-width: 0; }
+.trends form { display:flex; gap:.6rem; flex-wrap:wrap; }
+.trends :is(select,button) { font:inherit; max-width:100%; padding:.65rem; border:1px solid #bebeb8; border-radius:.4rem; }
+.trends button { background:#242722; color:white; cursor:pointer; }
+.trends h3 { margin:1.4rem 0 .75rem; }
+.trend-row { display:grid; align-items:center; grid-template-columns:5rem 1fr 9rem 13rem; gap:.6rem; padding:.55rem 0; border-bottom:1px solid #ddd; }
+.trend-row progress { width:100%; accent-color:#226354; }
+@media(max-width:850px){.trend-row{grid-template-columns: 1fr 2fr; font-size:.85rem;}}
+.trends form label { display:grid; gap:6px; max-width:100%; min-width:0; }
+.trends form select { min-width:0; }
+.trends form input { padding:10px; border:1px solid #bbb; border-radius:6px; min-width:0; max-width:100%; }

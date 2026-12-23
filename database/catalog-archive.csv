@@ -1,0 +1,45 @@
+sku,name,category,source
+KRA-DEMO-009,Miro Highline,Sneakers,local
+KRA-DEMO-010,Tala Canvas Classic,Sneakers,local
+KRA-DEMO-011,Canyon Patch Sneaker,Sneakers,local
+KRA-DEMO-012,Aster Minimal Court,Sneakers,local
+KRA-DEMO-013,Quay Mixed-Material Low,Sneakers,local
+KRA-DEMO-014,Luzon Weekend Sneaker,Sneakers,local
+KRA-DEMO-015,Onyx Flex Lace,Sneakers,local
+KRA-DEMO-016,Pebble Day Sneaker,Sneakers,local
+KRA-DEMO-017,Orbit Panel Sneaker,Sneakers,local
+KRA-DEMO-018,Sierra Trail Low,Sneakers,local
+KRA-DEMO-019,Ramon Heritage Cup,Sneakers,local
+KRA-DEMO-020,Noirline Skate Low,Sneakers,local
+KRA-DEMO-029,Seaside Deck Shoe,Casual Shoes,local
+KRA-DEMO-030,Makati Weekend Mule,Casual Shoes,local
+KRA-DEMO-031,Nami Flexible Boat Shoe,Casual Shoes,local
+KRA-DEMO-032,Avenue Cork Slip,Casual Shoes,local
+KRA-DEMO-033,Softstep Buckle Mule,Casual Shoes,local
+KRA-DEMO-034,Mabini Woven Slip,Casual Shoes,local
+KRA-DEMO-035,Orchid Ease Casual,Casual Shoes,local
+KRA-DEMO-044,Aldo Court Derby,Formal Shoes,local
+KRA-DEMO-045,Harper Wholecut,Formal Shoes,local
+KRA-DEMO-046,Solstice Tassel Loafer,Formal Shoes,local
+KRA-DEMO-047,Emerald Gala Patent,Formal Shoes,local
+KRA-DEMO-056,Altitude Hike Pro,Sports Shoes,local
+KRA-DEMO-057,Court Ace Serve,Sports Shoes,local
+KRA-DEMO-058,Vector Interval 2,Sports Shoes,local
+KRA-DEMO-059,Pulse Step Walking,Sports Shoes,local
+KRA-DEMO-060,Storm Run Shield,Sports Shoes,local
+KRA-DEMO-061,Champion Indoor,Sports Shoes,local
+KRA-DEMO-062,Kinestep Balance,Sports Shoes,local
+KRA-DEMO-071,Island Walker,Sandals,local
+KRA-DEMO-072,Glide Buckle Sandal,Sandals,local
+KRA-DEMO-073,Sundown Fisherman,Sandals,local
+KRA-DEMO-074,Luna Arch Slide,Sandals,local
+KRA-DEMO-075,Dapitan City Sandal,Sandals,local
+KRA-DEMO-076,Sable Point Stiletto,Heels,supabase
+KRA-DEMO-077,Noir Block Mary Jane,Heels,supabase
+KRA-DEMO-078,Cedar Suede Ankle Boot,Boots,supabase
+KRA-DEMO-079,Forge Lace-Up Combat Boot,Boots,supabase
+KRA-DEMO-080,Studio Pace Trainer,Athletic,supabase
+KRA-DEMO-081,Harbor Black Classic Loafer,Loafers,supabase
+KRA-DEMO-082,Alder Brown Penny Loafer,Loafers,supabase
+KRA-DEMO-083,Citrine Flat Slide Mule,Mules,supabase
+KRA-DEMO-084,Sienna Heeled Mule,Mules,supabase

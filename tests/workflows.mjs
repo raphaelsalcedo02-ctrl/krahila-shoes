@@ -1,0 +1,143 @@
+// Isolated loopback integration tests. No requests to live Supabase.
+import http from 'node:http';
+import { spawn } from 'node:child_process';
+import { readFileSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { randomUUID } from 'node:crypto';
+const id = randomUUID();
+const sessions = new Map(), objects = new Map();
+const profile = {id,full_name:'Fixture Customer',phone:null,avatar_url:null};
+const api = http.createServer(async (req,res)=>{
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    const data = Buffer.concat(chunks);
+    const path = req.url.split('?')[0];
+    const send = value => res.end(JSON.stringify(value));
+    if (path === '/auth/v1/signup') return send({user:{id}});
+    if (path === '/auth/v1/token') {
+        const role = JSON.parse(data).email.split('@')[0];
+        const token = randomUUID();
+        sessions.set(token,role);
+        return send({access_token:token,expires_in:3600,user:{id,email:role+'@example.test'}});
+    }
+    const token = req.headers.authorization?.slice(7);
+    const role = sessions.get(token);
+    if (!role) {res.statusCode=401; return send({});}
+    if (path === '/auth/v1/logout') {sessions.delete(token);return send({});}
+    if (path === '/rest/v1/profiles') {
+        if (req.method==='PATCH') Object.assign(profile,JSON.parse(data));
+        return send([{...profile,role}]);
+    }
+    if (path.startsWith('/storage/v1/object/')) {
+        const file = path.split('/').pop();
+        if (req.method==='POST') objects.set(file,data);
+        if (req.method==='DELETE') objects.delete(file);
+        if (req.method==='GET') return res.end(objects.get(file));
+        return send({});
+    }
+    res.setHeader('Content-Range','*/0');
+    return send([]);
+});
+const listen = async server => {
+    server.listen(0,'127.0.0.1');
+    await once(server,'listening');
+    return 'http://127.0.0.1:'+server.address().port;
+};
+const backend = await listen(api);
+const port = http.createServer();
+const base = await listen(port);
+await new Promise(resolve=>port.close(resolve));
+const dir=mkdtempSync(join(tmpdir(),'krahila-qa-'));
+const php = spawn(process.env.PHP_BINARY || 'C:/xampp/php/php.exe',
+    ['-d','session.save_path='+dir,'-S',base.slice(7),'api/index.php'],
+    {windowsHide:true,env:{...process.env,SUPABASE_URL:backend,SUPABASE_PUBLISHABLE_KEY:'fixture',
+    KRAHILA_SESSION_STORE:'files',VERCEL:'0',KRAHILA_DEMO:'1',KRAHILA_DEMO_DIR:dir,KRAHILA_CATALOG_SIZE:'40'}});
+let cookie='',csrf='';
+let errors=0;
+php.stderr.on('data',chunk=>{if (/Fatal error|Warning:|Deprecated:/.test(chunk.toString())) errors++;});
+async function page(path,status=200,fields=null) {
+    const body = fields instanceof FormData ? fields : fields ? new URLSearchParams({csrf_token:csrf,...fields}) : null;
+    const res=await fetch(base+'/'+path,{method:body?'POST':'GET',body,headers:{cookie},redirect:'manual',signal:AbortSignal.timeout(6000)});
+    assert.equal(res.status,status,path);
+    for (const value of res.headers.getSetCookie()) cookie=value.split(';')[0];
+    if (path==='avatar.php' && status===200) return Buffer.from(await res.arrayBuffer());
+    const html=await res.text();
+    assert.doesNotMatch(html,/Fatal error|Warning:|Deprecated:/,path);
+    csrf=html.match(/name="csrf_token"\s+value="([^"]+)"/)?.[1] || csrf;
+    return html;
+}
+try {
+    await Promise.race([once(php.stderr,'data'),new Promise((_,reject)=>setTimeout(()=>reject(Error('startup')),5000).unref())]);
+    assert.equal(php.exitCode,null);
+    await page('register.php');
+    assert.match(await page('register.php',200,{full_name:'Test',email:'customer@example.test',password:randomUUID()}),/Registration successful/);
+    for (const role of ['customer','admin','manager','sales','inventory']) {
+        cookie='';csrf='';
+        await page('login.php');
+        await page('login.php',302,{email:role+'@example.test',password:randomUUID()});
+        await page('index.php');
+        const staff=['admin','manager'];
+        const rules={'index.php':staff,'index.php?period=2026&source=paid':staff,'staff.php':['admin'],'products.php':[...staff,'inventory'],
+            'categories.php':[...staff,'inventory'],
+            'reports.php':staff,'export.php':staff,'operations.php?module=sales':[...staff,'sales'],
+            'operations.php?module=inventory':[...staff,'inventory'],'operations.php?module=customers':[...staff,'sales']};
+        for (const [path,roles] of Object.entries(rules)) {
+            const html=await page('management/'+path,roles.includes(role)?200:403);
+            if (path==='index.php' && staff.includes(role)) assert.equal(html.match(/<progress /g)?.length,3);
+            if (path.includes('period=') && staff.includes(role)) assert.equal(html.match(/<progress /g)?.length,12);
+        }
+        const sim='management/simulation.php';
+        await page(sim,role==='customer'?403:200);
+        if (role==='sales' || role==='inventory') {
+            const action=role==='sales'?'Sell':'Receive';
+            const fields={request:randomUUID().replaceAll('-',''),action,id:'5001',quantity:'1'};
+            await page(sim,403,{...fields,action:role==='sales'?'Receive':'Sell'});
+            await page(sim,303,fields);
+            const html=await page(sim);
+            if(role==='sales') {
+                assert.match(html,/Simulated paid/);
+                await page(sim,303,{action:'Returned',request:fields.request,id:'2'});
+            }
+        }
+        if (role==='customer') {
+            for (const route of ['account.php','addresses.php','wishlist.php','cart.php','catalog.php','product.php?id=demo-001']) await page(route);
+            await page('cart.php',303,{action:'add',product_id:'demo-001',color:'Ivory',size:'38',quantity:'1'});
+            const review=await page('checkout.php',200,{zone:'bacolod',method:'standard',city:'Bacolod',street:'Sample street'});
+            const request=review.match(/name="request" value="([a-f0-9]+)"/)?.[1];
+            assert.ok(request,'Expected review nonce');
+            await page('checkout.php',303,{action:'pay',request});
+            assert.match(await page('orders.php'),/Simulated payment received/);
+            await page('orders.php',303,{order:'1'});
+            assert.match(await page('orders.php'),/Simulated refund/);
+            await page('profile.php');
+            await page('checkout.php');
+            const form=new FormData();
+            form.set('csrf_token',csrf);form.set('full_name','Fixture');form.set('phone','');
+            const photo=readFileSync('public/assets/images/product-photos/sneakers/demo-002-metro-court-low.jpg');
+            form.set('avatar',new Blob([photo],{type:'image/jpeg'}),'test.jpg');
+            assert.match(await page('profile.php',200,form),/src="avatar.php"/);
+            assert.deepEqual(await page('avatar.php'),photo);
+            const next=readFileSync('public/assets/images/product-photos/sneakers/demo-003-harbor-canvas-5.jpg');
+            form.set('avatar',new Blob([next],{type:'image/jpeg'}),'replacement.jpg');
+            await page('profile.php',200,form);
+            assert.match(await page('account.php'),/src="avatar.php"/);
+            assert.deepEqual(await page('avatar.php'),next);
+            assert.equal(objects.size,1);
+            await page('profile.php',200,{full_name:'Fixture',phone:'',remove_avatar:'1'});
+            assert.equal(objects.size,0);
+            await page('avatar.php',404);
+        } else await page('profile.php',403);
+        await page('logout.php',302,{});
+        await page('checkout.php',302);
+        await page('avatar.php',302);
+        console.log(role+' passed');
+    }
+    assert.equal(errors,0);
+} finally {
+    php.kill();
+    api.closeAllConnections();
+    api.close();
+}

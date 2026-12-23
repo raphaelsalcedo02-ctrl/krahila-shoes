@@ -1,4 +1,6 @@
 <?php
+if (PHP_SAPI !== 'cli') exit;
+putenv('KRAHILA_CATALOG_SIZE=75');
 
 require_once __DIR__ . '/../../app/demo_catalog.php';
 

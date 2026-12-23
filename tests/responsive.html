@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>KRAHILA responsive checks</title>
+<h1>KRAHILA responsive checks</h1><pre id="results"></pre><iframe title="Page being tested" style="border:0"></iframe>
+<script>
+const frame = document.querySelector('iframe');
+const results = document.getElementById('results');
+(async () => {
+  let failures=0,total=0;
+  for (const width of [320,390,768,1440]) {
+    for (const page of ['index.php','catalog.php','product.php?id=demo-021','cart.php','login.php','register.php']) {
+      frame.width=width;frame.height=844;
+      await new Promise(resolve=>{frame.onload=resolve;frame.src='/'+page;});
+      const doc=frame.contentDocument;
+      await doc.fonts.ready;
+      const overflow=doc.documentElement.scrollWidth-doc.documentElement.clientWidth;
+      const broken=[...doc.images].filter(img=>img.complete&&!img.naturalWidth).length;
+      const failed=overflow>1||broken||!doc.querySelector('meta[name=viewport]')||/Fatal error|Warning:/.test(doc.body.innerText);
+      if(failed) {
+        failures++;
+        results.textContent += [...doc.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>doc.documentElement.clientWidth+1).slice(0,4).map(el=>el.className||el.tagName).join(',')+' ';
+        results.textContent+=width+' '+page+' overflow '+overflow+' broken '+broken+'\n';
+      }
+      total++;
+    }
+  }
+  results.textContent+='Finished '+total+' layouts with '+failures+' failures';
+})();
+</script></html>

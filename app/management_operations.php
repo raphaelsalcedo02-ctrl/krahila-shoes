@@ -154,7 +154,8 @@ function loadManagementOperationsRows(
         $response = supabaseRequest(
             'GET',
             $table . '?select=' . rawurlencode($select)
-                . '&limit=100',
+                . ($table === 'sales' ? '&order=id.desc' : '')
+                . '&limit=1000',
             null,
             $accessToken,
             15

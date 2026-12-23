@@ -109,9 +109,8 @@ $flashMessage = consumeShoppingFlashMessage();
         <span class="section-kicker">KRAHILA / CART</span>
         <h1>Your Shopping Cart</h1>
         <aside class="demo-data-notice" role="note">
-            <strong>Cart preview — no purchase will be made.</strong>
-            Product information is provided for display purposes. Prices and
-            availability have not yet been verified.
+            <strong>Demonstration cart</strong>
+            Checkout checks prices and available stock. No payment or shipment is made.
         </aside>
 
         <?php if ($actionError !== ''): ?>
@@ -223,14 +222,14 @@ $flashMessage = consumeShoppingFlashMessage();
                         <strong>₱<?= number_format($cartTotal, 2) ?></strong>
                     </div>
                     <p class="cart-summary-note">
-                        Shipping, payment, and live inventory are not connected.
+                        Delivery and any discounts are shown at checkout.
                     </p>
                     <div class="cart-summary-total">
                         <span>Reference total</span>
                         <strong>₱<?= number_format($cartTotal, 2) ?></strong>
                     </div>
                     <a class="btn btn-primary checkout-button" href="checkout.php">
-                        Continue to checkout preparation
+                        Continue to checkout
                     </a>
                     <a class="continue-shopping" href="catalog.php">Continue shopping</a>
                 </aside>

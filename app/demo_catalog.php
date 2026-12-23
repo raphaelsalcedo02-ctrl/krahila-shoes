@@ -140,6 +140,7 @@ function getDemoCatalogProducts(): array
         return $products;
     }
 
+    $photoMap = require __DIR__ . '/generated_catalog_images.php';
     $categoryNames = [
         'sneakers' => 'Sneakers',
         'casual-shoes' => 'Casual Shoes',
@@ -168,10 +169,31 @@ function getDemoCatalogProducts(): array
             $sku = 'KRA-DEMO-' . str_pad((string) $productNumber, 3, '0', STR_PAD_LEFT);
             $variants = [];
             $displayImage = match ($productId) {
-                'demo-001' => 'assets/images/ivory-leather-sneakers.jpg',
-                'demo-035' => 'assets/images/casual-slip-ons.jpg',
+                'demo-001' => 'assets/images/product-photos/demo-001-streetpro-sneaker.jpg',
+                'demo-021' => 'assets/images/product-photos/casual-shoes/demo-021-navy.jpg',
+                'demo-036' => 'assets/images/product-photos/demo-036-elite-formal.jpg',
+                'demo-048' => 'assets/images/product-photos/demo-048-runflex-running.jpg',
+                'demo-049' => 'assets/images/product-photos/demo-049-sportmax-training.jpg',
+                'demo-063' => 'assets/images/product-photos/demo-063-comfort-sandal.jpg',
                 default => 'assets/images/products/' . $productId . '.png'
             };
+            $colorImages = [];
+            $generated = isset($photoMap[$productId]) && is_file(__DIR__.'/../public/'.$photoMap[$productId]);
+            if ($generated) {
+                $colorImages[$optionColors[0]] = $photoMap[$productId];
+            }
+            foreach ($optionColors as $option) {
+                $slug = strtolower(preg_replace('/[^a-z0-9]+/i', '-', $option));
+                $base = "assets/images/product-photos/$categoryId/$productId-$slug";
+                foreach (['jpg', 'png', 'webp'] as $extension) {
+                    if (is_file(__DIR__ . "/../public/$base.$extension")) {
+                        $colorImages[$option] = "$base.$extension";
+                        break;
+                    }
+                }
+            }
+            $colorImages[$optionColors[0]] ??= $displayImage;
+            $displayImage = $colorImages[$optionColors[0]];
             $cleanDescription = trim(preg_replace(
                 '/^(Fictional\s+)/i',
                 '',
@@ -201,6 +223,8 @@ function getDemoCatalogProducts(): array
                 'category_name' => $categoryNames[$categoryId],
                 'description' => $cleanDescription,
                 'price' => (float) $price,
+                'color_images' => $colorImages,
+                'generated_preview' => $generated || $productId === 'demo-021',
                 'image' => $displayImage,
                 'image_alt' => $name . ' product',
                 'sizes' => $sizes,
@@ -212,6 +236,10 @@ function getDemoCatalogProducts(): array
         }
     }
 
+    if (PHP_SAPI !== 'cli' || getenv('KRAHILA_CATALOG_SIZE') !== '75') {
+        require_once __DIR__ . '/catalog_target.php';
+        $products = targetCatalog($products);
+    }
     return $products;
 }
 

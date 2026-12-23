@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../../app/authorization.php';
 require_once __DIR__ . '/../../app/management_operations.php';
+require_once __DIR__ . '/../../app/customer_orders.php';
 
 $modules = getManagementOperationsModules();
 $moduleId = $_GET['module'] ?? 'inventory';
@@ -16,6 +17,11 @@ if (!is_string($moduleId) || !isset($modules[$moduleId])) {
 
 $module = $modules[$moduleId];
 requireManagementAccess($module['allowed_roles']);
+require_once __DIR__.'/../../app/presentation.php';
+if (presentationEnabled() && $_SERVER['REQUEST_METHOD']==='POST') {
+    http_response_code(403);
+    exit('Live operations are disabled in school mode. Use School simulation.');
+}
 
 require_once __DIR__ . '/../../app/management_layout.php';
 
@@ -92,6 +98,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             http_response_code((int) $result['status'] >= 400 ? (int) $result['status'] : 502);
             $actionError = 'Stock adjustment could not be confirmed.';
         }
+    } elseif ($moduleId === 'sales' && isset($_POST['cancel_number'])) {
+        requireManagementAccess(['admin', 'manager']);
+        if (cancelDemoReservation($accessToken, $_POST['cancel_number'])) {
+            header('Location: operations.php?module=sales', true, 303);
+            exit;
+        }
+        $actionError = 'Cancellation could not be confirmed. Refresh sales.';
     } elseif ($moduleId === 'sales') {
         $variantId = filter_var($_POST['variant_id'] ?? null, FILTER_VALIDATE_INT);
         $quantity = filter_var($_POST['quantity'] ?? null, FILTER_VALIDATE_INT);
@@ -376,6 +389,7 @@ renderManagementHeader($module['title'], $moduleId);
                             — size <?= escapeOutput((string) ($variant['size'] ?? '')) ?>
                             / <?= escapeOutput((string) ($variant['color'] ?? '')) ?>
                             (stock <?= escapeOutput((string) ($variant['stock_quantity'] ?? '0')) ?>)
+                            <?= ($variant['stock_quantity'] ?? 0) <= ($variant['reorder_level'] ?? 0) ? ' · Low stock' : '' ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -475,7 +489,11 @@ renderManagementHeader($module['title'], $moduleId);
                                     $display = '₱' . number_format((float) $display, 2);
                                 }
                                 ?>
-                                <td><?= escapeOutput($display) ?></td>
+                                <td><?= escapeOutput($display) ?>
+                                    <?php if ($moduleId === 'sales' && $field === 'sale_number'
+                                        && ($row['sale_status'] ?? '') === 'pending'
+                                        && canAccessManagementArea(['admin','manager'])) renderCancellationForm($display); ?>
+                                </td>
                             <?php endforeach; ?>
                         </tr>
                     <?php endforeach; ?>

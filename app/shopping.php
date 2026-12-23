@@ -2,6 +2,13 @@
 
 require_once __DIR__ . '/demo_catalog.php';
 
+require_once __DIR__.'/presentation.php';
+function demoQuantityAllowed(string $id,?string $color,?string $size,int $qty): bool {
+    if (!presentationEnabled()) return true;
+    $p=findDemoCatalogProduct($id);
+    return $p && (schoolStock(schoolDb())[$p['sku']][$color][$size] ?? 0)>=$qty;
+}
+
 function getDemoProductOptionValues(array $product, string $optionKey): array
 {
     $values = $product[$optionKey] ?? [];
@@ -83,6 +90,11 @@ function validateDemoProductOptions(
         }
     }
 
+    if (isset($product['sizes_by_color']) &&
+        !in_array($size, $product['sizes_by_color'][$color] ?? [], true)) {
+        $error = 'Select a size listed for this color.';
+        return false;
+    }
     return true;
 }
 
@@ -198,6 +210,9 @@ function addDemoCartItem(
         ];
     }
 
+    if (!demoQuantityAllowed($productId,$color,$size,$existingQuantity+$quantity)) {
+        return ['ok'=>false,'message'=>'Not enough demonstration stock for this selection.'];
+    }
     $cart[$lineKey] = [
         'product_id' => $productId,
         'size' => $size,
@@ -230,6 +245,10 @@ function updateDemoCartItem(string $lineKey, $rawQuantity): array
         return ['ok' => false, 'message' => 'That cart item was not found.'];
     }
 
+    $line=$cart[$lineKey];
+    if (!demoQuantityAllowed($line['product_id'],$line['color'],$line['size'],$quantity)) {
+        return ['ok'=>false,'message'=>'Quantity exceeds available demonstration stock.'];
+    }
     $cart[$lineKey]['quantity'] = $quantity;
     $_SESSION['demo_cart'] = $cart;
 
@@ -265,6 +284,7 @@ function getDemoCartItems(): array
             continue;
         }
 
+        $product['image'] = $product['color_images'][$line['color']] ?? $product['image'];
         $items[] = [
             'line_key' => $lineKey,
             'product' => $product,

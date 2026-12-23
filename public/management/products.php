@@ -4,6 +4,8 @@ require_once __DIR__ . '/../../app/authorization.php';
 requireManagementAccess(['admin', 'manager', 'inventory']);
 
 require_once __DIR__ . '/../../app/management_layout.php';
+require_once __DIR__ . '/../../app/demo_catalog.php';
+$mappedSkus = array_column(getDemoCatalogProducts(), 'sku');
 require_once __DIR__ . '/../../app/supabase_client.php';
 
 $user = getCurrentUser();
@@ -20,7 +22,7 @@ if (!is_string($accessToken) || $accessToken === '') {
         $productResponse = supabaseRequest(
             'GET',
             'products?select=id,category_id,sku,name,brand,price,is_active'
-                . '&order=name.asc&limit=1000',
+                . '&sku=in.(' . implode(',', $mappedSkus) . ')&order=name.asc&limit=1000',
             null,
             $accessToken,
             15

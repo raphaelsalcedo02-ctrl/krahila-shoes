@@ -4,7 +4,7 @@ require_once __DIR__ . '/../app/session.php';
 require_once __DIR__ . '/../app/security.php';
 require_once __DIR__ . '/../app/shopping.php';
 require_once __DIR__ . '/../app/customer_account.php';
-require_once __DIR__ . '/../app/customer_orders.php';
+require_once __DIR__ . '/../app/checkout_variants.php';
 require_once __DIR__ . '/../app/auth.php';
 
 if (!isLoggedIn()) {
@@ -31,6 +31,12 @@ if (fetchSupabaseProfileRole($userId, $accessToken) !== 'customer') {
     exit('Checkout is available to customer accounts only.');
 }
 
+require_once __DIR__.'/../app/presentation.php';
+if (presentationEnabled()) {
+    $history=false;
+    require __DIR__.'/../app/presentation_customer.php';
+    exit;
+}
 $addressLoad = loadCustomerAddressesFromSupabase($userId, $accessToken);
 $shippingLoad = loadActiveShippingMethodsFromSupabase($accessToken);
 $addresses = $addressLoad['ok'] ? $addressLoad['addresses'] : [];
@@ -41,7 +47,6 @@ $selectedAddressId = '';
 $selectedShippingMethodId = '';
 $errorMessage = '';
 $responseStatus = 200;
-$orderRpcEnabled = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $csrfToken = $_POST['csrf_token'] ?? null;
@@ -74,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $selectedShippingMethodId = $rawShippingMethodId;
             }
 
-            if ($action !== 'validate') {
+            if ($action !== 'reserve') {
                 $responseStatus = 400;
                 $errorMessage = 'The checkout request is invalid. No order was placed.';
             } elseif (!$addressLoad['ok']) {
@@ -101,15 +106,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $responseStatus = 400;
                 $errorMessage = 'Your cart is empty. No order was placed.';
             } else {
-                $verifiedItems = buildVerifiedRpcCartItems($cartItems);
+                $verifiedItems = verifyCheckoutItems($cartItems, $accessToken);
 
                 if (!$verifiedItems['ok']) {
                     $responseStatus = 400;
                     $errorMessage = $verifiedItems['message']
                         . ' No order was created and your cart was kept.';
-                } elseif (!$orderRpcEnabled) {
-                    $responseStatus = 503;
-                    $errorMessage = 'The secure database order service is not yet deployed. No order was created and your cart was kept.';
                 } else {
                     $idempotencyKey = $_SESSION['checkout_idempotency_key'] ?? null;
 
@@ -134,7 +136,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     if (!$rpcResult['ok']) {
                         $responseStatus = (int) $rpcResult['status'];
-                        $errorMessage = $rpcResult['message'];
+                        $errorMessage = 'Reservation could not be confirmed. Check your order history and delivery area before retrying.';
                     } else {
                         clearVerifiedCartAfterConfirmedOrder();
                         unset($_SESSION['checkout_submission_nonce']);
@@ -209,10 +211,9 @@ $canValidateSelections = $cartItems !== []
         <span class="section-kicker">KRAHILA / CHECKOUT</span>
         <h1>Checkout preparation</h1>
         <aside class="demo-data-notice" role="note">
-            <strong>Order service status.</strong>
-            The secure database order RPC is deployed, but this fictional
-            catalog cart is not connected to verified live variants. No order
-            or payment is created from these display items.
+            <strong>Demonstration checkout</strong>
+            Orders reserve demonstration stock in Supabase. No money is collected and nothing is shipped.
+            Delivery is limited to Negros Occidental. Add ₱35 outside Bacolod City to the selected method.
         </aside>
 
         <?php if ($errorMessage !== ''): ?>
@@ -280,7 +281,7 @@ $canValidateSelections = $cartItems !== []
                             name="submission_nonce"
                             value="<?= escapeOutput($_SESSION['checkout_submission_nonce']) ?>"
                         >
-                        <input type="hidden" name="action" value="validate">
+                        <input type="hidden" name="action" value="reserve">
                         <label class="account-form-field" for="checkout-address">
                             Delivery address
                             <select
@@ -345,7 +346,7 @@ $canValidateSelections = $cartItems !== []
 
                         <div class="account-form-actions">
                             <button class="btn btn-primary" type="submit">
-                                Validate selections — no order will be placed
+                                Place demonstration order
                             </button>
                             <a class="btn btn-secondary" href="cart.php">Return to cart</a>
                         </div>

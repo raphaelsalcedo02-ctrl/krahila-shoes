@@ -1,0 +1,16 @@
+{
+  "framework": null,
+  "buildCommand": "node scripts/static.mjs",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.9.0",
+      "excludeFiles": "{tests/**,database/seed/**,database/schema-export/**,database/migrations/**,supabase/**,**/*.sql,**/*.md,.env*,.git/**,dist/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/api/index.php" },
+    { "source": "/:page([a-z]+).php", "destination": "/api/index.php" },
+    { "source": "/management/:page([a-z]+).php", "destination": "/api/index.php" }
+  ]
+}

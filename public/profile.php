@@ -21,6 +21,7 @@ $profileLoad = is_string($accessToken)
     ? loadCustomerProfileFromSupabase($accountId, $accessToken)
     : ['ok' => false];
 
+$avatars = $profileLoad['avatars'] ?? false;
 if ($profileLoad['ok']) {
     clearCustomerAccountProfile($accountId);
     $profile = $profileLoad['profile'];
@@ -64,12 +65,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'phone' => $phone
                 ];
             } else {
-                $saveResult = is_string($accessToken)
+                $avatarUrl = is_string($profile['avatar_url'] ?? null)
+                    ? $profile['avatar_url']
+                    : '';
+                $oldAvatar = $avatarUrl;
+                $avatarError = '';
+                $remove = ($_POST['remove_avatar'] ?? '') === '1';
+                $upload = ($_FILES['avatar']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
+                if (($remove || $upload) && !$avatars) {
+                    $avatarError = 'Profile photos are unavailable.';
+                } elseif ($remove && $upload) {
+                    $avatarError = 'Choose either a replacement or removal.';
+                } elseif ($remove) {
+                    $avatarUrl = '';
+                } elseif ($upload) {
+                    $avatarUpload = is_string($accessToken)
+                        ? uploadCustomerAvatarToSupabase($accountId, $accessToken, $_FILES['avatar'])
+                        : ['ok' => false, 'message' => 'Sign in again before uploading a profile photo.'];
+                    if ($avatarUpload['ok']) {
+                        $avatarUrl = $avatarUpload['url'];
+                    } else {
+                        $avatarError = $avatarUpload['message'];
+                    }
+                }
+                $saveResult = $avatarError === '' && is_string($accessToken)
                     ? updateCustomerProfileInSupabase(
                         $accountId,
                         $accessToken,
                         $fullName,
-                        $phone
+                        $phone,
+                        $avatarUrl,
+                        $avatars
                     )
                     : ['ok' => false];
 
@@ -78,11 +104,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $profile = $saveResult['profile'];
                     $warning = '';
                     $success = 'Your profile was updated.';
-                } elseif ($saveResult['safe_fallback'] ?? false) {
-                    saveCustomerAccountProfile($accountId, $fullName, $phone);
+                } elseif ($avatarError !== '') {
+                    $error = $avatarError;
+                    $profile = ['full_name' => $fullName, 'phone' => $phone, 'avatar_url' => $avatarUrl];
+                } elseif (($saveResult['safe_fallback'] ?? false) && $oldAvatar === $avatarUrl) {
+                    saveCustomerAccountProfile($accountId, $fullName, $phone, $avatarUrl);
                     $profile = [
                         'full_name' => $fullName,
-                        'phone' => $phone
+                        'phone' => $phone,
+                        'avatar_url' => $avatarUrl
                     ];
                     $warning = 'Supabase did not save your profile. These changes are stored only in this browser session and may not be available after you sign out or the session ends.';
                 } else {
@@ -93,7 +123,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if (
                         $refresh['ok'] &&
                         $refresh['profile']['full_name'] === $fullName &&
-                        $refresh['profile']['phone'] === $phone
+                        $refresh['profile']['phone'] === $phone &&
+                        ($refresh['profile']['avatar_url'] ?? '') === $avatarUrl
                     ) {
                         clearCustomerAccountProfile($accountId);
                         $profile = $refresh['profile'];
@@ -103,10 +134,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $status = 502;
                         $profile = [
                             'full_name' => $fullName,
-                            'phone' => $phone
+                            'phone' => $phone,
+                            'avatar_url' => $avatarUrl
                         ];
                         $warning = 'Supabase could not confirm whether your changes were saved. No session-only copy was created; refresh your profile before retrying.';
                     }
+                }
+                if ($success !== '' && $oldAvatar !== '' && $oldAvatar !== $avatarUrl
+                    && ($profile['avatar_url'] ?? '') === $avatarUrl
+                    && !deleteCustomerAvatarFromSupabase($accountId, $accessToken, $oldAvatar)) {
+                    $warning = 'Your profile was saved, but the previous private photo could not be removed.';
                 }
             }
         }
@@ -168,8 +205,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </p>
         <?php endif; ?>
 
-        <form class="account-form" method="POST" action="profile.php">
+        <form class="account-form" method="POST" action="profile.php" enctype="multipart/form-data">
             <input type="hidden" name="csrf_token" value="<?= escapeOutput(generateCsrfToken()) ?>">
+            <div class="profile-avatar-panel">
+                <?php if (!empty($profile['avatar_url'])): ?>
+                    <img class="profile-avatar-image" src="avatar.php" alt="Your profile picture">
+                <?php else: ?>
+                    <div class="profile-avatar-fallback" aria-label="Default profile avatar">
+                        <?= escapeOutput(strtoupper(substr(trim($profile['full_name'] ?: ($user['email'] ?? 'K')), 0, 1))) ?>
+                    </div>
+                <?php endif; ?>
+                <div class="profile-avatar-copy">
+                    <strong>Profile picture <span class="section-kicker" style="display:inline;margin-left:6px">Optional</span></strong>
+                    <?php if ($avatars): ?>
+                    <p>Choose a private JPG, PNG or WebP up to 2 MB and 4096 pixels per side.</p>
+                    <input class="avatar-upload-input" type="file" name="avatar" accept="image/jpeg,image/png,image/webp">
+                    <?php if (!empty($profile['avatar_url'])): ?>
+                        <label class="avatar-remove-row"><input type="checkbox" name="remove_avatar" value="1"> Remove my current profile picture</label>
+                    <?php endif; ?>
+                    <?php else: ?>
+                    <p>Photo uploads are currently unavailable.</p>
+                    <?php endif; ?>
+                    <small class="avatar-help">Without a photo, KRAHILA displays your initial.</small>
+                </div>
+            </div>
             <label class="account-form-field" for="profile-full-name">
                 Full name
                 <input

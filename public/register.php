@@ -1,3 +1,4 @@
+
 <?php
 
 require_once __DIR__ . '/../app/session.php';
@@ -28,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (
                     $result['status'] >= 200 &&
                     $result['status'] < 300 &&
-                    !empty($result['data']['id'])
+                    (!empty($result['data']['id']) || !empty($result['data']['user']['id']))
                 ) {
                     $success = 'Registration successful! Please check your email if confirmation is required.';
                 } else {

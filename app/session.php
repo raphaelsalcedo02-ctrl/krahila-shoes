@@ -1,12 +1,17 @@
 <?php
 
 if (session_status() === PHP_SESSION_NONE) {
+    if (PHP_SAPI !== 'cli' && !headers_sent()) {
+        header('X-Content-Type-Options: nosniff');
+        header('X-Frame-Options: SAMEORIGIN');
+        header('Referrer-Policy: strict-origin-when-cross-origin');
+    }
     $sessionStore = strtolower(trim((string) (getenv('KRAHILA_SESSION_STORE') ?: 'files')));
 
     if ($sessionStore === 'supabase') {
         require_once __DIR__ . '/supabase_session_handler.php';
 
-        $supabaseConfig = require __DIR__ . '/../config/supabase.php';
+        $supabaseConfig = require __DIR__ . '/../config/database.php';
         $supabaseUrl = getenv('SUPABASE_URL')
             ?: (string) ($supabaseConfig['url'] ?? '');
         $sessionStoreToken = (string) (getenv('SUPABASE_SESSION_STORE_TOKEN') ?: '');

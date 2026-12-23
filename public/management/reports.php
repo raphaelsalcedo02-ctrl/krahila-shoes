@@ -29,15 +29,15 @@ foreach ($reportRows as [$label, $table]) {
         try {
             $response = supabaseRequest(
                 'GET',
-                $table . '?select=id&limit=1000',
+                $table . '?select=id&limit=1',
                 null,
                 $accessToken,
-                15
+                15, true
             );
             $status = (int) ($response['status'] ?? 0);
             $rows = $response['data'] ?? null;
             if ($status >= 200 && $status < 300 && is_array($rows)) {
-                $count = count($rows);
+                $count = $response['count'];
             }
         } catch (RuntimeException $exception) {
             $count = null;
@@ -55,7 +55,7 @@ renderManagementHeader('Reports', 'reports');
 
 <section class="data-notice" aria-label="Report status">
     <span class="data-notice-mark" aria-hidden="true">i</span>
-    <p><strong>Unavailable is different from zero.</strong> Reports count up to 1,000 returned rows and do not calculate dates, totals, or profits.</p>
+    <p><strong>Unavailable is different from zero.</strong> Counts include all records visible to your role. See the dashboard for sales trends.</p>
 </section>
 
 <div class="management-table-wrap">

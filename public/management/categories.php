@@ -4,6 +4,8 @@ require_once __DIR__ . '/../../app/authorization.php';
 requireManagementAccess(['admin', 'manager', 'inventory']);
 
 require_once __DIR__ . '/../../app/management_layout.php';
+require_once __DIR__ . '/../../app/demo_catalog.php';
+$mappedCategories = array_column(getDemoCatalogCategories(), 'name');
 require_once __DIR__ . '/../../app/supabase_client.php';
 
 $user = getCurrentUser();
@@ -29,7 +31,7 @@ if (is_string($accessToken) && $accessToken !== '') {
                     is_array($row) &&
                     isset($row['id'], $row['name']) &&
                     is_scalar($row['id']) &&
-                    is_string($row['name'])
+                    is_string($row['name']) && in_array($row['name'], $mappedCategories, true)
                 ) {
                     $categories[] = $row;
                 }

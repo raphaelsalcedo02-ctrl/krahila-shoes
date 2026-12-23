@@ -9,3 +9,9 @@ desktop.ini
 .env
 .env.*
 *.log
+
+.vercel/
+dist/
+
+/var/
+/config/supabase.local.php

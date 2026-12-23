@@ -1,0 +1,15 @@
+tests/
+database/seed/
+database/migrations/
+database/schema-export/
+database/*.sql
+supabase/
+*.md
+.env*
+.git/
+dist/
+PHOTO-REVIEW.html
+database/inventory-review.csv
+
+var/
+config/supabase.local.php

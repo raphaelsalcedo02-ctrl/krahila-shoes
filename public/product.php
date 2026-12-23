@@ -6,6 +6,7 @@ require_once __DIR__ . '/../app/demo_catalog.php';
 require_once __DIR__ . '/../app/shopping.php';
 require_once __DIR__ . '/../app/storefront_presentation.php';
 
+$stock = presentationEnabled() ? schoolStock(schoolDb()) : [];
 $user = isLoggedIn() ? getCurrentUser() : null;
 $sizes = [];
 $colors = [];
@@ -80,9 +81,8 @@ if ($product === null) {
             </p>
 
             <aside class="demo-data-notice" role="note">
-                <strong>Display information:</strong>
-                Product information is provided for display purposes. Prices and
-                availability have not yet been verified.
+                <strong>School demonstration</strong>
+                Prices and availability are illustrative. No real purchases.
             </aside>
 
             <div class="product-detail-layout">
@@ -100,11 +100,17 @@ if ($product === null) {
                             </div>
                         <?php endif; ?>
                     </div>
-                    <?php if ($product['id'] === 'demo-035'): ?>
+                    <?php if ($product['generated_preview']): ?>
                         <figcaption class="product-image-caption">
-                            Representative casual-footwear photograph; exact product photography is not yet available.
+                            AI-generated style preview.
                         </figcaption>
                     <?php endif; ?>
+                <div class="color-gallery" aria-label="Preview by color">
+                    <?php foreach ($product['color_images'] as $shade=>$photo): ?>
+                    <button type="button" data-shade="<?= escapeOutput($shade) ?>"><img width="65" height="58" src="<?= escapeOutput($photo) ?>" alt=""><?= escapeOutput($shade) ?></button>
+                    <?php endforeach ?>
+                </div>
+                <figcaption id="variant-note" aria-live="polite"></figcaption>
                 </figure>
                 <div class="product-detail-info">
                     <p class="product-category">
@@ -112,11 +118,11 @@ if ($product === null) {
                     </p>
                     <h1><?= escapeOutput($product['name']) ?></h1>
                     <p class="product-detail-price">
-                        Reference price: ₱<?= number_format($product['price'], 2) ?>
+                        ₱<?= number_format($product['price'], 2) ?>
                     </p>
                     <p><?= escapeOutput(getStorefrontProductDescription($product)) ?></p>
                     <div class="availability-panel">
-                        <strong>Availability: Not verified</strong>
+                        <strong id="stock-level" data-stock="<?= escapeOutput(json_encode($stock[$product['sku']] ?? [])) ?>"><?= $stock ? 'Select size and color for demo stock' : 'Display collection' ?></strong>
                         <span>Sizes and colors listed for this style.</span>
                     </div>
                     <?php if ($sizes === [] && $colors === []): ?>
@@ -142,7 +148,7 @@ if ($product === null) {
                                 <select id="product-size" name="size" required>
                                     <option value="">Select a size</option>
                                     <?php foreach ($sizes as $size): ?>
-                                        <option value="<?= escapeOutput($size) ?>">
+                                        <option <?= ($_GET['size'] ?? '') === $size ? 'selected' : '' ?> value="<?= escapeOutput($size) ?>">
                                             <?= escapeOutput($size) ?>
                                         </option>
                                     <?php endforeach; ?>
@@ -155,7 +161,8 @@ if ($product === null) {
                                 <select id="product-color" name="color" required>
                                     <option value="">Select a color</option>
                                     <?php foreach ($colors as $color): ?>
-                                        <option value="<?= escapeOutput($color) ?>">
+                                        <option <?= ($_GET['color'] ?? '') === $color ? 'selected' : '' ?> data-sizes="<?= escapeOutput(implode(',', $product['sizes_by_color'][$color] ?? [])) ?>"
+                                            data-photo="<?= escapeOutput($product['color_images'][$color] ?? '') ?>" value="<?= escapeOutput($color) ?>">
                                             <?= escapeOutput($color) ?>
                                         </option>
                                     <?php endforeach; ?>
@@ -207,5 +214,6 @@ if ($product === null) {
 <footer class="site-footer">
     <p>&copy; <?= date('Y') ?> KRAHILA. All rights reserved.</p>
 </footer>
+<script src="assets/variant.js" defer></script>
 </body>
 </html>

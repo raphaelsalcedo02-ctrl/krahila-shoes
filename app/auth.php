@@ -88,7 +88,7 @@ function supabaseAuthRequest(
         $encodedPayload = json_encode($payload);
 
         if ($encodedPayload === false) {
-            curl_close($curl);
+            unset($curl);
             throw new RuntimeException('Unable to encode Supabase request.');
         }
 
@@ -96,7 +96,7 @@ function supabaseAuthRequest(
     }
 
     if (!curl_setopt_array($curl, $options)) {
-        curl_close($curl);
+        unset($curl);
         throw new RuntimeException(
             'Unable to configure Supabase authentication request.'
         );
@@ -106,11 +106,11 @@ function supabaseAuthRequest(
     $status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
 
     if ($response === false) {
-        curl_close($curl);
+        unset($curl);
         throw new RuntimeException('Supabase authentication request failed.');
     }
 
-    curl_close($curl);
+    unset($curl);
 
     return [
         'status' => $status,

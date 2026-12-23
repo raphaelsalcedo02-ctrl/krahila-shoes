@@ -32,6 +32,24 @@ if (fetchSupabaseProfileRole(
     exit('Order history is available to customer accounts only.');
 }
 
+require_once __DIR__.'/../app/presentation.php';
+if (presentationEnabled()) {
+    $history=true;
+    require __DIR__.'/../app/presentation_customer.php';
+    exit;
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!is_string($_POST['csrf_token'] ?? null) || !verifyCsrfToken($_POST['csrf_token'])) {
+        http_response_code(403);
+        exit('Refresh your orders before trying again.');
+    }
+    if (!cancelDemoReservation($user['access_token'], $_POST['cancel_number'] ?? null)) {
+        http_response_code(409);
+        exit('Cancellation could not be confirmed. Refresh your orders.');
+    }
+    header('Location: orders.php', true, 303);
+    exit;
+}
 $orderLoad = loadCustomerOrdersFromSupabase($user['access_token']);
 $confirmedOrder = $_SESSION['confirmed_order'] ?? null;
 unset($_SESSION['confirmed_order']);
@@ -123,10 +141,11 @@ unset($_SESSION['confirmed_order']);
                                 Shipping:
                                 <?= escapeOutput($order['shipping_method_name']) ?>
                                 <?php if ($order['shipping_method_fee'] !== null): ?>
-                                    — ₱<?= number_format((float) $order['shipping_method_fee'], 2) ?>
+                                    — ₱<?= number_format((float) ($order['shipping_total'] ?? $order['shipping_method_fee']), 2) ?>
                                 <?php endif; ?>
                             </p>
                         <?php endif; ?>
+                        <?php if ($order['sale_status'] === 'pending') renderCancellationForm($order['sale_number']); ?>
                         <?php if ($order['items'] !== []): ?>
                             <ul class="checkout-items">
                                 <?php foreach ($order['items'] as $item): ?>

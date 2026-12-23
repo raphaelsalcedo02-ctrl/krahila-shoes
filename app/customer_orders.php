@@ -2,6 +2,28 @@
 
 require_once __DIR__ . '/supabase_client.php';
 
+function cancelDemoReservation(string $token, $number): bool
+{
+    if (!is_string($number) || !preg_match('/^KRA-DEMO-WEB-[A-F0-9]{32}$/D', $number)) return false;
+    try {
+        $result = supabaseRequest('POST', 'rpc/cancel_demo_reservation', ['p_number'=>$number], $token, 15);
+        return $result['status'] === 200 && $result['data'] === true;
+    } catch (RuntimeException $e) {
+        return false;
+    }
+}
+
+function renderCancellationForm(string $number): void
+{
+    if (!preg_match('/^KRA-DEMO-WEB-[A-F0-9]{32}$/D', $number)) return;
+    ?>
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="<?= escapeOutput(generateCsrfToken()) ?>">
+        <button type="submit" class="btn" name="cancel_number" value="<?= escapeOutput($number) ?>">Cancel demo order</button>
+    </form>
+    <?php
+}
+
 function normalizePositiveBigintId($value): ?string
 {
     $id = is_int($value)

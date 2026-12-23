@@ -123,7 +123,7 @@ final class KrahilaSupabaseSessionHandler implements
         ];
 
         if (!curl_setopt_array($curl, $options)) {
-            curl_close($curl);
+            unset($curl);
             error_log('KRAHILA session store could not configure an HTTP request.');
             return false;
         }
@@ -131,7 +131,7 @@ final class KrahilaSupabaseSessionHandler implements
         $response = curl_exec($curl);
         $status = (int) curl_getinfo($curl, CURLINFO_HTTP_CODE);
         $curlError = $response === false ? curl_errno($curl) : 0;
-        curl_close($curl);
+        unset($curl);
 
         if ($response === false) {
             error_log('KRAHILA session store request failed; cURL error ' . $curlError . '.');

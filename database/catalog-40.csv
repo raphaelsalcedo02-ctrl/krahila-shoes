@@ -1,0 +1,41 @@
+storefront_id,sku,database_id,category,name,price_php,variants,stock,active
+demo-001,KRA-DEMO-001,1001,Sneakers,Krahila Ivory Leather Sneaker,1899.00,5,0,false
+demo-002,KRA-DEMO-002,1002,Sneakers,Metro Court Low,2199.00,5,0,false
+demo-003,KRA-DEMO-003,1003,Sneakers,Harbor Canvas 5,1699.00,5,0,false
+demo-004,KRA-DEMO-004,1004,Sneakers,Cityline Mono,1999.00,5,0,false
+demo-005,KRA-DEMO-005,1005,Sneakers,Solace Suede Runner,2499.00,5,0,false
+demo-006,KRA-DEMO-006,1006,Sneakers,Palma Street Sneaker,1799.00,5,0,false
+demo-007,KRA-DEMO-007,1007,Sneakers,Ridge Cup Sole,2899.00,5,0,false
+demo-008,KRA-DEMO-008,1008,Sneakers,Bayview Retro,2299.00,5,0,false
+demo-021,KRA-DEMO-021,1021,Casual Shoes,Casual Slip-ons,1499.00,5,0,false
+demo-022,KRA-DEMO-022,1022,Casual Shoes,Sunday Canvas Loafer,1799.00,5,0,false
+demo-023,KRA-DEMO-023,1023,Casual Shoes,Tidewalk Moc,2099.00,5,0,false
+demo-024,KRA-DEMO-024,1024,Casual Shoes,Rover Knit Slip,1899.00,5,0,false
+demo-025,KRA-DEMO-025,1025,Casual Shoes,Palm Court Espadrille,1699.00,5,0,false
+demo-026,KRA-DEMO-026,1026,Casual Shoes,Kanto Soft Derby,2199.00,5,0,false
+demo-027,KRA-DEMO-027,1027,Casual Shoes,Bayside Penny Slip,2299.00,5,0,false
+demo-028,KRA-DEMO-028,1028,Casual Shoes,Haven Twin-Gore,1999.00,5,0,false
+demo-036,KRA-DEMO-036,1036,Formal Shoes,Krahila Oxford Noir,3299.00,5,0,false
+demo-037,KRA-DEMO-037,1037,Formal Shoes,Civic Cap-Toe,3499.00,5,0,false
+demo-038,KRA-DEMO-038,1038,Formal Shoes,Bergamo Derby Classic,3799.00,5,0,false
+demo-039,KRA-DEMO-039,1039,Formal Shoes,Senator Wingtip,3999.00,5,0,false
+demo-040,KRA-DEMO-040,1040,Formal Shoes,Malaca Plain Toe,3199.00,5,0,false
+demo-041,KRA-DEMO-041,1041,Formal Shoes,Luxe Tuxedo Loafer,4299.00,5,0,false
+demo-042,KRA-DEMO-042,1042,Formal Shoes,Esquire Monk Strap,4599.00,5,0,false
+demo-043,KRA-DEMO-043,1043,Formal Shoes,Manila Penny Formal,3499.00,5,0,false
+demo-048,KRA-DEMO-048,1048,Sports Shoes,Urban Running Shoes,2299.00,5,0,false
+demo-049,KRA-DEMO-049,1049,Sports Shoes,Sport Trainers,1799.00,5,0,false
+demo-050,KRA-DEMO-050,1050,Sports Shoes,Tempo Pace 3,3199.00,5,0,false
+demo-051,KRA-DEMO-051,1051,Sports Shoes,Aero Court Trainer,2799.00,5,0,false
+demo-052,KRA-DEMO-052,1052,Sports Shoes,Summit Trail GTX Lite,3999.00,5,0,false
+demo-053,KRA-DEMO-053,1053,Sports Shoes,Volt Sprint 5,3499.00,5,0,false
+demo-054,KRA-DEMO-054,1054,Sports Shoes,Core Flex Gym,2499.00,5,0,false
+demo-055,KRA-DEMO-055,1055,Sports Shoes,Hydra Swim Cross,2899.00,5,0,false
+demo-063,KRA-DEMO-063,1063,Sandals,Harbor Comfort Slide,899.00,5,0,false
+demo-064,KRA-DEMO-064,1064,Sandals,Palmweave Flat,1299.00,5,0,false
+demo-065,KRA-DEMO-065,1065,Sandals,Tidepool Strap,1099.00,5,0,false
+demo-066,KRA-DEMO-066,1066,Sandals,Cove Rubber Slide,799.00,5,0,false
+demo-067,KRA-DEMO-067,1067,Sandals,Maya Braided Thong,1199.00,5,0,false
+demo-068,KRA-DEMO-068,1068,Sandals,Riverside Sport Sandal,1499.00,5,0,false
+demo-069,KRA-DEMO-069,1069,Sandals,Solstice Cork Slide,1399.00,5,0,false
+demo-070,KRA-DEMO-070,1070,Sandals,Bamboo Soft-Step,999.00,5,0,false

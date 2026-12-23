@@ -20,16 +20,32 @@ $countTables = [
     'Product variants' => 'product_variants'
 ];
 $liveCounts = array_fill_keys(array_keys($countTables), null);
+$activeStock = null;
+$customers = null;
 
 if (is_string($accessToken) && $accessToken !== '') {
+    require_once __DIR__ . '/../../app/management_analytics.php';
+    try {
+        $stats = ['variants'=>0, 'units'=>0, 'low'=>0];
+        foreach (reportRows('product_variants?select=id,stock_quantity,reorder_level,products!inner(is_active)&products.is_active=eq.true', $accessToken) as $option) {
+            $stats['variants']++;
+            $stats['units'] += (int)$option['stock_quantity'];
+            if ($option['stock_quantity'] <= $option['reorder_level']) $stats['low']++;
+        }
+        $activeStock = $stats;
+        $response = supabaseRequest('GET','customers?select=id&limit=1',null,$accessToken,12,true);
+        if (in_array($response['status'], [200,206], true)) $customers = $response['count'] ?? null;
+    } catch (RuntimeException $error) {
+        error_log('Storefront metrics unavailable.');
+    }
     foreach ($countTables as $label => $table) {
         try {
             $response = supabaseRequest(
                 'GET',
-                $table . '?select=id&limit=1001',
+                $table . '?select=id&limit=1',
                 null,
                 $accessToken,
-                15
+                15, true
             );
             $status = (int) ($response['status'] ?? 0);
             $rows = $response['data'] ?? null;
@@ -38,7 +54,7 @@ if (is_string($accessToken) && $accessToken !== '') {
                 $status < 300 &&
                 is_array($rows)
             )
-                ? count($rows)
+                ? $response['count']
                 : null;
             if ($liveCounts[$label] === null) {
                 error_log(
@@ -72,7 +88,11 @@ renderManagementHeader('Dashboard', 'dashboard');
     <div>
         <span class="management-section-kicker">OVERVIEW</span>
         <h2 id="dashboard-welcome">Welcome to your workspace</h2>
-        <p>Manage your retail operations from one place.</p>
+        <p>Customers including demo records · <?= $customers === null ? 'Unavailable' : (int)$customers ?></p>
+        <?php if ($activeStock !== null): ?>
+        <p>Active demonstration inventory · <?= $activeStock['variants'] ?> variants ·
+            <?= $activeStock['units'] ?> units · <?= $activeStock['low'] ?> at or below reorder level</p>
+        <?php else: ?><p>Active inventory unavailable.</p><?php endif; ?>
     </div>
     <span class="dashboard-date"><?= escapeOutput(date('F j, Y')) ?></span>
 </section>
@@ -82,7 +102,7 @@ renderManagementHeader('Dashboard', 'dashboard');
     <p>
         <strong>Live database status.</strong>
         Counts below are returned records from verified Supabase tables.
-        Date-specific sales summaries remain unavailable.
+        Sales counts include simulations. Use the chart below to isolate paid sales.
     </p>
 </section>
 
@@ -95,7 +115,7 @@ renderManagementHeader('Dashboard', 'dashboard');
         <span class="metric-detail">
             <?= $liveCounts['Sales'] === null
                 ? 'Sales records could not be read'
-                : 'Live returned record count; zero means no visible records' ?>
+                : 'Visible sales including simulations' ?>
         </span>
     </article>
     <article class="metric-card">
@@ -120,17 +140,18 @@ renderManagementHeader('Dashboard', 'dashboard');
         <span class="metric-detail">Live returned record count</span>
     </article>
     <article class="metric-card">
-        <span class="metric-label">Demo low-stock variants</span>
+        <span class="metric-label">Product variants</span>
         <strong class="metric-value">
             <?php
             $variantCount = $liveCounts['Product variants'] ?? null;
-            echo $variantCount === null ? 'Unavailable' : (string) $variantCount . ' demo';
+            echo $variantCount === null ? 'Unavailable' : (string) $variantCount;
             ?>
         </strong>
-        <span class="metric-detail">Live stock zero; not available for sale</span>
+        <span class="metric-detail">All visible variants, including inactive products</span>
     </article>
 </section>
 
+<?php require __DIR__ . '/../../app/management_analytics_view.php'; ?>
 <section class="dashboard-lower">
     <article class="dashboard-panel activity-panel">
         <div class="panel-heading">

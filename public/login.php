@@ -1,3 +1,4 @@
+
 <?php
 
 require_once __DIR__ . '/../app/session.php';
@@ -26,7 +27,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     !empty($result['data']['access_token'])
                 ) {
                     if (createUserSession($result['data'])) {
-                        header('Location: index.php');
+                        $role = getCurrentUser()['role'] ?? '';
+                        $destination = match ($role) {
+                            'admin','manager'=>'management/index.php',
+                            'sales'=>'management/operations.php?module=sales',
+                            'inventory'=>'management/operations.php?module=inventory',
+                            default=>'index.php'
+                        };
+                        header('Location: ' . $destination);
                         exit;
                     }
 

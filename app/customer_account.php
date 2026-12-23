@@ -30,6 +30,9 @@ function getCustomerAccountProfile(string $userId, array $user): array
             : (is_string($authName) ? $authName : ''),
         'phone' => is_string($storedProfile['phone'] ?? null)
             ? $storedProfile['phone']
+            : '',
+        'avatar_url' => is_string($storedProfile['avatar_url'] ?? null)
+            ? $storedProfile['avatar_url']
             : ''
     ];
 }
@@ -37,7 +40,8 @@ function getCustomerAccountProfile(string $userId, array $user): array
 function saveCustomerAccountProfile(
     string $userId,
     string $fullName,
-    string $phone
+    string $phone,
+    string $avatarUrl = ''
 ): void {
     if (!isset($_SESSION['customer_account_profiles']) ||
         !is_array($_SESSION['customer_account_profiles'])) {
@@ -46,7 +50,8 @@ function saveCustomerAccountProfile(
 
     $_SESSION['customer_account_profiles'][$userId] = [
         'full_name' => $fullName,
-        'phone' => $phone
+        'phone' => $phone,
+        'avatar_url' => $avatarUrl
     ];
 }
 
@@ -72,19 +77,22 @@ function getSupabaseCustomerProfileRecord(
     $recordId = $record['id'] ?? null;
     $fullName = $record['full_name'] ?? null;
     $phone = $record['phone'] ?? null;
+    $avatarUrl = $record['avatar_url'] ?? null;
 
     if (
         !is_string($recordId) ||
         !hash_equals($userId, $recordId) ||
         !is_string($fullName) ||
-        ($phone !== null && !is_string($phone))
+        ($phone !== null && !is_string($phone)) ||
+        ($avatarUrl !== null && !is_string($avatarUrl))
     ) {
         return null;
     }
 
     return [
         'full_name' => $fullName,
-        'phone' => $phone ?? ''
+        'phone' => $phone ?? '',
+        'avatar_url' => $avatarUrl ?? ''
     ];
 }
 
@@ -97,7 +105,7 @@ function loadCustomerProfileFromSupabase(
     }
 
     $endpoint = 'profiles?id=eq.' . rawurlencode($userId)
-        . '&select=id,full_name,phone&limit=1';
+        . '&select=*&limit=1';
 
     try {
         $response = supabaseRequest(
@@ -126,21 +134,27 @@ function loadCustomerProfileFromSupabase(
         return ['ok' => false];
     }
 
-    return ['ok' => true, 'profile' => $profile];
+    return [
+        'ok' => true,
+        'profile' => $profile,
+        'avatars' => array_key_exists('avatar_url', $response['data'][0])
+    ];
 }
 
 function updateCustomerProfileInSupabase(
     string $userId,
     string $accessToken,
     string $fullName,
-    string $phone
+    string $phone,
+    string $avatarUrl = '',
+    bool $avatars = false
 ): array {
     if ($userId === '' || $accessToken === '') {
         return ['ok' => false, 'safe_fallback' => false];
     }
 
     $endpoint = 'profiles?id=eq.' . rawurlencode($userId)
-        . '&select=id,full_name,phone';
+        . '&select=id,full_name,phone' . ($avatars ? ',avatar_url' : '');
 
     try {
         $response = supabaseRequest(
@@ -149,7 +163,7 @@ function updateCustomerProfileInSupabase(
             [
                 'full_name' => $fullName,
                 'phone' => $phone !== '' ? $phone : null
-            ],
+            ] + ($avatars ? ['avatar_url' => $avatarUrl !== '' ? $avatarUrl : null] : []),
             $accessToken,
             10
         );
@@ -679,4 +693,118 @@ function validateCustomerAddress(array $input): array
     }
 
     return ['values' => $values, 'errors' => $errors];
+}
+
+
+function validAvatarName(string $file): bool
+{
+    return preg_match('/^avatar-[0-9a-f]{32}[.](jpg|png|webp)$/D', $file) === 1;
+}
+
+function avatarMime(string $bytes): ?string
+{
+    $info = @getimagesizefromstring($bytes);
+    if (!$info || min($info[0],$info[1]) < 1 || max($info[0],$info[1]) > 4096) return null;
+    return in_array($info['mime'], ['image/jpeg','image/png','image/webp'], true) ? $info['mime'] : null;
+}
+
+/** Upload a customer's optional avatar to their own Supabase Storage folder. */
+function uploadCustomerAvatarToSupabase(
+    string $userId,
+    string $accessToken,
+    array $uploadedFile
+): array {
+    if (
+        $userId === '' || $accessToken === '' ||
+        !isset($uploadedFile['error'], $uploadedFile['tmp_name'], $uploadedFile['size']) ||
+        $uploadedFile['error'] !== UPLOAD_ERR_OK ||
+        !is_string($uploadedFile['tmp_name']) ||
+        !is_uploaded_file($uploadedFile['tmp_name']) ||
+        (int) $uploadedFile['size'] < 1 || (int) $uploadedFile['size'] > 2 * 1024 * 1024
+    ) {
+        return ['ok' => false, 'message' => 'Choose an image under 2 MB and try again.'];
+    }
+
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mime = $finfo->file($uploadedFile['tmp_name']);
+    $allowed = [
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/webp' => 'webp'
+    ];
+    if (!is_string($mime) || !isset($allowed[$mime])) {
+        return ['ok' => false, 'message' => 'Use a JPG, PNG, or WebP image.'];
+    }
+
+    $config = require __DIR__ . '/../config/database.php';
+    $bucket = 'profile-avatars';
+    $file = 'avatar-' . bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
+    $url = rtrim($config['url'], '/') . '/storage/v1/object/' . rawurlencode($bucket)
+        . '/' . rawurlencode($userId) . '/' . $file;
+    $contents = file_get_contents($uploadedFile['tmp_name']);
+    if (!is_string($contents) || strlen($contents) > 2097152 || avatarMime($contents) !== $mime) {
+        return ['ok' => false, 'message' => 'The selected image could not be read.'];
+    }
+
+    $curl = curl_init($url);
+    if ($curl === false) {
+        return ['ok' => false, 'message' => 'Image storage is temporarily unavailable.'];
+    }
+    curl_setopt_array($curl, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CUSTOMREQUEST => 'POST',
+        CURLOPT_POSTFIELDS => $contents,
+        CURLOPT_HTTPHEADER => [
+            'apikey: ' . $config['publishable_key'],
+            'Authorization: Bearer ' . $accessToken,
+            'Content-Type: ' . $mime,
+            'x-upsert: false'
+        ],
+        CURLOPT_TIMEOUT => 20
+    ]);
+    $response = curl_exec($curl);
+    $status = (int) curl_getinfo($curl, CURLINFO_HTTP_CODE);
+    unset($curl);
+    if (!is_string($response) || $status < 200 || $status >= 300) {
+        error_log('KRAHILA avatar upload returned HTTP ' . $status . '.');
+        return ['ok' => false, 'message' => 'The photo could not be saved. Check that the profile-avatars storage setup has been applied.'];
+    }
+
+    return ['ok' => true, 'url' => $file];
+}
+
+
+/** Remove the current avatar object after confirming it belongs to this user. */
+function deleteCustomerAvatarFromSupabase(
+    string $userId,
+    string $accessToken,
+    string $avatarUrl
+): bool {
+    if ($userId === '' || $accessToken === '' || $avatarUrl === '') {
+        return true;
+    }
+    $config = require __DIR__ . '/../config/database.php';
+    $bucket = 'profile-avatars';
+    if (!validAvatarName($avatarUrl)) {
+        return false;
+    }
+    $url = rtrim($config['url'], '/') . '/storage/v1/object/' . rawurlencode($bucket)
+        . '/' . rawurlencode($userId) . '/' . $avatarUrl;
+    $curl = curl_init($url);
+    if ($curl === false) {
+        return false;
+    }
+    curl_setopt_array($curl, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CUSTOMREQUEST => 'DELETE',
+        CURLOPT_HTTPHEADER => [
+            'apikey: ' . $config['publishable_key'],
+            'Authorization: Bearer ' . $accessToken
+        ],
+        CURLOPT_TIMEOUT => 15
+    ]);
+    $response = curl_exec($curl);
+    $status = (int) curl_getinfo($curl, CURLINFO_HTTP_CODE);
+    unset($curl);
+    return is_string($response) && $status >= 200 && $status < 300;
 }

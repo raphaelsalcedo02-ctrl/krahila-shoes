@@ -18,19 +18,21 @@ function getManagementNavigationItems(?string $role = null): array
         ['label' => 'Staff', 'page' => 'staff', 'href' => 'staff.php'],
     ];
 
+    require_once __DIR__.'/presentation.php';
+    if (presentationEnabled()) $items[]=['label'=>'School simulation','page'=>'simulation','href'=>'simulation.php'];
     if ($role === null) {
         return [];
     }
 
     $allowedPages = [
         'admin' => null,
-        'manager' => [
+        'manager' => ['simulation',
             'dashboard', 'products', 'categories', 'inventory',
             'suppliers', 'purchase-orders', 'sales', 'returns',
             'payments', 'customers', 'shipments', 'reports'
         ],
-        'sales' => ['sales', 'returns', 'payments', 'customers'],
-        'inventory' => ['products', 'categories', 'inventory', 'purchase-orders'],
+        'sales' => ['simulation','sales', 'returns', 'payments', 'customers'],
+        'inventory' => ['simulation','products', 'categories', 'inventory', 'purchase-orders'],
         'customer' => []
     ];
 
