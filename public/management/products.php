@@ -22,7 +22,7 @@ if (!is_string($accessToken) || $accessToken === '') {
         $productResponse = supabaseRequest(
             'GET',
             'products?select=id,category_id,sku,name,brand,price,is_active'
-                . '&sku=in.(' . implode(',', $mappedSkus) . ')&order=name.asc&limit=1000',
+                . '&is_active=eq.true&sku=in.(' . implode(',', $mappedSkus) . ')&order=name.asc&limit=1000',
             null,
             $accessToken,
             15
