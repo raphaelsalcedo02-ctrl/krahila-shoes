@@ -43,7 +43,7 @@ if (session_status() === PHP_SESSION_NONE) {
     $forwardedProto = strtolower(trim(explode(',', (string) (
         $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''
     ))[0]));
-    $secureCookie = (
+    $secureCookie = getenv('VERCEL') === '1' || (
         $httpsValue !== '' &&
         $httpsValue !== 'off' &&
         $httpsValue !== '0'
@@ -67,7 +67,10 @@ if (session_status() === PHP_SESSION_NONE) {
         'samesite' => 'Lax'
     ]);
 
-    session_start();
+    if (!session_start()) {
+        http_response_code(503);
+        exit('Session service unavailable. Please try again later.');
+    }
 }
 
 function authTokenExpiresAt(array $authData): ?int

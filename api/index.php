@@ -1,4 +1,7 @@
 <?php
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+ob_start();
 // Keep PHP source outside the static output. Only dispatch public page names.
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 if ($path === '/') $path = '/index.php';
