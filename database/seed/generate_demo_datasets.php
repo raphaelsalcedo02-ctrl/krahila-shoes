@@ -61,7 +61,7 @@ foreach (getDemoCatalogProducts() as $demoProduct) {
         'price' => number_format($demoProduct['price'], 2, '.', ''),
         'image_url' => '/' . $demoProduct['image'],
         'is_active' => true,
-        'created_at' => '2026-12-01T08:00:00+08:00',
+        'created_at' => '2024-01-01T08:00:00+08:00',
         'local_seed_only' => true
     ];
 
@@ -74,7 +74,7 @@ foreach (getDemoCatalogProducts() as $demoProduct) {
             'color' => $demoVariant['color'],
             'stock_quantity' => $demoVariant['stock_quantity'],
             'reorder_level' => $demoVariant['reorder_level'],
-            'created_at' => '2026-12-01T08:00:00+08:00',
+            'created_at' => '2024-01-01T08:00:00+08:00',
             'local_seed_only' => true
         ];
         $variantId++;
@@ -108,11 +108,15 @@ $purchaseOrderItemId = 4001;
 $purchaseOrderItemCount = 0;
 
 for ($index = 1; $index <= 12; $index++) {
+    $poMonthOffset = (int) floor((($index - 1) * 35) / 11);
+    $poYear = 2024 + intdiv($poMonthOffset, 12);
+    $poMonth = 1 + ($poMonthOffset % 12);
+    $poDay = 2 + (($index - 1) % 20);
     $purchaseOrders[] = [
         'id' => 3000 + $index,
         'supplier_id' => 2000 + (($index - 1) % 10) + 1,
         'po_number' => 'KRA-DEMO-PO-' . str_pad((string) $index, 4, '0', STR_PAD_LEFT),
-        'order_date' => '2026-11-' . str_pad((string) (1 + (($index - 1) * 2)), 2, '0', STR_PAD_LEFT) . 'T08:00:00+08:00',
+        'order_date' => sprintf('%04d-%02d-%02dT08:00:00+08:00', $poYear, $poMonth, $poDay),
         'status' => $index % 4 === 0 ? 'pending' : 'received',
         'total_amount' => null,
         'notes' => 'Fictional demonstration purchase order.',
@@ -165,7 +169,7 @@ for ($index = 1; $index <= 10; $index++) {
         'phone' => '+63 900 100 1' . str_pad((string) $index, 3, '0', STR_PAD_LEFT),
         'address' => 'Fictional Address ' . $index . ', Philippines',
         'notes' => 'Synthetic demonstration customer.',
-        'created_at' => '2026-12-01T08:00:00+08:00',
+        'created_at' => '2024-01-01T08:00:00+08:00',
         'local_seed_only' => true
     ];
 }
@@ -181,6 +185,11 @@ $paymentId = 12001;
 
 for ($index = 1; $index <= 20; $index++) {
     $saleId = 7000 + $index;
+    $saleMonthOffset = (int) floor((($index - 1) * 35) / 19);
+    $saleYear = 2024 + intdiv($saleMonthOffset, 12);
+    $saleMonth = 1 + ($saleMonthOffset % 12);
+    $saleDay = 5 + (($index - 1) % 20);
+    $saleTimestamp = sprintf('%04d-%02d-%02dT10:00:00+08:00', $saleYear, $saleMonth, $saleDay);
     $subtotal = 0.0;
     $itemsForSale = [];
 
@@ -202,7 +211,7 @@ for ($index = 1; $index <= 20; $index++) {
             'unit_price' => number_format($unitPrice, 2, '.', ''),
             'discount' => '0.00',
             'line_total' => number_format($lineTotal, 2, '.', ''),
-            'created_at' => '2026-12-' . str_pad((string) (1 + (($index - 1) % 11)), 2, '0', STR_PAD_LEFT) . 'T10:00:00+08:00',
+            'created_at' => $saleTimestamp,
             'local_seed_only' => true
         ];
         $itemsForSale[] = [
@@ -219,7 +228,7 @@ for ($index = 1; $index <= 20; $index++) {
             'quantity_change' => -$quantity,
             'reference_number' => 'KRA-DEMO-SALE-' . str_pad((string) $index, 4, '0', STR_PAD_LEFT),
             'notes' => 'Fictional demo sale stock deduction.',
-            'created_at' => '2026-12-' . str_pad((string) (1 + (($index - 1) % 11)), 2, '0', STR_PAD_LEFT) . 'T10:00:00+08:00',
+            'created_at' => $saleTimestamp,
             'local_seed_only' => true
         ];
     }
@@ -228,7 +237,7 @@ for ($index = 1; $index <= 20; $index++) {
         'id' => $saleId,
         'customer_id' => 6000 + (($index - 1) % 10) + 1,
         'sale_number' => 'KRA-DEMO-SALE-' . str_pad((string) $index, 4, '0', STR_PAD_LEFT),
-        'sale_date' => '2026-12-' . str_pad((string) (1 + (($index - 1) % 11)), 2, '0', STR_PAD_LEFT) . 'T10:00:00+08:00',
+        'sale_date' => $saleTimestamp,
         'subtotal' => number_format($subtotal, 2, '.', ''),
         'discount' => '0.00',
         'total_amount' => number_format($subtotal, 2, '.', ''),
@@ -236,7 +245,7 @@ for ($index = 1; $index <= 20; $index++) {
         'payment_status' => 'pending',
         'sale_status' => 'pending',
         'notes' => 'Synthetic demonstration sale. No real payment was collected.',
-        'created_at' => '2026-12-' . str_pad((string) (1 + (($index - 1) % 11)), 2, '0', STR_PAD_LEFT) . 'T10:00:00+08:00',
+        'created_at' => $saleTimestamp,
         'local_seed_only' => true
     ];
 
@@ -249,7 +258,7 @@ for ($index = 1; $index <= 20; $index++) {
         'status' => 'pending',
         'paid_at' => null,
         'notes' => 'Synthetic pending demonstration payment.',
-        'created_at' => '2026-12-' . str_pad((string) (1 + (($index - 1) % 11)), 2, '0', STR_PAD_LEFT) . 'T10:00:00+08:00',
+        'created_at' => $saleTimestamp,
         'local_seed_only' => true
     ];
 }
@@ -262,7 +271,7 @@ foreach ($variants as $variantIndex => $variant) {
         'quantity_change' => $variant['stock_quantity'],
         'reference_number' => 'KRA-DEMO-STOCK-' . str_pad((string) ($variantIndex + 1), 4, '0', STR_PAD_LEFT),
         'notes' => 'Fictional demonstration opening stock.',
-        'created_at' => '2026-12-01T08:00:00+08:00',
+        'created_at' => '2024-01-01T08:00:00+08:00',
         'local_seed_only' => true
     ];
 }
@@ -275,13 +284,17 @@ writeSeedJson($seedDirectory, 'payments.json', $payments);
 $salesReturns = [];
 $salesReturnItems = [];
 
+$saleDatesById = array_column($sales, 'sale_date', 'id');
+
 for ($index = 1; $index <= 10; $index++) {
     $saleItem = $saleItems[($index - 1) * 3];
+    $returnBaseDate = new DateTimeImmutable($saleDatesById[$saleItem['sale_id']]);
+    $returnDate = $returnBaseDate->modify('+2 days')->format('Y-m-d') . 'T11:00:00+08:00';
     $salesReturns[] = [
         'id' => 10000 + $index,
         'sale_id' => $saleItem['sale_id'],
         'return_number' => 'KRA-DEMO-RET-' . str_pad((string) $index, 4, '0', STR_PAD_LEFT),
-        'return_date' => '2026-12-' . str_pad((string) (12 + $index), 2, '0', STR_PAD_LEFT) . 'T11:00:00+08:00',
+        'return_date' => $returnDate,
         'status' => 'pending',
         'refund_amount' => $saleItem['line_total'],
         'notes' => 'Fictional sample return request.',

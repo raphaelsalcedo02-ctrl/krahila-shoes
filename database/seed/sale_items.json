@@ -7,7 +7,7 @@
         "unit_price": "1899.00",
         "discount": "0.00",
         "line_total": "3798.00",
-        "created_at": "2026-12-01T10:00:00+08:00",
+        "created_at": "2024-01-05T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -18,7 +18,7 @@
         "unit_price": "1899.00",
         "discount": "0.00",
         "line_total": "5697.00",
-        "created_at": "2026-12-01T10:00:00+08:00",
+        "created_at": "2024-01-05T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -29,7 +29,7 @@
         "unit_price": "1899.00",
         "discount": "0.00",
         "line_total": "1899.00",
-        "created_at": "2026-12-01T10:00:00+08:00",
+        "created_at": "2024-01-05T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -40,7 +40,7 @@
         "unit_price": "1899.00",
         "discount": "0.00",
         "line_total": "5697.00",
-        "created_at": "2026-12-02T10:00:00+08:00",
+        "created_at": "2024-02-06T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -51,7 +51,7 @@
         "unit_price": "1899.00",
         "discount": "0.00",
         "line_total": "1899.00",
-        "created_at": "2026-12-02T10:00:00+08:00",
+        "created_at": "2024-02-06T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -62,7 +62,7 @@
         "unit_price": "2199.00",
         "discount": "0.00",
         "line_total": "4398.00",
-        "created_at": "2026-12-02T10:00:00+08:00",
+        "created_at": "2024-02-06T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -73,7 +73,7 @@
         "unit_price": "2199.00",
         "discount": "0.00",
         "line_total": "2199.00",
-        "created_at": "2026-12-03T10:00:00+08:00",
+        "created_at": "2024-04-07T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -84,7 +84,7 @@
         "unit_price": "2199.00",
         "discount": "0.00",
         "line_total": "4398.00",
-        "created_at": "2026-12-03T10:00:00+08:00",
+        "created_at": "2024-04-07T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -95,7 +95,7 @@
         "unit_price": "2199.00",
         "discount": "0.00",
         "line_total": "6597.00",
-        "created_at": "2026-12-03T10:00:00+08:00",
+        "created_at": "2024-04-07T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -106,7 +106,7 @@
         "unit_price": "2199.00",
         "discount": "0.00",
         "line_total": "4398.00",
-        "created_at": "2026-12-04T10:00:00+08:00",
+        "created_at": "2024-06-08T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -117,7 +117,7 @@
         "unit_price": "1699.00",
         "discount": "0.00",
         "line_total": "5097.00",
-        "created_at": "2026-12-04T10:00:00+08:00",
+        "created_at": "2024-06-08T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -128,7 +128,7 @@
         "unit_price": "1699.00",
         "discount": "0.00",
         "line_total": "1699.00",
-        "created_at": "2026-12-04T10:00:00+08:00",
+        "created_at": "2024-06-08T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -139,7 +139,7 @@
         "unit_price": "1699.00",
         "discount": "0.00",
         "line_total": "5097.00",
-        "created_at": "2026-12-05T10:00:00+08:00",
+        "created_at": "2024-08-09T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -150,7 +150,7 @@
         "unit_price": "1699.00",
         "discount": "0.00",
         "line_total": "1699.00",
-        "created_at": "2026-12-05T10:00:00+08:00",
+        "created_at": "2024-08-09T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -161,7 +161,7 @@
         "unit_price": "1699.00",
         "discount": "0.00",
         "line_total": "3398.00",
-        "created_at": "2026-12-05T10:00:00+08:00",
+        "created_at": "2024-08-09T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -172,7 +172,7 @@
         "unit_price": "1999.00",
         "discount": "0.00",
         "line_total": "1999.00",
-        "created_at": "2026-12-06T10:00:00+08:00",
+        "created_at": "2024-10-10T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -183,7 +183,7 @@
         "unit_price": "1999.00",
         "discount": "0.00",
         "line_total": "3998.00",
-        "created_at": "2026-12-06T10:00:00+08:00",
+        "created_at": "2024-10-10T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -194,7 +194,7 @@
         "unit_price": "1999.00",
         "discount": "0.00",
         "line_total": "5997.00",
-        "created_at": "2026-12-06T10:00:00+08:00",
+        "created_at": "2024-10-10T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -205,7 +205,7 @@
         "unit_price": "1999.00",
         "discount": "0.00",
         "line_total": "3998.00",
-        "created_at": "2026-12-07T10:00:00+08:00",
+        "created_at": "2024-12-11T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -216,7 +216,7 @@
         "unit_price": "1999.00",
         "discount": "0.00",
         "line_total": "5997.00",
-        "created_at": "2026-12-07T10:00:00+08:00",
+        "created_at": "2024-12-11T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -227,7 +227,7 @@
         "unit_price": "2499.00",
         "discount": "0.00",
         "line_total": "2499.00",
-        "created_at": "2026-12-07T10:00:00+08:00",
+        "created_at": "2024-12-11T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -238,7 +238,7 @@
         "unit_price": "2499.00",
         "discount": "0.00",
         "line_total": "7497.00",
-        "created_at": "2026-12-08T10:00:00+08:00",
+        "created_at": "2025-01-12T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -249,7 +249,7 @@
         "unit_price": "2499.00",
         "discount": "0.00",
         "line_total": "2499.00",
-        "created_at": "2026-12-08T10:00:00+08:00",
+        "created_at": "2025-01-12T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -260,7 +260,7 @@
         "unit_price": "2499.00",
         "discount": "0.00",
         "line_total": "4998.00",
-        "created_at": "2026-12-08T10:00:00+08:00",
+        "created_at": "2025-01-12T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -271,7 +271,7 @@
         "unit_price": "2499.00",
         "discount": "0.00",
         "line_total": "2499.00",
-        "created_at": "2026-12-09T10:00:00+08:00",
+        "created_at": "2025-03-13T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -282,7 +282,7 @@
         "unit_price": "1799.00",
         "discount": "0.00",
         "line_total": "3598.00",
-        "created_at": "2026-12-09T10:00:00+08:00",
+        "created_at": "2025-03-13T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -293,7 +293,7 @@
         "unit_price": "1799.00",
         "discount": "0.00",
         "line_total": "5397.00",
-        "created_at": "2026-12-09T10:00:00+08:00",
+        "created_at": "2025-03-13T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -304,7 +304,7 @@
         "unit_price": "1799.00",
         "discount": "0.00",
         "line_total": "3598.00",
-        "created_at": "2026-12-10T10:00:00+08:00",
+        "created_at": "2025-05-14T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -315,7 +315,7 @@
         "unit_price": "1799.00",
         "discount": "0.00",
         "line_total": "5397.00",
-        "created_at": "2026-12-10T10:00:00+08:00",
+        "created_at": "2025-05-14T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -326,7 +326,7 @@
         "unit_price": "1799.00",
         "discount": "0.00",
         "line_total": "1799.00",
-        "created_at": "2026-12-10T10:00:00+08:00",
+        "created_at": "2025-05-14T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -337,7 +337,7 @@
         "unit_price": "2899.00",
         "discount": "0.00",
         "line_total": "8697.00",
-        "created_at": "2026-12-11T10:00:00+08:00",
+        "created_at": "2025-07-15T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -348,7 +348,7 @@
         "unit_price": "2899.00",
         "discount": "0.00",
         "line_total": "2899.00",
-        "created_at": "2026-12-11T10:00:00+08:00",
+        "created_at": "2025-07-15T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -359,7 +359,7 @@
         "unit_price": "2899.00",
         "discount": "0.00",
         "line_total": "5798.00",
-        "created_at": "2026-12-11T10:00:00+08:00",
+        "created_at": "2025-07-15T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -370,7 +370,7 @@
         "unit_price": "2899.00",
         "discount": "0.00",
         "line_total": "2899.00",
-        "created_at": "2026-12-01T10:00:00+08:00",
+        "created_at": "2025-09-16T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -381,7 +381,7 @@
         "unit_price": "2899.00",
         "discount": "0.00",
         "line_total": "5798.00",
-        "created_at": "2026-12-01T10:00:00+08:00",
+        "created_at": "2025-09-16T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -392,7 +392,7 @@
         "unit_price": "2299.00",
         "discount": "0.00",
         "line_total": "6897.00",
-        "created_at": "2026-12-01T10:00:00+08:00",
+        "created_at": "2025-09-16T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -403,7 +403,7 @@
         "unit_price": "2299.00",
         "discount": "0.00",
         "line_total": "4598.00",
-        "created_at": "2026-12-02T10:00:00+08:00",
+        "created_at": "2025-11-17T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -414,7 +414,7 @@
         "unit_price": "2299.00",
         "discount": "0.00",
         "line_total": "6897.00",
-        "created_at": "2026-12-02T10:00:00+08:00",
+        "created_at": "2025-11-17T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -425,7 +425,7 @@
         "unit_price": "2299.00",
         "discount": "0.00",
         "line_total": "2299.00",
-        "created_at": "2026-12-02T10:00:00+08:00",
+        "created_at": "2025-11-17T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -436,7 +436,7 @@
         "unit_price": "2299.00",
         "discount": "0.00",
         "line_total": "6897.00",
-        "created_at": "2026-12-03T10:00:00+08:00",
+        "created_at": "2025-12-18T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -447,7 +447,7 @@
         "unit_price": "2599.00",
         "discount": "0.00",
         "line_total": "2599.00",
-        "created_at": "2026-12-03T10:00:00+08:00",
+        "created_at": "2025-12-18T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -458,7 +458,7 @@
         "unit_price": "2599.00",
         "discount": "0.00",
         "line_total": "5198.00",
-        "created_at": "2026-12-03T10:00:00+08:00",
+        "created_at": "2025-12-18T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -469,7 +469,7 @@
         "unit_price": "2599.00",
         "discount": "0.00",
         "line_total": "2599.00",
-        "created_at": "2026-12-04T10:00:00+08:00",
+        "created_at": "2026-02-19T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -480,7 +480,7 @@
         "unit_price": "2599.00",
         "discount": "0.00",
         "line_total": "5198.00",
-        "created_at": "2026-12-04T10:00:00+08:00",
+        "created_at": "2026-02-19T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -491,7 +491,7 @@
         "unit_price": "2599.00",
         "discount": "0.00",
         "line_total": "7797.00",
-        "created_at": "2026-12-04T10:00:00+08:00",
+        "created_at": "2026-02-19T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -502,7 +502,7 @@
         "unit_price": "1599.00",
         "discount": "0.00",
         "line_total": "3198.00",
-        "created_at": "2026-12-05T10:00:00+08:00",
+        "created_at": "2026-04-20T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -513,7 +513,7 @@
         "unit_price": "1599.00",
         "discount": "0.00",
         "line_total": "4797.00",
-        "created_at": "2026-12-05T10:00:00+08:00",
+        "created_at": "2026-04-20T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -524,7 +524,7 @@
         "unit_price": "1599.00",
         "discount": "0.00",
         "line_total": "1599.00",
-        "created_at": "2026-12-05T10:00:00+08:00",
+        "created_at": "2026-04-20T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -535,7 +535,7 @@
         "unit_price": "1599.00",
         "discount": "0.00",
         "line_total": "4797.00",
-        "created_at": "2026-12-06T10:00:00+08:00",
+        "created_at": "2026-06-21T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -546,7 +546,7 @@
         "unit_price": "1599.00",
         "discount": "0.00",
         "line_total": "1599.00",
-        "created_at": "2026-12-06T10:00:00+08:00",
+        "created_at": "2026-06-21T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -557,7 +557,7 @@
         "unit_price": "2799.00",
         "discount": "0.00",
         "line_total": "5598.00",
-        "created_at": "2026-12-06T10:00:00+08:00",
+        "created_at": "2026-06-21T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -568,7 +568,7 @@
         "unit_price": "2799.00",
         "discount": "0.00",
         "line_total": "2799.00",
-        "created_at": "2026-12-07T10:00:00+08:00",
+        "created_at": "2026-08-22T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -579,7 +579,7 @@
         "unit_price": "2799.00",
         "discount": "0.00",
         "line_total": "5598.00",
-        "created_at": "2026-12-07T10:00:00+08:00",
+        "created_at": "2026-08-22T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -590,7 +590,7 @@
         "unit_price": "2799.00",
         "discount": "0.00",
         "line_total": "8397.00",
-        "created_at": "2026-12-07T10:00:00+08:00",
+        "created_at": "2026-08-22T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -601,7 +601,7 @@
         "unit_price": "2799.00",
         "discount": "0.00",
         "line_total": "5598.00",
-        "created_at": "2026-12-08T10:00:00+08:00",
+        "created_at": "2026-10-23T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -612,7 +612,7 @@
         "unit_price": "2099.00",
         "discount": "0.00",
         "line_total": "6297.00",
-        "created_at": "2026-12-08T10:00:00+08:00",
+        "created_at": "2026-10-23T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -623,7 +623,7 @@
         "unit_price": "2099.00",
         "discount": "0.00",
         "line_total": "2099.00",
-        "created_at": "2026-12-08T10:00:00+08:00",
+        "created_at": "2026-10-23T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -634,7 +634,7 @@
         "unit_price": "2099.00",
         "discount": "0.00",
         "line_total": "6297.00",
-        "created_at": "2026-12-09T10:00:00+08:00",
+        "created_at": "2026-12-24T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -645,7 +645,7 @@
         "unit_price": "2099.00",
         "discount": "0.00",
         "line_total": "2099.00",
-        "created_at": "2026-12-09T10:00:00+08:00",
+        "created_at": "2026-12-24T10:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -656,7 +656,7 @@
         "unit_price": "2099.00",
         "discount": "0.00",
         "line_total": "4198.00",
-        "created_at": "2026-12-09T10:00:00+08:00",
+        "created_at": "2026-12-24T10:00:00+08:00",
         "local_seed_only": true
     }
 ]

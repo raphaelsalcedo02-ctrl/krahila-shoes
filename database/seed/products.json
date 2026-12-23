@@ -6,11 +6,11 @@
         "sku": "KRA-DEMO-001",
         "name": "Krahila Ivory Leather Sneaker",
         "brand": "Krahila",
-        "description": "Ivory leather low-top sneaker with a clean everyday profile. Demonstration item only.",
+        "description": "Ivory leather low-top sneaker with a clean everyday profile.",
         "price": "1899.00",
-        "image_url": "/assets/images/ivory-leather-sneakers.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-001-ivory.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -20,11 +20,11 @@
         "sku": "KRA-DEMO-002",
         "name": "Metro Court Low",
         "brand": "MetroMark",
-        "description": "Fictional court-inspired low sneaker for relaxed city wear. Demonstration item only.",
+        "description": "court-inspired low sneaker for relaxed city wear.",
         "price": "2199.00",
-        "image_url": "/assets/images/ivory-leather-sneakers.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-002-metro-court-low.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -34,11 +34,11 @@
         "sku": "KRA-DEMO-003",
         "name": "Harbor Canvas 5",
         "brand": "NorthPier",
-        "description": "Fictional lightweight canvas sneaker with simple detailing. Demonstration item only.",
+        "description": "lightweight canvas sneaker with simple detailing.",
         "price": "1699.00",
-        "image_url": "/assets/images/urban-running-shoes.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-003-harbor-canvas-5.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -48,11 +48,11 @@
         "sku": "KRA-DEMO-004",
         "name": "Cityline Mono",
         "brand": "Krahila",
-        "description": "Fictional monochrome sneaker with cushioned daily comfort. Demonstration item only.",
+        "description": "monochrome sneaker with cushioned daily comfort.",
         "price": "1999.00",
-        "image_url": "/assets/images/ivory-leather-sneakers.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-004-cityline-mono.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -62,11 +62,11 @@
         "sku": "KRA-DEMO-005",
         "name": "Solace Suede Runner",
         "brand": "Velora",
-        "description": "Fictional suede-panel runner with a soft streetwear finish. Demonstration item only.",
+        "description": "suede-panel runner with a soft streetwear finish.",
         "price": "2499.00",
-        "image_url": "/assets/images/urban-running-shoes.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-005-solace-suede-runner.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -76,11 +76,11 @@
         "sku": "KRA-DEMO-006",
         "name": "Palma Street Sneaker",
         "brand": "Palm & Sole",
-        "description": "Fictional breathable street sneaker for warm Philippine weather. Demonstration item only.",
+        "description": "breathable street sneaker for warm Philippine weather.",
         "price": "1799.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-006-palma-street-sneaker.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -90,11 +90,11 @@
         "sku": "KRA-DEMO-007",
         "name": "Ridge Cup Sole",
         "brand": "Ridgeline",
-        "description": "Fictional cup-sole sneaker with reinforced visual panels. Demonstration item only.",
+        "description": "cup-sole sneaker with reinforced visual panels.",
         "price": "2899.00",
-        "image_url": "/assets/images/ivory-leather-sneakers.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-007-ridge-cup-sole.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -104,11 +104,11 @@
         "sku": "KRA-DEMO-008",
         "name": "Bayview Retro",
         "brand": "Baycraft",
-        "description": "Fictional retro court sneaker with layered construction. Demonstration item only.",
+        "description": "retro court sneaker with layered construction.",
         "price": "2299.00",
-        "image_url": "/assets/images/urban-running-shoes.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-008-bayview-retro.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -118,11 +118,11 @@
         "sku": "KRA-DEMO-009",
         "name": "Miro Highline",
         "brand": "MiroWear",
-        "description": "Fictional highline sneaker with textured heel detailing. Demonstration item only.",
+        "description": "highline sneaker with textured heel detailing.",
         "price": "2599.00",
-        "image_url": "/assets/images/ivory-leather-sneakers.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-009-miro-highline.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -132,11 +132,11 @@
         "sku": "KRA-DEMO-010",
         "name": "Tala Canvas Classic",
         "brand": "Tala",
-        "description": "Fictional classic canvas sneaker with a lightweight feel. Demonstration item only.",
+        "description": "classic canvas sneaker with a lightweight feel.",
         "price": "1599.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-010-tala-canvas-classic.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -146,11 +146,11 @@
         "sku": "KRA-DEMO-011",
         "name": "Canyon Patch Sneaker",
         "brand": "Canyon Standard",
-        "description": "Fictional patchwork-inspired sneaker for expressive casual looks. Demonstration item only.",
+        "description": "patchwork-inspired sneaker for expressive casual looks.",
         "price": "2799.00",
-        "image_url": "/assets/images/urban-running-shoes.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-011-canyon-patch-sneaker.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -160,11 +160,11 @@
         "sku": "KRA-DEMO-012",
         "name": "Aster Minimal Court",
         "brand": "Aster",
-        "description": "Fictional minimal court sneaker with subtle stitched accents. Demonstration item only.",
+        "description": "minimal court sneaker with subtle stitched accents.",
         "price": "2099.00",
-        "image_url": "/assets/images/ivory-leather-sneakers.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-012-aster-minimal-court.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -174,11 +174,11 @@
         "sku": "KRA-DEMO-013",
         "name": "Quay Mixed-Material Low",
         "brand": "Quaybound",
-        "description": "Fictional mixed-material sneaker with mesh and synthetic overlays. Demonstration item only.",
+        "description": "mixed-material sneaker with mesh and synthetic overlays.",
         "price": "2399.00",
-        "image_url": "/assets/images/sport-trainers.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-013-quay-mixed-material-low.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -188,11 +188,11 @@
         "sku": "KRA-DEMO-014",
         "name": "Luzon Weekend Sneaker",
         "brand": "Luzon Ave",
-        "description": "Fictional relaxed weekend sneaker with padded comfort. Demonstration item only.",
+        "description": "relaxed weekend sneaker with padded comfort.",
         "price": "1899.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-014-luzon-weekend-sneaker.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -202,11 +202,11 @@
         "sku": "KRA-DEMO-015",
         "name": "Onyx Flex Lace",
         "brand": "Onyx & Alder",
-        "description": "Fictional flexible lace-up sneaker with a sculpted sole. Demonstration item only.",
+        "description": "flexible lace-up sneaker with a sculpted sole.",
         "price": "2699.00",
-        "image_url": "/assets/images/urban-running-shoes.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-015-onyx-flex-lace.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -216,11 +216,11 @@
         "sku": "KRA-DEMO-016",
         "name": "Pebble Day Sneaker",
         "brand": "PebbleForm",
-        "description": "Fictional everyday sneaker with soft neutral accents. Demonstration item only.",
+        "description": "everyday sneaker with soft neutral accents.",
         "price": "1799.00",
-        "image_url": "/assets/images/ivory-leather-sneakers.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-016-pebble-day-sneaker.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -230,11 +230,11 @@
         "sku": "KRA-DEMO-017",
         "name": "Orbit Panel Sneaker",
         "brand": "Orbit Lane",
-        "description": "Fictional panelled sneaker with a modern layered profile. Demonstration item only.",
+        "description": "panelled sneaker with a modern layered profile.",
         "price": "2999.00",
-        "image_url": "/assets/images/sport-trainers.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-017-orbit-panel-sneaker.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -244,11 +244,11 @@
         "sku": "KRA-DEMO-018",
         "name": "Sierra Trail Low",
         "brand": "Sierra Works",
-        "description": "Fictional trail-inspired low sneaker for light urban terrain. Demonstration item only.",
+        "description": "trail-inspired low sneaker for light urban terrain.",
         "price": "3199.00",
-        "image_url": "/assets/images/urban-running-shoes.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-018-sierra-trail-low.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -258,11 +258,11 @@
         "sku": "KRA-DEMO-019",
         "name": "Ramon Heritage Cup",
         "brand": "Ramon Street",
-        "description": "Fictional heritage-style cup sole with understated Krahila-inspired details. Demonstration item only.",
+        "description": "heritage-style cup sole with understated Krahila-inspired details.",
         "price": "2399.00",
-        "image_url": "/assets/images/ivory-leather-sneakers.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-019-ramon-heritage-cup.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -272,11 +272,11 @@
         "sku": "KRA-DEMO-020",
         "name": "Noirline Skate Low",
         "brand": "Noirline",
-        "description": "Fictional durable skate-inspired low sneaker with a flat profile. Demonstration item only.",
+        "description": "durable skate-inspired low sneaker with a flat profile.",
         "price": "1999.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sneakers/demo-020-noirline-skate-low.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -286,11 +286,11 @@
         "sku": "KRA-DEMO-021",
         "name": "Casual Slip-ons",
         "brand": "Krahila",
-        "description": "Fictional easy slip-on casual shoe for relaxed daily wear. Demonstration item only.",
+        "description": "easy slip-on casual shoe for relaxed daily wear.",
         "price": "1499.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/casual-shoes/demo-021-navy.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -300,11 +300,11 @@
         "sku": "KRA-DEMO-022",
         "name": "Sunday Canvas Loafer",
         "brand": "Sunday Works",
-        "description": "Fictional canvas loafer with an easy pull-on silhouette. Demonstration item only.",
+        "description": "canvas loafer with an easy pull-on silhouette.",
         "price": "1799.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/casual-shoes/demo-022-sunday-canvas-loafer.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -314,11 +314,11 @@
         "sku": "KRA-DEMO-023",
         "name": "Tidewalk Moc",
         "brand": "Tidewalk",
-        "description": "Fictional moccasin-inspired shoe with stitch detailing. Demonstration item only.",
+        "description": "moccasin-inspired shoe with stitch detailing.",
         "price": "2099.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/casual-shoes/demo-023-tidewalk-moc.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -328,11 +328,11 @@
         "sku": "KRA-DEMO-024",
         "name": "Rover Knit Slip",
         "brand": "Rover & Co",
-        "description": "Fictional flexible knit slip-on for all-day comfort. Demonstration item only.",
+        "description": "flexible knit slip-on for all-day comfort.",
         "price": "1899.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/casual-shoes/demo-024-rover-knit-slip.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -342,11 +342,11 @@
         "sku": "KRA-DEMO-025",
         "name": "Palm Court Espadrille",
         "brand": "Palm & Sole",
-        "description": "Fictional espadrille-inspired casual shoe for warm days. Demonstration item only.",
+        "description": "espadrille-inspired casual shoe for warm days.",
         "price": "1699.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/casual-shoes/demo-025-palm-court-espadrille.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -356,11 +356,11 @@
         "sku": "KRA-DEMO-026",
         "name": "Kanto Soft Derby",
         "brand": "Kanto",
-        "description": "Fictional soft-derby casual shoe with a supple upper. Demonstration item only.",
+        "description": "soft-derby casual shoe with a supple upper.",
         "price": "2199.00",
-        "image_url": "/assets/images/ivory-leather-sneakers.jpg",
+        "image_url": "/assets/images/product-photos/casual-shoes/demo-026-kanto-soft-derby.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -370,11 +370,11 @@
         "sku": "KRA-DEMO-027",
         "name": "Bayside Penny Slip",
         "brand": "Baycraft",
-        "description": "Fictional penny-inspired slip-on with polished simplicity. Demonstration item only.",
+        "description": "penny-inspired slip-on with polished simplicity.",
         "price": "2299.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/casual-shoes/demo-027-bayside-penny-slip.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -384,11 +384,11 @@
         "sku": "KRA-DEMO-028",
         "name": "Haven Twin-Gore",
         "brand": "Haven",
-        "description": "Fictional twin-gore casual shoe for convenient everyday use. Demonstration item only.",
+        "description": "twin-gore casual shoe for convenient everyday use.",
         "price": "1999.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/casual-shoes/demo-028-haven-twin-gore.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -398,11 +398,11 @@
         "sku": "KRA-DEMO-029",
         "name": "Seaside Deck Shoe",
         "brand": "NorthPier",
-        "description": "Fictional deck shoe with a relaxed nautical character. Demonstration item only.",
+        "description": "deck shoe with a relaxed nautical character.",
         "price": "1899.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/casual-shoes/demo-029-seaside-deck-shoe.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -412,11 +412,11 @@
         "sku": "KRA-DEMO-030",
         "name": "Makati Weekend Mule",
         "brand": "MetroMark",
-        "description": "Fictional open-back mule for convenient weekend wear. Demonstration item only.",
+        "description": "open-back mule for convenient weekend wear.",
         "price": "1599.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/casual-shoes/demo-030-makati-weekend-mule.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -426,11 +426,11 @@
         "sku": "KRA-DEMO-031",
         "name": "Nami Flexible Boat Shoe",
         "brand": "Nami",
-        "description": "Fictional flexible boat-style casual shoe with a low profile. Demonstration item only.",
+        "description": "flexible boat-style casual shoe with a low profile.",
         "price": "2099.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/casual-shoes/demo-031-nami-flexible-boat-shoe.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -440,11 +440,11 @@
         "sku": "KRA-DEMO-032",
         "name": "Avenue Cork Slip",
         "brand": "Aster",
-        "description": "Fictional cork-inspired casual slip-on with neutral tones. Demonstration item only.",
+        "description": "cork-inspired casual slip-on with neutral tones.",
         "price": "1799.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/casual-shoes/demo-032-avenue-cork-slip.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -454,11 +454,11 @@
         "sku": "KRA-DEMO-033",
         "name": "Softstep Buckle Mule",
         "brand": "PebbleForm",
-        "description": "Fictional buckle mule with a cushioned casual upper. Demonstration item only.",
+        "description": "buckle mule with a cushioned casual upper.",
         "price": "1699.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/casual-shoes/demo-033-softstep-buckle-mule.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -468,11 +468,11 @@
         "sku": "KRA-DEMO-034",
         "name": "Mabini Woven Slip",
         "brand": "Ramon Street",
-        "description": "Fictional woven-front slip-on inspired by relaxed city style. Demonstration item only.",
+        "description": "woven-front slip-on inspired by relaxed city style.",
         "price": "1999.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/casual-shoes/demo-034-mabini-woven-slip.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -482,11 +482,11 @@
         "sku": "KRA-DEMO-035",
         "name": "Orchid Ease Casual",
         "brand": "Velora",
-        "description": "Fictional lightweight casual shoe with soft tonal accents. Demonstration item only.",
+        "description": "lightweight casual shoe with soft tonal accents.",
         "price": "1899.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/casual-shoes/demo-035-orchid-ease-casual.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -496,11 +496,11 @@
         "sku": "KRA-DEMO-036",
         "name": "Krahila Oxford Noir",
         "brand": "Krahila",
-        "description": "Fictional polished Oxford-inspired formal shoe. Demonstration item only.",
+        "description": "polished Oxford-inspired formal shoe.",
         "price": "3299.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/demo-036-elite-formal.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -510,11 +510,11 @@
         "sku": "KRA-DEMO-037",
         "name": "Civic Cap-Toe",
         "brand": "MetroMark",
-        "description": "Fictional cap-toe formal shoe with restrained detailing. Demonstration item only.",
+        "description": "cap-toe formal shoe with restrained detailing.",
         "price": "3499.00",
-        "image_url": "/assets/images/ivory-leather-sneakers.jpg",
+        "image_url": "/assets/images/product-photos/formal-shoes/demo-037-civic-cap-toe.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -524,11 +524,11 @@
         "sku": "KRA-DEMO-038",
         "name": "Bergamo Derby Classic",
         "brand": "Bergamo",
-        "description": "Fictional derby formal shoe with a balanced silhouette. Demonstration item only.",
+        "description": "derby formal shoe with a balanced silhouette.",
         "price": "3799.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/formal-shoes/demo-038-bergamo-derby-classic.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -538,11 +538,11 @@
         "sku": "KRA-DEMO-039",
         "name": "Senator Wingtip",
         "brand": "Civic Hall",
-        "description": "Fictional wingtip formal shoe for polished occasions. Demonstration item only.",
+        "description": "wingtip formal shoe for polished occasions.",
         "price": "3999.00",
-        "image_url": "/assets/images/ivory-leather-sneakers.jpg",
+        "image_url": "/assets/images/product-photos/formal-shoes/demo-039-senator-wingtip.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -552,11 +552,11 @@
         "sku": "KRA-DEMO-040",
         "name": "Malaca Plain Toe",
         "brand": "Ramon Street",
-        "description": "Fictional plain-toe formal shoe with clean lines. Demonstration item only.",
+        "description": "plain-toe formal shoe with clean lines.",
         "price": "3199.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/formal-shoes/demo-040-malaca-plain-toe.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -566,11 +566,11 @@
         "sku": "KRA-DEMO-041",
         "name": "Luxe Tuxedo Loafer",
         "brand": "Velora",
-        "description": "Fictional formal loafer with a refined low profile. Demonstration item only.",
+        "description": "formal loafer with a refined low profile.",
         "price": "4299.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/formal-shoes/demo-041-luxe-tuxedo-loafer.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -580,11 +580,11 @@
         "sku": "KRA-DEMO-042",
         "name": "Esquire Monk Strap",
         "brand": "Esquire Form",
-        "description": "Fictional monk-strap formal shoe with a strong shaped profile. Demonstration item only.",
+        "description": "monk-strap formal shoe with a strong shaped profile.",
         "price": "4599.00",
-        "image_url": "/assets/images/ivory-leather-sneakers.jpg",
+        "image_url": "/assets/images/product-photos/formal-shoes/demo-042-esquire-monk-strap.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -594,11 +594,11 @@
         "sku": "KRA-DEMO-043",
         "name": "Manila Penny Formal",
         "brand": "Luzon Ave",
-        "description": "Fictional formal penny loafer with warm formal tones. Demonstration item only.",
+        "description": "formal penny loafer with warm formal tones.",
         "price": "3499.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/formal-shoes/demo-043-manila-penny-formal.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -608,11 +608,11 @@
         "sku": "KRA-DEMO-044",
         "name": "Aldo Court Derby",
         "brand": "Alder",
-        "description": "Fictional modern derby formal shoe for office wear. Demonstration item only.",
+        "description": "modern derby formal shoe for office wear.",
         "price": "3699.00",
-        "image_url": "/assets/images/ivory-leather-sneakers.jpg",
+        "image_url": "/assets/images/product-photos/formal-shoes/demo-044-aldo-court-derby.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -622,11 +622,11 @@
         "sku": "KRA-DEMO-045",
         "name": "Harper Wholecut",
         "brand": "Harper & Stone",
-        "description": "Fictional wholecut formal shoe with a minimalist upper. Demonstration item only.",
+        "description": "wholecut formal shoe with a minimalist upper.",
         "price": "4899.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/formal-shoes/demo-045-harper-wholecut.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -636,11 +636,11 @@
         "sku": "KRA-DEMO-046",
         "name": "Solstice Tassel Loafer",
         "brand": "Solstice",
-        "description": "Fictional tassel loafer with formal detailing. Demonstration item only.",
+        "description": "tassel loafer with formal detailing.",
         "price": "4099.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/formal-shoes/demo-046-solstice-tassel-loafer.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -650,11 +650,11 @@
         "sku": "KRA-DEMO-047",
         "name": "Emerald Gala Patent",
         "brand": "Emerald Standard",
-        "description": "Fictional gala-style formal shoe with a polished finish. Demonstration item only.",
+        "description": "gala-style formal shoe with a polished finish.",
         "price": "4999.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/formal-shoes/demo-047-emerald-gala-patent.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -664,11 +664,11 @@
         "sku": "KRA-DEMO-048",
         "name": "Urban Running Shoes",
         "brand": "Krahila",
-        "description": "Fictional daily running shoes for movement and training. Demonstration item only.",
+        "description": "daily running shoes for movement and training.",
         "price": "2299.00",
-        "image_url": "/assets/images/urban-running-shoes.jpg",
+        "image_url": "/assets/images/product-photos/sports-shoes/demo-048-blue.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -678,11 +678,11 @@
         "sku": "KRA-DEMO-049",
         "name": "Sport Trainers",
         "brand": "Krahila",
-        "description": "Fictional versatile sport trainers for practice sessions. Demonstration item only.",
+        "description": "versatile sport trainers for practice sessions.",
         "price": "1799.00",
-        "image_url": "/assets/images/sport-trainers.jpg",
+        "image_url": "/assets/images/product-photos/demo-049-sportmax-training.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -692,11 +692,11 @@
         "sku": "KRA-DEMO-050",
         "name": "Tempo Pace 3",
         "brand": "TempoRun",
-        "description": "Fictional lightweight pace trainer for regular road workouts. Demonstration item only.",
+        "description": "lightweight pace trainer for regular road workouts.",
         "price": "3199.00",
-        "image_url": "/assets/images/urban-running-shoes.jpg",
+        "image_url": "/assets/images/product-photos/sports-shoes/demo-050-tempo-pace-3.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -706,11 +706,11 @@
         "sku": "KRA-DEMO-051",
         "name": "Aero Court Trainer",
         "brand": "AeroMark",
-        "description": "Fictional court trainer with lateral support styling. Demonstration item only.",
+        "description": "court trainer with lateral support styling.",
         "price": "2799.00",
-        "image_url": "/assets/images/sport-trainers.jpg",
+        "image_url": "/assets/images/product-photos/sports-shoes/demo-051-aero-court-trainer.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -720,11 +720,11 @@
         "sku": "KRA-DEMO-052",
         "name": "Summit Trail GTX Lite",
         "brand": "Sierra Works",
-        "description": "Fictional lightweight trail trainer for mixed surfaces. Demonstration item only.",
+        "description": "lightweight trail trainer for mixed surfaces.",
         "price": "3999.00",
-        "image_url": "/assets/images/urban-running-shoes.jpg",
+        "image_url": "/assets/images/product-photos/sports-shoes/demo-052-summit-trail-gtx-lite.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -734,11 +734,11 @@
         "sku": "KRA-DEMO-053",
         "name": "Volt Sprint 5",
         "brand": "Volt Athletics",
-        "description": "Fictional sprint-inspired training shoe with visual speed cues. Demonstration item only.",
+        "description": "sprint-inspired training shoe with visual speed cues.",
         "price": "3499.00",
-        "image_url": "/assets/images/sport-trainers.jpg",
+        "image_url": "/assets/images/product-photos/sports-shoes/demo-053-volt-sprint-5.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -748,11 +748,11 @@
         "sku": "KRA-DEMO-054",
         "name": "Core Flex Gym",
         "brand": "Coreform",
-        "description": "Fictional flexible gym trainer for varied studio movement. Demonstration item only.",
+        "description": "flexible gym trainer for varied studio movement.",
         "price": "2499.00",
-        "image_url": "/assets/images/sport-trainers.jpg",
+        "image_url": "/assets/images/product-photos/sports-shoes/demo-054-core-flex-gym.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -762,11 +762,11 @@
         "sku": "KRA-DEMO-055",
         "name": "Hydra Swim Cross",
         "brand": "HydraActive",
-        "description": "Fictional quick-dry cross trainer for poolside and fitness use. Demonstration item only.",
+        "description": "quick-dry cross trainer for poolside and fitness use.",
         "price": "2899.00",
-        "image_url": "/assets/images/sport-trainers.jpg",
+        "image_url": "/assets/images/product-photos/sports-shoes/demo-055-hydra-swim-cross.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -776,11 +776,11 @@
         "sku": "KRA-DEMO-056",
         "name": "Altitude Hike Pro",
         "brand": "Ridgeline",
-        "description": "Fictional sturdy hike-style athletic shoe for outdoor walks. Demonstration item only.",
+        "description": "sturdy hike-style athletic shoe for outdoor walks.",
         "price": "4199.00",
-        "image_url": "/assets/images/urban-running-shoes.jpg",
+        "image_url": "/assets/images/product-photos/sports-shoes/demo-056-altitude-hike-pro.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -790,11 +790,11 @@
         "sku": "KRA-DEMO-057",
         "name": "Court Ace Serve",
         "brand": "AcePoint",
-        "description": "Fictional court shoe inspired by racket sports. Demonstration item only.",
+        "description": "court shoe inspired by racket sports.",
         "price": "2699.00",
-        "image_url": "/assets/images/sport-trainers.jpg",
+        "image_url": "/assets/images/product-photos/sports-shoes/demo-057-court-ace-serve.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -804,11 +804,11 @@
         "sku": "KRA-DEMO-058",
         "name": "Vector Interval 2",
         "brand": "Vector Lane",
-        "description": "Fictional interval trainer with a stable everyday gym profile. Demonstration item only.",
+        "description": "interval trainer with a stable everyday gym profile.",
         "price": "2999.00",
-        "image_url": "/assets/images/sport-trainers.jpg",
+        "image_url": "/assets/images/product-photos/sports-shoes/demo-058-vector-interval-2.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -818,11 +818,11 @@
         "sku": "KRA-DEMO-059",
         "name": "Pulse Step Walking",
         "brand": "Pulse",
-        "description": "Fictional walking shoe with a cushioned demonstration sole. Demonstration item only.",
+        "description": "walking shoe with a cushioned demonstration sole.",
         "price": "2199.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sports-shoes/demo-059-pulse-step-walking.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -832,11 +832,11 @@
         "sku": "KRA-DEMO-060",
         "name": "Storm Run Shield",
         "brand": "Stormmark",
-        "description": "Fictional weather-inspired running shoe for wet roads. Demonstration item only.",
+        "description": "weather-inspired running shoe for wet roads.",
         "price": "3799.00",
-        "image_url": "/assets/images/urban-running-shoes.jpg",
+        "image_url": "/assets/images/product-photos/sports-shoes/demo-060-storm-run-shield.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -846,11 +846,11 @@
         "sku": "KRA-DEMO-061",
         "name": "Champion Indoor",
         "brand": "Tala",
-        "description": "Fictional indoor court trainer for light practice and agility drills. Demonstration item only.",
+        "description": "indoor court trainer for light practice and agility drills.",
         "price": "2399.00",
-        "image_url": "/assets/images/sport-trainers.jpg",
+        "image_url": "/assets/images/product-photos/sports-shoes/demo-061-champion-indoor.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -860,11 +860,11 @@
         "sku": "KRA-DEMO-062",
         "name": "Kinestep Balance",
         "brand": "Kinetica",
-        "description": "Fictional balance-focused trainer for low-impact fitness routines. Demonstration item only.",
+        "description": "balance-focused trainer for low-impact fitness routines.",
         "price": "2599.00",
-        "image_url": "/assets/images/sport-trainers.jpg",
+        "image_url": "/assets/images/product-photos/sports-shoes/demo-062-kinestep-balance.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -874,11 +874,11 @@
         "sku": "KRA-DEMO-063",
         "name": "Harbor Comfort Slide",
         "brand": "NorthPier",
-        "description": "Fictional soft everyday slide sandal. Demonstration item only.",
+        "description": "soft everyday slide sandal.",
         "price": "899.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/demo-063-comfort-sandal.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -888,11 +888,11 @@
         "sku": "KRA-DEMO-064",
         "name": "Palmweave Flat",
         "brand": "Palm & Sole",
-        "description": "Fictional woven flat sandal for relaxed warm-weather wear. Demonstration item only.",
+        "description": "woven flat sandal for relaxed warm-weather wear.",
         "price": "1299.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sandals/demo-064-palmweave-flat.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -902,11 +902,11 @@
         "sku": "KRA-DEMO-065",
         "name": "Tidepool Strap",
         "brand": "Tidewalk",
-        "description": "Fictional adjustable strap sandal for beach and city use. Demonstration item only.",
+        "description": "adjustable strap sandal for beach and city use.",
         "price": "1099.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sandals/demo-065-tidepool-strap.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -916,11 +916,11 @@
         "sku": "KRA-DEMO-066",
         "name": "Cove Rubber Slide",
         "brand": "Cove",
-        "description": "Fictional lightweight rubber slide for poolside use. Demonstration item only.",
+        "description": "lightweight rubber slide for poolside use.",
         "price": "799.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sandals/demo-066-cove-rubber-slide.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -930,11 +930,11 @@
         "sku": "KRA-DEMO-067",
         "name": "Maya Braided Thong",
         "brand": "Maya",
-        "description": "Fictional braided thong sandal with simple styling. Demonstration item only.",
+        "description": "braided thong sandal with simple styling.",
         "price": "1199.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sandals/demo-067-maya-braided-thong.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -944,11 +944,11 @@
         "sku": "KRA-DEMO-068",
         "name": "Riverside Sport Sandal",
         "brand": "Riverside",
-        "description": "Fictional sport sandal with adjustable demonstration straps. Demonstration item only.",
+        "description": "sport sandal with adjustable demonstration straps.",
         "price": "1499.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sandals/demo-068-riverside-sport-sandal.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -958,11 +958,11 @@
         "sku": "KRA-DEMO-069",
         "name": "Solstice Cork Slide",
         "brand": "Solstice",
-        "description": "Fictional cork-style slide with neutral summer tones. Demonstration item only.",
+        "description": "cork-style slide with neutral summer tones.",
         "price": "1399.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sandals/demo-069-solstice-cork-slide.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -972,11 +972,11 @@
         "sku": "KRA-DEMO-070",
         "name": "Bamboo Soft-Step",
         "brand": "Bamboo & Grain",
-        "description": "Fictional soft-step sandal with a broad comfortable strap. Demonstration item only.",
+        "description": "soft-step sandal with a broad comfortable strap.",
         "price": "999.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sandals/demo-070-bamboo-soft-step.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -986,11 +986,11 @@
         "sku": "KRA-DEMO-071",
         "name": "Island Walker",
         "brand": "Isla",
-        "description": "Fictional walking sandal for warm-weather errands and travel. Demonstration item only.",
+        "description": "walking sandal for warm-weather errands and travel.",
         "price": "1599.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sandals/demo-071-island-walker.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -1000,11 +1000,11 @@
         "sku": "KRA-DEMO-072",
         "name": "Glide Buckle Sandal",
         "brand": "Velora",
-        "description": "Fictional buckle sandal with a streamlined upper. Demonstration item only.",
+        "description": "buckle sandal with a streamlined upper.",
         "price": "1299.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sandals/demo-072-glide-buckle-sandal.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -1014,11 +1014,11 @@
         "sku": "KRA-DEMO-073",
         "name": "Sundown Fisherman",
         "brand": "Sundown",
-        "description": "Fictional closed-toe fisherman sandal with ventilated panels. Demonstration item only.",
+        "description": "closed-toe fisherman sandal with ventilated panels.",
         "price": "1799.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sandals/demo-073-sundown-fisherman.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -1028,11 +1028,11 @@
         "sku": "KRA-DEMO-074",
         "name": "Luna Arch Slide",
         "brand": "Luna",
-        "description": "Fictional arch-support-inspired slide for relaxed daily wear. Demonstration item only.",
+        "description": "arch-support-inspired slide for relaxed daily wear.",
         "price": "1499.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sandals/demo-074-luna-arch-slide.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     },
     {
@@ -1042,11 +1042,11 @@
         "sku": "KRA-DEMO-075",
         "name": "Dapitan City Sandal",
         "brand": "Ramon Street",
-        "description": "Fictional city sandal with an adjustable closure and flat sole. Demonstration item only.",
+        "description": "city sandal with an adjustable closure and flat sole.",
         "price": "1199.00",
-        "image_url": "/assets/images/casual-slip-ons.jpg",
+        "image_url": "/assets/images/product-photos/sandals/demo-075-dapitan-city-sandal.jpg",
         "is_active": true,
-        "created_at": "2026-12-01T08:00:00+08:00",
+        "created_at": "2024-01-01T08:00:00+08:00",
         "local_seed_only": true
     }
 ]
