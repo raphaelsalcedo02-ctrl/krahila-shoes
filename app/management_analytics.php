@@ -17,12 +17,17 @@ function reportRows(string $query, string $token): Generator
     }
 }
 
-function salesSeries(iterable $sales, string $year, bool $demo, string $from='2024-01-01', string $until='2026-12-31'): array
+function salesSeries(iterable $sales, string $year, bool $demo, string $from='2024-01-01', string $until='2026-12-31', string $month='all'): array
 {
     $zone = new DateTimeZone('Asia/Manila');
     $periods = $year === 'all' ? range(2024, 2026) : array_map(
         fn($month) => sprintf('%s-%02d', $year, $month), range(1, 12)
     );
+    $daily = $year !== 'all' && $month !== 'all';
+    if ($daily) {
+        $start = new DateTimeImmutable("$year-$month-01", $zone);
+        $periods = array_map(fn($day) => sprintf('%s-%s-%02d',$year,$month,$day), range(1,(int)$start->format('t')));
+    }
     $series = array_fill_keys($periods, ['amount'=>0, 'orders'=>0, 'buyers'=>[]]);
     $units = $categories = $statuses = [];
     foreach ($sales as $sale) {
@@ -34,7 +39,7 @@ function salesSeries(iterable $sales, string $year, bool $demo, string $from='20
         $date = (new DateTimeImmutable($sale['sale_date'], $zone))->setTimezone($zone);
         $day=$date->format('Y-m-d');
         if ($day<$from || $day>$until) continue;
-        $key = $date->format($year === 'all' ? 'Y' : 'Y-m');
+        $key = $daily ? $day : $date->format($year === 'all' ? 'Y' : 'Y-m');
         if (!isset($series[$key])) continue;
         $status=$sale['sale_status'] ?? 'Unknown';
         $statuses[$status]=($statuses[$status] ?? 0)+1;
@@ -55,10 +60,17 @@ function salesSeries(iterable $sales, string $year, bool $demo, string $from='20
     return [$series, array_slice($units, 0, 5, true),$categories,$statuses];
 }
 
-function dashboardPeriod(): array
+function dashboardPeriod(bool $chart = false): array
 {
     $year=in_array($_GET['period'] ?? '', ['2024','2025','2026'],true) ? $_GET['period'] : 'all';
+    if ($chart && $year === 'all') $year='2026';
+    $month = $_GET['month'] ?? 'all';
+    if ($year==='all' || !is_string($month) || !preg_match('/^(0[1-9]|1[0-2])$/D',$month)) $month='all';
     $demo=($_GET['source'] ?? '') !== 'paid';
+    if ($chart || ($year!=='all' && isset($_GET['month']))) {
+        $first = new DateTimeImmutable($year.'-'.($month==='all'?'01':$month).'-01',new DateTimeZone('Asia/Manila'));
+        return [$year,$demo,$first->format('Y-m-d'),$month==='all' ? "$year-12-31" : $first->format('Y-m-t'),$month];
+    }
     $dates=[];
     foreach (['from'=>'2024-01-01','until'=>'2026-12-31'] as $field=>$default) {
         $raw=$_GET[$field] ?? '';
@@ -67,13 +79,18 @@ function dashboardPeriod(): array
         $dates[]=$raw;
     }
     sort($dates);
-    return [$year,$demo,...$dates];
+    return [$year,$demo,...$dates,$month];
 }
 
-function dashboardSales(string $token): array
+function dashboardSales(string $token, bool $chart = false): array
 {
+    $period = dashboardPeriod($chart);
+    $zone = new DateTimeZone('Asia/Manila');
+    $utc = new DateTimeZone('UTC');
+    $start = (new DateTimeImmutable($period[2],$zone))->setTimezone($utc);
+    $end = (new DateTimeImmutable($period[3],$zone))->modify('+1 day')->setTimezone($utc);
     return salesSeries(reportRows(
         'sales?select=id,sale_number,sale_date,total_amount,payment_method,payment_status,sale_status,order_status,customer_id,notes,payments(id,payment_reference,status,amount,paid_at),sale_items(quantity,product_name_snapshot,product_variants(products(name,categories(name))))'
-        . '&sale_date=gte.2023-12-31T16:00:00Z&sale_date=lt.2026-12-31T16:00:00Z',$token
-    ),...dashboardPeriod());
+        . '&sale_date=gte.'.$start->format('Y-m-d\TH:i:s\Z').'&sale_date=lt.'.$end->format('Y-m-d\TH:i:s\Z'),$token
+    ),...$period);
 }

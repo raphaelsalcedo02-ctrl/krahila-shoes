@@ -55,6 +55,16 @@ const api = http.createServer(async (req,res)=>{
         res.setHeader('Content-Range','0-'+(n-1)+'/'+n);
         return send(Array.from({length:n},(_,i)=>({id:i+1,stock_quantity:4,reorder_level:2})));
     }
+    if (path==='/rest/v1/sales' && query.get('select')?.startsWith('id,sale_number,sale_date,total_amount,payment_method,payment_status,sale_status,order_status,customer_id')) {
+        const record = {sale_date:'2024-02-28T16:00:00Z',customer_id:1,sale_status:'completed',
+            order_status:'completed',payment_status:'paid',payment_method:'cash',sale_items:[]};
+        res.setHeader('Content-Range','0-1/2');
+        return send([
+            {...record,id:10,sale_number:'DEMO-10',total_amount:1234.56},
+            {...record,id:11,sale_number:'ORD-11',total_amount:500,
+                payments:[{id:1,status:'completed',amount:500,paid_at:record.sale_date},{id:2,status:'refunded',amount:100}]}
+        ]);
+    }
     if(path==='/rest/v1/sales' && query.get('select')?.includes('sales_returns(')) {
         res.setHeader('Content-Range','0-0/1');
         return send([{id:41,sale_number:'DEMO-41',sale_date:'2025-12-31T16:00:00Z',customer_id:1,
@@ -141,8 +151,26 @@ try {
                 assert.match(html,/Active products<\/span>\s*<strong class="metric-value">\s*7\s*<\/strong>/);
                 assert.match(html,/Active product variants<\/span>\s*<strong class="metric-value">\s*13\s*<\/strong>/);
             }
-            if (path==='index.php' && staff.includes(role)) assert.equal(html.match(/<progress /g)?.length,3);
-            if (path.includes('period=') && staff.includes(role)) assert.equal(html.match(/<progress /g)?.length,12);
+            if (path.startsWith('index.php') && staff.includes(role)) {
+                assert.equal(html.match(/class="trend-column"/g)?.length,12);
+                assert.equal(html.match(/<select name="(period|month)"/g)?.length,2);
+                assert.doesNotMatch(html,/<progress /);
+            }
+        }
+        const trend='management/trends.php?period=2024&month=02';
+        const daily=await page(trend,staff.includes(role)?200:403);
+        if (staff.includes(role)) {
+            assert.equal(daily.match(/class="trend-column"/g)?.length,29);
+            assert.match(daily,/Feb 29, 2024 · ₱1,234.56/);
+            assert.match(await page(trend+'&source=paid'),/Feb 29, 2024 · ₱400.00/);
+            assert.match(await page('management/export.php?period=2024&month=02&source=paid'),/2024-02-29,400.00,1,1/);
+            assert.equal((await page('management/trends.php?period=2025&month=02')).match(/class="trend-column"/g)?.length,28);
+            assert.equal((await page('management/trends.php?period=2026&month=04')).match(/class="trend-column"/g)?.length,30);
+            assert.equal((await page('management/trends.php?period=2026&month=12')).match(/class="trend-column"/g)?.length,31);
+        }
+        if (role==='admin' && process.env.KRAHILA_TEST_BROWSER) {
+            const {checkChart}=await import('./chart-browser.mjs');
+            await checkChart(page,dir);
         }
         const salesRole=[...staff,'sales'].includes(role);
         const sales=await page('management/sales.php',salesRole?200:403);
